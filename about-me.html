@@ -1196,6 +1196,15 @@ body *{box-shadow:none !important;text-shadow:none !important}
     xrs.forEach(item=>{
       const btn=item.querySelector('.xr-head');
       observer.observe(item);
+      function revealHeading(){
+        if(active!==item) return;
+        const top=btn.getBoundingClientRect().top;
+        if(top<90) window.scrollBy({top:top-110,behavior:reduce?'instant':'smooth'});
+      }
+      item.querySelector('.xr-body').addEventListener('transitionend',e=>{
+        if(e.propertyName==='grid-template-rows') revealHeading();
+      });
+      if(reduce) btn.addEventListener('click',()=>requestAnimationFrame(revealHeading));
       item.querySelector('.xr-body').setAttribute('aria-hidden',String(item!==active));
       btn.addEventListener('click',()=>selectRole(item));
       btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible')) selectRole(item)});
