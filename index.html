@@ -1,5 +1,16 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="nomusic">html body [data-music],html body .music,html body .music-fab,html body .dock .music-fab,html body .dock.fin .music-fab,html body .pbtns.bot [data-music]{display:none !important}</style>
-</head><body>
+<style>
+#work .tf-feature{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#080d14;color:#fff;text-decoration:none;margin-bottom:clamp(14px,2vw,28px);border:2px solid var(--ink)}
+.tf-feature img{position:absolute;right:0;top:0;width:70%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tf-feature:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#080d14 31%,transparent 74%);z-index:-1}
+.tf-feature div{padding:5%;width:51%;box-sizing:border-box}
+.tf-feature small{font:600 clamp(10px,1vw,13px) monospace;text-transform:uppercase;color:#ff9958;letter-spacing:.06em}
+.tf-feature h3{font:400 clamp(54px,6vw,90px)/1 var(--f-display);letter-spacing:-.035em;color:white;margin:18px 0 12px}
+.tf-feature p{font:400 clamp(16px,1.5vw,21px)/1.42 var(--f-ui);max-width:34ch;color:#eee;margin:0 0 26px}
+.tf-feature span{display:inline-block;background:#ff9755;color:#19100c;border-radius:30px;padding:10px 20px;font:600 15px/1.5 var(--f-ui)}
+@media(prefers-reduced-motion:no-preference){.tf-feature:hover img{transform:scale(1.05)}}
+@media(max-width:720px){#work .tf-feature{flex-direction:column-reverse;max-width:520px;margin-inline:auto}.tf-feature div{width:100%;padding:8% 7% 0}.tf-feature img{position:static;width:100%;height:auto;mask-image:linear-gradient(transparent,black 27%)}.tf-feature:after{display:none}}
+</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -911,6 +922,12 @@ body *{box-shadow:none !important;text-shadow:none !important}
     <!-- ================= CASE STUDIES ================= -->
     <section class="block w2" id="work" aria-labelledby="work-h">
       <div class="w2-head"><span aria-hidden="true"></span><h2 id="work-h">Case studies</h2><span aria-hidden="true"></span></div>
+      <a class="tf-feature" href="tidalform.html">
+          <img src="tidal/1030.webp" width="1280" height="720" alt="" loading="lazy">
+          <div><small>Featured project &nbsp; / &nbsp; 3D web experience</small>
+          <h3>Tidalform</h3><p>Explore Kochi layer by layer, then size a piece of the city for a 3D printer.</p>
+          <span>Read case study &nbsp; →</span></div>
+        </a>
       <div class="w2-grid">
         <a class="w2-card c-mint" href="pharmeasy-mobile-app-redesign.html">
           <span class="w2-best"><b>✚ Healthcare · Speak to order</b></span>
