@@ -1,6 +1,32 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="theme-color" content="#f4f6fa"><style>html{background:#f4f6fa;color:#0d1016}</style>
+<head><meta name="theme-color" content="#f4f6fa"><script>
+(function(){
+  const root=document.documentElement, key="athul.portfolio.theme", meta=document.querySelector('meta[name="theme-color"]');
+  function read(){try{return localStorage.getItem(key)==="dark"}catch{return root.dataset.theme==="dark"}}
+  function apply(dark){
+    root.dataset.theme=dark?"dark":"light";
+    meta.content=dark?"#0c111e":"#f4f6fa";
+    const control=document.getElementById("modeSwitch");
+    if(control)control.setAttribute("aria-checked",String(dark));
+  }
+  apply(read());
+  window.addEventListener("pageshow",()=>apply(read()));
+  window.addEventListener("storage",e=>{if(!e.key||e.key===key)apply(read())});
+  document.addEventListener("click",e=>{
+    if(!e.target.closest("#modeSwitch"))return;
+    const dark=root.dataset.theme!=="dark";
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      root.classList.add("modeChanging");
+      clearTimeout(timer);
+      timer=setTimeout(()=>root.classList.remove("modeChanging"),390);
+    }
+    apply(dark);
+    try{localStorage.setItem(key,root.dataset.theme)}catch{}
+  });
+  let timer;
+})();
+</script><style>html{background:#f4f6fa;color:#0d1016}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidalform web application · Athul H.</title>
@@ -1441,17 +1467,104 @@ html body#blue-site{background:#f4f6fa!important;color:#0d1016!important;font-fa
 #blue-site #contact.connect .acts a:is(:hover,:focus-visible){background:#294de7!important;color:#fff!important;border-color:#fff!important}
 
 </style>
-</head>
+<style id="athul-modes">
+#blue-site #modeSwitch{appearance:none;display:grid;place-items:center;flex:none;position:relative;isolation:isolate;cursor:pointer;width:76px;height:44px;border:0!important;background:none!important;padding:0;margin:0 3px;box-shadow:none!important;touch-action:manipulation}
+#blue-site #modeSwitch svg{display:block;width:100%;height:auto;overflow:hidden;aspect-ratio:80/36;border-radius:100px;background:linear-gradient(#ffd350,#fff4bd);box-shadow:0 2px 7px #132b552b,inset 0 0 0 1px #0001;transition:box-shadow .25s;pointer-events:none}
+#blue-site #modeSwitch:focus-visible{outline:3px solid #658aff;outline-offset:2px;border-radius:22px}
+#blue-site #modeSwitch:hover svg{box-shadow:0 3px 12px #4365fd66}
+#nightSky{opacity:0;transition:opacity .35s}
+#modeThumb{filter:drop-shadow(0 1px 1px #132b5533);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+[data-theme=dark] #nightSky{opacity:1}
+[data-theme=dark] #modeThumb{transform:translateX(-44px)}
+@media(max-width:1020px){#blue-site .azNav{gap:12px}#blue-site .azNav nav{gap:12px}#blue-site #modeSwitch{width:62px}}
+@media(max-width:840px){#blue-site .azNav .azLink i{display:none}#blue-site .azNav .azLink span{font-size:14px;padding:0 14px;height:42px}#blue-site .azNav nav a:first-child{display:none}}
+@media(max-width:700px){
+#blue-site #modeSwitch{width:55px;margin:0}
+#blue-site .azNav{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center}
+#blue-site .azNav .availability{justify-self:start}
+#blue-site .azNav nav{grid-row:2;grid-column:1/-1;justify-self:center;gap:24px;margin:0}
+#blue-site .azNav nav a[href="#work"]{display:inline-block}
+#blue-site .azNav .azLink span{font-size:12px;padding:0 10px;height:36px}
+#blue-site .top .wrap{gap:6px;flex-wrap:wrap}
+#blue-site .top .menu{gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#blue-site .top .menu a:not(.keep,.cta){display:none}
+#blue-site .top .menu a:is(.cta,.keep){font-size:13px;padding:8px}
+#blue-site .top .logo{font-size:19px;gap:5px}
+}
+@media(max-width:460px){#blue-site .top .menu a.keep{display:none!important}#blue-site .top .menu{gap:10px}}
+@media(max-width:374px){#blue-site .azNav{gap:4px;padding-inline:3%}#blue-site .azNav .availability{font-size:11px;gap:3px;padding-inline:6px}#blue-site .azNav .azLink span{padding-inline:6px;font-size:11px}#blue-site #modeSwitch{width:48px}}
+@media(prefers-reduced-motion:reduce){#modeThumb,#nightSky{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+html.modeChanging,html.modeChanging #blue-site,html.modeChanging #blue-site :is(header,section,nav,article,h1,h2,h3,p,li,a,.mt,.azView,.azChip,.h2-meta,.xr,.tf-card,.pcard,.hcard,.m2-card,.met,.ux-card){transition:background-color .35s,color .35s,border-color .35s}
+}
+html[data-theme=dark],html[data-theme=dark] body#blue-site{
+color-scheme:dark;--paper:#0c111e!important;--ink:#f4f7ff!important;--ink-2:#b7c4db!important;--ink-3:#394967!important;--line:#354462!important;--dot:#23324c!important;--blue:#9ab1ff!important;--sun:#263c66!important;--tint:#15223b!important;
+--p-blue:#264276!important;--p-lav:#323464!important;--p-lilac:#313864!important;--p-mint:#163f44!important;--p-peach:#453446!important;--l-blue:#192c50!important;--l-lav:#242741!important;--l-mint:#173038!important;--l-peach:#302639!important;
+background:#0c111e!important;color:#f4f7ff!important}
+
+@media(max-width:460px){
+ #blue-site .top .wrap{display:grid;grid-template-columns:1fr auto}
+ #blue-site .top .menu{display:contents}
+ #blue-site .top .menu a.keep{display:inline-flex!important}
+ #blue-site .top .menu a.cta{grid-column:2;grid-row:2;justify-self:end}
+ #blue-site .top .menu #modeSwitch{grid-column:2;grid-row:1;justify-self:end}
+ #blue-site .top .menu .keep{grid-column:1;grid-row:2;justify-self:start}
+ #blue-site .top .wrap{padding-block:4px;row-gap:0}
+ #blue-site section[id]{scroll-margin-top:110px}
+}
+html[data-theme=dark] #blue-site .azHero{background:linear-gradient(#0a101c,#131f37)}
+html[data-theme=dark] #blue-site .azWord{opacity:.16}
+html[data-theme=dark] #blue-site .azPortrait{background:linear-gradient(#486aff,#344da0,#131f37)}
+html[data-theme=dark] #blue-site .azPortrait:after{background:linear-gradient(transparent,#131f37)}
+html[data-theme=dark] #blue-site :is(.az,.azNav nav a,.azIntro h1,.azHeading h2,.azPair a,.azPair h3,.azView,.azView strong,.heroResume){color:var(--ink)!important}
+html[data-theme=dark] #blue-site .azNav .availability,html[data-theme=dark] #blue-site .azView,html[data-theme=dark] #blue-site #v1Photo :is(.azChip,.v1-bubble,.azChip em){background:#192844!important;color:var(--ink)!important;border-color:#647ebd!important}
+html[data-theme=dark] #blue-site #v1Photo .portraitNote{color:#c4d3ff!important;text-shadow:0 1px 4px #0c111e}
+html[data-theme=dark] #blue-site #v1Photo .portraitNote svg{stroke:#c4d3ff}
+html[data-theme=dark] #blue-site .azNav nav a:hover,html[data-theme=dark] #blue-site .azLabel,html[data-theme=dark] #blue-site .azPair a:hover h3 span{color:var(--blue)!important}
+html[data-theme=dark] #blue-site .heroActions .heroResume{border-color:#8194b9}
+html[data-theme=dark] #blue-site .azLink :is(span,i),html[data-theme=dark] #blue-site #hireBtn-v1,html[data-theme=dark] #blue-site #top.top .menu a.cta,html[data-theme=dark] #blue-site a.pill.main:not(#contact a){background:#f4f7ff!important;color:#0c111e!important;border-color:#f4f7ff!important}
+html[data-theme=dark] #blue-site .azNav .availability:is(:hover,:focus-visible),html[data-theme=dark] #blue-site .azLink:hover :is(span,i),html[data-theme=dark] #blue-site #hireBtn-v1:hover,html[data-theme=dark] #blue-site .heroResume:hover,html[data-theme=dark] #blue-site #top.top .menu a.cta:hover,html[data-theme=dark] #blue-site a.pill.main:hover{background:#294de7!important;color:white!important;border-color:#8ba5ff!important}
+html[data-theme=dark] #blue-site .azHero + .ticker,html[data-theme=dark] #blue-site .ticker{background:#10192a!important}
+html[data-theme=dark] #blue-site .ticker :is(.tk,.tk *),html[data-theme=dark] #blue-site .azPair p,html[data-theme=dark] #blue-site .cfoot{color:var(--ink-2)!important}
+html[data-theme=dark] #blue-site .azPair a:nth-child(2):not(.artRow a) figure,html[data-theme=dark] #blue-site .azPair figure:has(video){background:linear-gradient(#394e83,#1c2b50)}
+html[data-theme=dark] #blue-site #top.top{background:#111b30f7!important;border-color:var(--line)!important}
+html[data-theme=dark] #blue-site #top.top :is(.logo,.lt,.menu a:not(.cta)),html[data-theme=dark] #blue-site #intro h1,html[data-theme=dark] #blue-site .h2-meta .mt b,html[data-theme=dark] #blue-site #experience .xr-head,html[data-theme=dark] #blue-site #experience .xr,html[data-theme=dark] #blue-site .tf-card,html[data-theme=dark] #blue-site .bed{color:var(--ink)!important}
+html[data-theme=dark] #blue-site #top.top .menu a:not(.cta):hover,html[data-theme=dark] #blue-site :is(h1,h2) em,html[data-theme=dark] #blue-site #intro h1 .u,html[data-theme=dark] #blue-site :is(.kick,.when,.mt span),html[data-theme=dark] #blue-site #experience .xr .pl{color:var(--blue)!important}
+html[data-theme=dark] #blue-site #intro :is(.lead,.cnote),html[data-theme=dark] #blue-site .tf-copy,html[data-theme=dark] #blue-site .foot .small,html[data-theme=dark] #blue-site .omen-section p,html[data-theme=dark] #blue-site .ab-role{color:var(--ink-2)!important}
+html[data-theme=dark] #blue-site .chap.chap nav#chap,html[data-theme=dark] #blue-site .h2-meta.h2-meta,html[data-theme=dark] #blue-site .h2-meta .mt,html[data-theme=dark] #blue-site .tf-card,html[data-theme=dark] #blue-site .tf-card:nth-child(even),html[data-theme=dark] #blue-site .bed,html[data-theme=dark] #blue-site #experience :is(.xr,.xr-head,.xr-body,.xr-in),html[data-theme=dark] #blue-site .controls button,html[data-theme=dark] #blue-site #fit{background:#18243c!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] #blue-site .chap.chap nav#chap a{color:var(--ink-2)!important}
+html[data-theme=dark] #blue-site .chap.chap nav#chap a:is(.on,:hover,:focus-visible),html[data-theme=dark] #blue-site .controls button:is(:hover,[aria-pressed=true]),html[data-theme=dark] #blue-site #fit:hover{background:#294de7!important;color:white!important}
+html[data-theme=dark] #blue-site #experience .xr:hover .xr-head,html[data-theme=dark] #blue-site #experience .xr-head[aria-expanded=true]{background:#263c66!important}
+html[data-theme=dark] #blue-site main section.block :is(.pcard,.hcard,.met.met,.insight,.af,.ba-c,.m2-card,.fn,.step,.lend,.bld-card,.bld-tbl,.bld-note,.ux-card,.chip,.pol,.tabs,.tpanes,.ux-flow,.abtn,.frame:not(.omen-section .frame)),html[data-theme=dark] #blue-site .ab .abtn,html[data-theme=dark] #blue-site .qf,html[data-theme=dark] #blue-site .ux-card,html[data-theme=dark] #blue-site .pol,html[data-theme=dark] #blue-site .tools .chip{background:#18243c!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] #blue-site main section.block :is(.pcard,.hcard,.met,.m2-card,.fn,.af,.step,.ba-c,.bld-card,.lend,.insight) :is(p,h3,b,li,.mv,.md,.ml,.m2-go){color:var(--ink)!important}
+html[data-theme=dark] #blue-site main section.block :is(.met.met .ar,.m2-go,.tg,.xk,.xn,.pn,.lab,.chip,.sn){color:#c2d1ff!important;background:#24385c!important;border-color:#415780!important}
+html[data-theme=dark] #blue-site #result .res,html[data-theme=dark] #blue-site #result .res .res-l{background:linear-gradient(125deg,#071f61,#163b9f)!important;color:white!important;border-color:var(--line)!important}
+html[data-theme=dark] #blue-site #result .res .res-l :is(h2,em,p,b,.res-pts li,.res-pts li span){color:#fff!important}
+html[data-theme=dark] #blue-site #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
+html[data-theme=dark] #blue-site #result .res .res-pts li:before{color:#fff!important;border-color:#c1d0ff!important}
+html[data-theme=dark] #blue-site #contact.connect .note{background:#fff1e0!important;color:#071f61!important}
+html[data-theme=dark] #blue-site #contact.connect #c-h,html[data-theme=dark] #blue-site #contact.connect .cbody p,html[data-theme=dark] #blue-site #contact.cstrip h2{color:white!important}
+html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:not(:hover,:focus-visible){background:#fff!important;color:#10141b!important}
+html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:not(:hover,:focus-visible) *{color:#10141b!important}
+html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:is(:hover,:focus-visible) *{color:#fff!important}
+
+html[data-theme=dark] #blue-site :is(.vsteps > div,.ph-facts li,.afterv,.bld-r,.ba-row,.flow11,.flow3,.ux-tags span,.project-pair,.job-meta){background:#192844!important;color:#f4f7ff!important;border-color:#354462!important}
+html[data-theme=dark] #blue-site main #impact .mets .met.met .ar{color:#c2d1ff!important;background:#24385c!important;border-color:#415780!important}
+html[data-theme=dark] #blue-site main #result .res .res-l h2 em{background:none!important}
+html[data-theme=dark] #blue-site .azNav .availability span{color:inherit!important}
+html[data-theme=dark] #blue-site .azHero .heroActions a.heroResume{background:transparent;color:var(--ink)}
+html[data-theme=dark] #blue-site .azHero .heroActions a.heroResume:hover{background:#294de7}
+</style></head>
 <body id="blue-site">
 
 <header class="top gut" id="top">
   <div class="wrap">
     <div class="lft">
-    <a class="logo" href="./?v=blue5" aria-label="Back to home"><svg class="lgarr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Athul H.</span></a></div>
+    <a class="logo" href="./?v=modes1" aria-label="Back to home"><svg class="lgarr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Athul H.</span></a></div>
     <nav class="menu" aria-label="Main">
-      <a href="./?v=blue5">Home</a>
-      <a class="keep" href="about-me.html?v=blue5">About me</a>
-      <a class="cta" href="#contact">Let’s connect</a>
+      <a href="./?v=modes1">Home</a>
+      <a class="keep" href="about-me.html?v=modes1">About me</a>
+      <button type="button" id="modeSwitch" role="switch" aria-label="Dark mode" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 80 36"><circle fill="#fff" cx="17" cy="14" r="7"/><path fill="#ffce44" d="M0 27L13 20 21 24 31 14 53 33H0Z"/><path fill="#eaa22b" d="M0 29L12 26 19 31 36 20 58 36H0Z"/><g id="nightSky"><rect width="80" height="36" fill="#0d2b42"/><path fill="#fff" d="M61 4a8 8 0 1 1-11 10A8 8 0 0 0 61 4"/><path fill="#496780" d="M0 36L30 17 44 26 53 20 71 30 80 23V36Z"/><path fill="#28445d" d="M0 36L27 22 48 32 65 22 80 30V36Z"/><g fill="white"><circle cx="34" cy="9" r="1"/><circle cx="44" cy="15" r=".8"/><circle cx="70" cy="14" r="1"/><circle cx="42" cy="4" r=".65"/></g></g><circle id="modeThumb" cx="62" cy="18" r="15" fill="white"/></svg></button><script>document.getElementById("modeSwitch").setAttribute("aria-checked",String(document.documentElement.dataset.theme==="dark"))</script><a class="cta" href="#contact">Let’s connect</a>
     </nav>
   </div>
   <i class="prog" id="prog" aria-hidden="true"></i>
@@ -1508,7 +1621,7 @@ html body#blue-site{background:#f4f6fa!important;color:#0d1016!important;font-fa
   </div>
 
   <div class="wrap"><section class="block" id="result"><div class="res"><div class="res-l"><p class="kick">The result</p><h2>Two ways to explore <em>Kochi</em></h2><ul class="res-pts"><li><b>Tour the city</b><span>Follow the Metro, cross the harbour and pause to frame a view.</span></li><li><b>Prepare a print</b><span>Check the size of a Kochi tile before downloading the STL.</span></li></ul><a class="pill main" href="https://gzuz777.github.io/Tidalform/">Open Tidalform ↗</a></div><div style="display:grid;align-items:center;background:#090e15"><img class="tf-shot" src="tidal/180.webp" alt="Aerial view of the Kochi city model"></div></div></section><section class="block" id="result2"><div class="phase"><div><p class="kick">Summary</p><h2>From a moving scene to a <em>physical model</em></h2></div></div><p class="tf-copy">I designed the camera controls, the four stages of scene detail and the print editor. The main decision was how to connect exploring a city with preparing a file for a printer.</p></section><section class="block" id="problem"><div class="phase"><div><p class="kick">Problem</p><h2>What will I actually <em>print?</em></h2></div></div><p class="tf-copy">A train pulls into Edappally. A ferry passes the High Court terminal. Those details make Kochi recognisable, but a visitor could reasonably expect the same view to appear in their print. The available STL covers a fixed area and excludes the animated vehicles.</p></section><section class="block" id="discover"><div class="phase"><div><p class="kick">Discover</p><h2>Two different <em>tasks</em></h2></div></div><p class="tf-copy">I walked through the process of choosing a view and preparing an export. Each task required different information.</p><div class="tf-grid"><div class="tf-card"><h3>Exploring</h3><p>Which neighbourhood am I looking at? Can I pause the train, rotate the scene and save this angle?</p></div><div class="tf-card"><h3>Printing</h3><p>Which area is in the file? How wide is the tile, and how much room will remain around it?</p></div></div></section><section class="block" id="define"><div class="phase"><div><p class="kick">Define</p><h2>Give each export a <em>clear purpose</em></h2></div></div><p class="tf-copy">A PNG preserves the camera view. An STL contains the geometry of the printable tile. I gave each its own preview and controls so visitors can see what they are about to download.</p></section><section class="block" id="hmw"><div class="phase"><div><p class="kick">How might we</p><h2>How might we keep the city <em>easy to explore?</em></h2></div></div><p class="tf-copy">How can someone follow a route through a dense scene, then check a printable model without losing track of which details belong to each view?</p></section><section class="block" id="solution"><div class="phase"><div><p class="kick">Solution</p><h2>Build up the scene in <em>four layers</em></h2></div></div><p class="tf-copy">Try the same camera angle at Edappally with different levels of detail. The fixed viewpoint makes it easier to see what each step adds.</p><div class="controls" role="group" aria-label="Scene detail"><button aria-pressed="true">01 &nbsp; Rails</button><button aria-pressed="false">02 &nbsp; Roads</button><button aria-pressed="false">03 &nbsp; Buildings</button><button aria-pressed="false">04 &nbsp; People and cars</button></div>
-<img id="scene" class="tf-shot" src="tidal/l1.webp" alt="Train on elevated tracks at Edappally"><p id="detail" aria-live="polite">The elevated line establishes the route through the scene.</p></section><section class="block" id="compare"><div class="phase"><div><p class="kick">Redesign</p><h2>Make the size limit <em>visible</em></h2></div></div><p class="tf-copy">I moved the fit check beside the width control. A 180 mm bed with a 5 mm margin on each side leaves 170 mm for the tile. Try resizing the example below.</p><div class="tf-grid"><div class="tf-card"><h3>Before downloading</h3><p>The outline shows the tile footprint on a sample printer bed. The full editor also lets you change bed depth, margins and vertical scale. Check the exported model in a slicer before printing.</p></div><div class="bed"><small>180 × 180 mm bed · 5 mm margin</small><div class="plate"><div class="tile"></div></div><label for="size">Tile width <strong id="mm">200 mm</strong></label><input type="range" min="120" max="210" value="200" id="size"><output for="size"></output><button id="fit">Set to 170 mm</button></div></div></section><section class="block" id="design"><div class="phase"><div><p class="kick">Design system</p><h2>One visual language for <em>rail and water</em></h2></div></div><p class="tf-copy">Thin outlines keep the tracks and streets readable against a dark background. Orange marks the active layer. On the water, the ferry’s turquoise cabin and blue hull identify the vessel, while its wake shows the direction of travel.</p></section><section class="block" id="screens"><div class="phase"><div><p class="kick">Screens</p><h2>Kochi at <em>street level</em></h2></div></div><p class="tf-copy">I brought platforms, footbridges, traffic and buildings into the same frame so the Metro feels connected to the surrounding streets.</p><div class="tf-grid"><figure><img class="tf-shot" src="tidal/l4.webp" alt="Edappally Metro station"><figcaption>Edappally · Elevated Metro</figcaption></figure><figure><img class="tf-shot" src="tidal/1190.webp" alt="Water Metro ferry"><figcaption>High Court · Water Metro</figcaption></figure></div></section><section class="block" id="impact"><div class="phase"><div><p class="kick">Impact</p><h2>What visitors can <em>do today</em></h2></div></div><p class="tf-copy">The published prototype lets visitors save a framed image, inspect a separate tile and check its footprint before exporting. I haven’t measured completion rates or print success yet.</p><a class="pill main" href="https://gzuz777.github.io/Tidalform/">Open Tidalform ↗</a></section><section class="block" id="learned"><div class="phase"><div><p class="kick">Learnings</p><h2>What I’d <em>test next</em></h2></div></div><p class="tf-copy">The hardest part was making the boundary between the tour and the printable area clear. I’d ask first-time visitors to frame a scene, describe what they expect the STL to contain and prepare a tile for their printer. Their answers would show where the transition needs work.</p><p class="tf-copy">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Kochi model from <a href="https://terraprinter.com/">TerraPrinter</a>. The tour uses illustrated architecture and simulated movement.</p><a class="pill" href="./?v=blue5#work">← All case studies</a></section>    <!-- ============ CONTACT ============ -->
+<img id="scene" class="tf-shot" src="tidal/l1.webp" alt="Train on elevated tracks at Edappally"><p id="detail" aria-live="polite">The elevated line establishes the route through the scene.</p></section><section class="block" id="compare"><div class="phase"><div><p class="kick">Redesign</p><h2>Make the size limit <em>visible</em></h2></div></div><p class="tf-copy">I moved the fit check beside the width control. A 180 mm bed with a 5 mm margin on each side leaves 170 mm for the tile. Try resizing the example below.</p><div class="tf-grid"><div class="tf-card"><h3>Before downloading</h3><p>The outline shows the tile footprint on a sample printer bed. The full editor also lets you change bed depth, margins and vertical scale. Check the exported model in a slicer before printing.</p></div><div class="bed"><small>180 × 180 mm bed · 5 mm margin</small><div class="plate"><div class="tile"></div></div><label for="size">Tile width <strong id="mm">200 mm</strong></label><input type="range" min="120" max="210" value="200" id="size"><output for="size"></output><button id="fit">Set to 170 mm</button></div></div></section><section class="block" id="design"><div class="phase"><div><p class="kick">Design system</p><h2>One visual language for <em>rail and water</em></h2></div></div><p class="tf-copy">Thin outlines keep the tracks and streets readable against a dark background. Orange marks the active layer. On the water, the ferry’s turquoise cabin and blue hull identify the vessel, while its wake shows the direction of travel.</p></section><section class="block" id="screens"><div class="phase"><div><p class="kick">Screens</p><h2>Kochi at <em>street level</em></h2></div></div><p class="tf-copy">I brought platforms, footbridges, traffic and buildings into the same frame so the Metro feels connected to the surrounding streets.</p><div class="tf-grid"><figure><img class="tf-shot" src="tidal/l4.webp" alt="Edappally Metro station"><figcaption>Edappally · Elevated Metro</figcaption></figure><figure><img class="tf-shot" src="tidal/1190.webp" alt="Water Metro ferry"><figcaption>High Court · Water Metro</figcaption></figure></div></section><section class="block" id="impact"><div class="phase"><div><p class="kick">Impact</p><h2>What visitors can <em>do today</em></h2></div></div><p class="tf-copy">The published prototype lets visitors save a framed image, inspect a separate tile and check its footprint before exporting. I haven’t measured completion rates or print success yet.</p><a class="pill main" href="https://gzuz777.github.io/Tidalform/">Open Tidalform ↗</a></section><section class="block" id="learned"><div class="phase"><div><p class="kick">Learnings</p><h2>What I’d <em>test next</em></h2></div></div><p class="tf-copy">The hardest part was making the boundary between the tour and the printable area clear. I’d ask first-time visitors to frame a scene, describe what they expect the STL to contain and prepare a tile for their printer. Their answers would show where the transition needs work.</p><p class="tf-copy">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Kochi model from <a href="https://terraprinter.com/">TerraPrinter</a>. The tour uses illustrated architecture and simulated movement.</p><a class="pill" href="./?v=modes1#work">← All case studies</a></section>    <!-- ============ CONTACT ============ -->
     <section class="connect rv" id="contact" aria-labelledby="c-h">
       <div class="cbody">
         <h2 id="c-h"><span>Say hello</span><span class="hand">&amp; let’s make things people love<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C60 2 120 11 180 6 S270 3 298 7" fill="none" stroke="#E6DAF5" stroke-width="3" stroke-linecap="round"/></svg></span></h2>
@@ -1525,7 +1638,7 @@ html body#blue-site{background:#f4f6fa!important;color:#0d1016!important;font-fa
 
     <footer class="foot">
       <div class="socials" aria-label="Find me online">
-        <a class="soc" href="./?v=blue5">← Home</a>
+        <a class="soc" href="./?v=modes1">← Home</a>
         <a class="soc" href="https://www.linkedin.com/in/athul-h-523a52242/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <span class="small">Athul H. · AI Product Designer</span>
