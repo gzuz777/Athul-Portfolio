@@ -1327,6 +1327,11 @@ html body main #impact .mets .met.met:nth-child(4) .mv{color:#2F46D9 !important}
 html body main #impact .mets .met.met .ar{color:#0d1016 !important;border:1.5px solid #0d1016 !important;background:#fff !important}
 html body .met .how{background:#fff}
 html body .pptip{position:absolute !important}
+#blue-site .pptip,#blue-site .pp-card{background:#fff;padding:0;overflow:visible;border-radius:20px}
+#blue-site .pptip iframe,#blue-site .pp-card iframe{border-radius:20px}
+#blue-site .pptip::before{background:inherit}
+html[data-theme=dark] #blue-site :is(.pptip,.pp-card){background:#18243c;box-shadow:none}
+@media(max-width:600px){#blue-site .pp-top{display:grid;grid-template-columns:1fr auto;gap:6px}#blue-site .pp-x{grid-column:2;grid-row:1/3}#blue-site .pp-top span{font-size:18px}}
 html body .pptip::before{content:"";position:absolute;top:-7px;left:var(--ax,50%);width:14px;height:14px;background:#FFFDFE;border-radius:3px;transform:translateX(-50%) rotate(45deg)}
 </style>
 <style id="pe-v36">
@@ -2274,18 +2279,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
 
 
 
-<template data-pp="Search success rate"><div id="vis-container"><style>
-.vp{--ink:#4B0090;--blue:#5D70FE;--mint:#EAF4F1;--mute:rgba(75,0,144,.62);font-family:var(--font-sans);color:var(--ink);background:#FFFDFE;border:1.5px solid var(--ink);border-radius:20px;padding:20px}
-.vp .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
-.vp .pill{font-size:11px;font-weight:500;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:#EEE6F8}
-.vp .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:14px;margin-top:14px}
-.vp .col{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:12px;background:var(--mint);border-radius:14px;padding:16px 16px 18px;min-width:0}
-.vp .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:22px}
-.vp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;flex:none}
-.vp .viz{display:block;width:100%;height:120px;background:#fff;border-radius:10px}
-.vp .stat{font-family:var(--font-voice);font-size:32px;line-height:32px;color:var(--blue)}
-.vp .p{font-size:13px;line-height:19px;color:var(--mute);margin:0}
-</style>
+<template data-pp="Search success rate"><div id="vis-container">
 <h2 class="sr-only">Search success rate +5% expected change: the problem today, what I changed, and how we will check it</h2>
 <div class="vp">
 <div class="hd"><span class="pill">TARGET I SET</span><span style="font-size:17px;font-weight:500">Search success rate</span><span class="stat" style="font-size:28px;line-height:28px">+5%</span></div>
@@ -2294,18 +2288,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
 <div class="col"><div class="t"><span class="n">2</span>What I changed</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="22" font-size="11" fill="#4B0090" fill-opacity=".62">Before → after</text><rect x="8" y="42" width="72" height="34" rx="10" fill="#E9E5F2"></rect><text x="44" y="64" text-anchor="middle" font-size="12" fill="#4B0090">Type & spell</text><path d="M88 59h24m-7-7 7 7-7 7" fill="none" stroke="#4B0090" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="120" y="42" width="72" height="34" rx="10" fill="#5D70FE"></rect><text x="156" y="64" text-anchor="middle" font-size="12" fill="#fff" font-weight="500">Say it</text></svg><div class="stat">Voice search</div><p class="p">Seniors can say “BP tablet” instead of typing and spelling it.</p></div>
 <div class="col"><div class="t"><span class="n">3</span>How we'll check it</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="20" font-size="11" fill="#4B0090" fill-opacity=".62">Long-term goal</text><polyline points="12,82 56,81 100,82 144,81 186,82" fill="none" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="5 4"></polyline><polyline points="12,82 56,72 100,60 144,46 186,36" fill="none" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></polyline><circle cx="186" cy="36" r="4" fill="#5D70FE"></circle><line x1="12" y1="99" x2="26" y2="99" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></line><text x="31" y="103" font-size="11" fill="#4B0090">New design</text><line x1="104" y1="99" x2="118" y2="99" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="4 3"></line><text x="123" y="103" font-size="11" fill="#4B0090">Today's app</text></svg><div class="stat">+5%</div><p class="p">Share of searches that end with a medicine in the cart, new design vs today’s app.</p></div>
 </div></div></div></template>
-<template data-pp="Order completion rate"><div id="vis-container"><style>
-.vp{--ink:#4B0090;--blue:#5D70FE;--mint:#EAF4F1;--mute:rgba(75,0,144,.62);font-family:var(--font-sans);color:var(--ink);background:#FFFDFE;border:1.5px solid var(--ink);border-radius:20px;padding:20px}
-.vp .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
-.vp .pill{font-size:11px;font-weight:500;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:#EEE6F8}
-.vp .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:14px;margin-top:14px}
-.vp .col{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:12px;background:var(--mint);border-radius:14px;padding:16px 16px 18px;min-width:0}
-.vp .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:22px}
-.vp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;flex:none}
-.vp .viz{display:block;width:100%;height:120px;background:#fff;border-radius:10px}
-.vp .stat{font-family:var(--font-voice);font-size:32px;line-height:32px;color:var(--blue)}
-.vp .p{font-size:13px;line-height:19px;color:var(--mute);margin:0}
-</style>
+<template data-pp="Order completion rate"><div id="vis-container">
 <h2 class="sr-only">Order completion rate +4% expected change: the problem today, what I changed, and how we will check it</h2>
 <div class="vp">
 <div class="hd"><span class="pill">TARGET I SET</span><span style="font-size:17px;font-weight:500">Order completion rate</span><span class="stat" style="font-size:28px;line-height:28px">+4%</span></div>
@@ -2314,18 +2297,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
 <div class="col"><div class="t"><span class="n">2</span>What I changed</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="22" font-size="11" fill="#4B0090" fill-opacity=".62">Before → after</text><rect x="8" y="42" width="72" height="34" rx="10" fill="#E9E5F2"></rect><text x="44" y="64" text-anchor="middle" font-size="12" fill="#4B0090">Many steps</text><path d="M88 59h24m-7-7 7 7-7 7" fill="none" stroke="#4B0090" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="120" y="42" width="72" height="34" rx="10" fill="#5D70FE"></rect><text x="156" y="64" text-anchor="middle" font-size="12" fill="#fff" font-weight="500">Few steps</text></svg><div class="stat">Fewer steps</div><p class="p">Fewer steps and fewer pop-ups on the way to checkout.</p></div>
 <div class="col"><div class="t"><span class="n">3</span>How we'll check it</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="20" font-size="11" fill="#4B0090" fill-opacity=".62">Long-term goal</text><polyline points="12,82 56,81 100,82 144,81 186,82" fill="none" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="5 4"></polyline><polyline points="12,82 56,72 100,60 144,46 186,36" fill="none" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></polyline><circle cx="186" cy="36" r="4" fill="#5D70FE"></circle><line x1="12" y1="99" x2="26" y2="99" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></line><text x="31" y="103" font-size="11" fill="#4B0090">New design</text><line x1="104" y1="99" x2="118" y2="99" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="4 3"></line><text x="123" y="103" font-size="11" fill="#4B0090">Today's app</text></svg><div class="stat">+4%</div><p class="p">Share of started orders that are placed, new design vs today’s app.</p></div>
 </div></div></div></template>
-<template data-pp="Repeat order rate"><div id="vis-container"><style>
-.vp{--ink:#4B0090;--blue:#5D70FE;--mint:#EAF4F1;--mute:rgba(75,0,144,.62);font-family:var(--font-sans);color:var(--ink);background:#FFFDFE;border:1.5px solid var(--ink);border-radius:20px;padding:20px}
-.vp .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
-.vp .pill{font-size:11px;font-weight:500;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:#EEE6F8}
-.vp .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:14px;margin-top:14px}
-.vp .col{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:12px;background:var(--mint);border-radius:14px;padding:16px 16px 18px;min-width:0}
-.vp .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:22px}
-.vp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;flex:none}
-.vp .viz{display:block;width:100%;height:120px;background:#fff;border-radius:10px}
-.vp .stat{font-family:var(--font-voice);font-size:32px;line-height:32px;color:var(--blue)}
-.vp .p{font-size:13px;line-height:19px;color:var(--mute);margin:0}
-</style>
+<template data-pp="Repeat order rate"><div id="vis-container">
 <h2 class="sr-only">Repeat order rate +3% expected change: the problem today, what I changed, and how we will check it</h2>
 <div class="vp">
 <div class="hd"><span class="pill">TARGET I SET</span><span style="font-size:17px;font-weight:500">Repeat order rate</span><span class="stat" style="font-size:28px;line-height:28px">+3%</span></div>
@@ -2334,18 +2306,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
 <div class="col"><div class="t"><span class="n">2</span>What I changed</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="22" font-size="11" fill="#4B0090" fill-opacity=".62">Before → after</text><rect x="8" y="42" width="72" height="34" rx="10" fill="#E9E5F2"></rect><text x="44" y="64" text-anchor="middle" font-size="12" fill="#4B0090">Unsure</text><path d="M88 59h24m-7-7 7 7-7 7" fill="none" stroke="#4B0090" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="120" y="42" width="72" height="34" rx="10" fill="#5D70FE"></rect><text x="156" y="64" text-anchor="middle" font-size="12" fill="#fff" font-weight="500">Guided</text></svg><div class="stat">AI chat + care</div><p class="p">Plain answers, costs shown clearly, and a real person when needed.</p></div>
 <div class="col"><div class="t"><span class="n">3</span>How we'll check it</div><svg class="viz" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="12" y="20" font-size="11" fill="#4B0090" fill-opacity=".62">Long-term goal</text><polyline points="12,82 56,81 100,82 144,81 186,82" fill="none" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="5 4"></polyline><polyline points="12,82 56,72 100,60 144,46 186,36" fill="none" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></polyline><circle cx="186" cy="36" r="4" fill="#5D70FE"></circle><line x1="12" y1="99" x2="26" y2="99" stroke="#5D70FE" stroke-width="3" stroke-linecap="round"></line><text x="31" y="103" font-size="11" fill="#4B0090">New design</text><line x1="104" y1="99" x2="118" y2="99" stroke="#B9C1FF" stroke-width="3" stroke-dasharray="4 3"></line><text x="123" y="103" font-size="11" fill="#4B0090">Today's app</text></svg><div class="stat">+3%</div><p class="p">Share of seniors who order again within 30 days, new design vs today’s app.</p></div>
 </div></div></div></template>
-<template data-pp="On-time urgent orders"><div id="vis-container"><style>
-.vp{--ink:#4B0090;--blue:#5D70FE;--mint:#EAF4F1;--mute:rgba(75,0,144,.62);font-family:var(--font-sans);color:var(--ink);background:#FFFDFE;border:1.5px solid var(--ink);border-radius:20px;padding:20px}
-.vp .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
-.vp .pill{font-size:11px;font-weight:500;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:#EEE6F8}
-.vp .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:14px;margin-top:14px}
-.vp .col{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:12px;background:var(--mint);border-radius:14px;padding:16px 16px 18px;min-width:0}
-.vp .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:22px}
-.vp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;flex:none}
-.vp .viz{display:block;width:100%;height:120px;background:#fff;border-radius:10px}
-.vp .stat{font-family:var(--font-voice);font-size:32px;line-height:32px;color:var(--blue)}
-.vp .p{font-size:13px;line-height:19px;color:var(--mute);margin:0}
-</style>
+<template data-pp="On-time urgent orders"><div id="vis-container">
 <h2 class="sr-only">On-time urgent orders +4% expected change: the problem today, what I changed, and how we will check it</h2>
 <div class="vp">
 <div class="hd"><span class="pill">TARGET I SET</span><span style="font-size:17px;font-weight:500">On-time urgent orders</span><span class="stat" style="font-size:28px;line-height:28px">+4%</span></div>
@@ -2362,17 +2323,44 @@ var ov=document.createElement('div');ov.className='ppdrop';ov.setAttribute('role
 ov.innerHTML='<div class="pp-top"><b>How we got this</b><span></span><button type="button" class="pp-x" aria-label="Close">&times;</button></div><div class="pp-card"></div>';
 wrap.parentNode.insertBefore(ov,wrap.nextSibling);
 var title=ov.querySelector('.pp-top span'),card=ov.querySelector('.pp-card'),x=ov.querySelector('.pp-x'),fr=null,cur=null,btns=[];
-var CSS='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif&display=swap"><style>:root{color-scheme:light;--font-sans:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--font-voice:"Instrument Serif",Georgia,serif}html,body{margin:0;background:transparent}body{padding:2px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:700px){.vp .cols{grid-template-columns:1fr !important;grid-template-rows:none !important;row-gap:12px}.vp .col{grid-row:auto !important;grid-template-rows:none !important;display:flex !important;flex-direction:column}}</style>';
+var CSS=`<style>html,body{margin:0}body{font-family:Manrope,"Segoe UI",system-ui,sans-serif;--font-sans:inherit}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{color-scheme:light;--panel:#fff;--ink:#14203b;--blue:#294ccf;--mute:#47556e;--card:#edf2ff;--chart:#fff;--border:#ccdaef;--badge:#dbe5ff;--dot:#c3cee5;--action:#294ccf;--baseline:#7887ad}
+html[data-theme=dark]{color-scheme:dark;--panel:#18243c;--ink:#f4f7ff;--blue:#a9bfff;--mute:#c3cfe3;--card:#223658;--chart:#101b30;--border:#405778;--badge:#304b79;--dot:#415475;--action:#3859d8;--baseline:#8e9fbf}
+*{box-sizing:border-box}
+.vp{font-family:var(--font-sans);color:var(--ink);background:var(--panel);padding:18px}
+.vp .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.vp .pill{font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:var(--badge)}
+.vp .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:14px;margin-top:14px}
+.vp .col{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:12px;background:var(--card);border-radius:14px;padding:16px;min-width:0}
+.vp .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:22px}
+.vp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--action);color:#fff;font-size:12px;flex:none}
+.vp .viz{display:block;width:100%;height:120px;background:var(--chart);border-radius:10px}
+.vp .stat{font-size:26px;font-weight:600;line-height:32px;color:var(--blue);letter-spacing:-.04em}
+.vp .p{font-size:14px;line-height:21px;color:var(--mute);margin:0}
+.viz [fill="#4B0090"]{fill:var(--ink)}
+.viz [fill-opacity]{fill:var(--mute);fill-opacity:1}
+.viz [fill="#5D70FE"]{fill:var(--blue)}
+.viz rect[fill="#5D70FE"]{fill:var(--action)}
+.viz [fill="#D9D3E6"]{fill:var(--dot)}
+.viz [fill="#E9E5F2"]{fill:var(--badge)}
+.viz [stroke="#4B0090"]{stroke:var(--ink)}
+.viz [stroke="#5D70FE"]{stroke:var(--blue)}
+.viz [stroke="#B9C1FF"]{stroke:var(--baseline)}
+@media(max-width:700px){.vp{padding:10px}.vp .cols{display:flex;flex-direction:column;gap:12px}.vp .col{display:flex;flex-direction:column;padding:12px}.vp .viz{max-width:240px;align-self:center}}
+</style>`;
 function fit(){if(!fr||!fr.contentDocument)return;var d=fr.contentDocument;fr.style.height='0px';fr.style.height=(d.documentElement.scrollHeight+4)+'px';}
 var tip=document.createElement('div');tip.className='pptip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
 var canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 var tf={},tact=null;
-function docFor(k){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CSS+'</head><body>'+T[k]+'<style>html body img.ph-pic,html body img.ab-photo{aspect-ratio:522/478!important;object-fit:cover!important;object-position:50% 24%!important;border-radius:48% 48% 44% 44%!important;height:auto!important}</style></body></html>'}
+function theme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
+function docFor(k){return '<!doctype html><html lang="en" data-theme="'+theme()+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CSS+'</head><body>'+T[k]+'</body></html>'}
+function syncPanel(f){if(f&&f.contentDocument&&f.contentDocument.documentElement)f.contentDocument.documentElement.dataset.theme=theme()}
+new MutationObserver(function(){Object.keys(tf).forEach(function(k){syncPanel(tf[k])});syncPanel(fr)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function tfit(f){try{var d=f.contentDocument;f.style.height='0px';f.style.height=(d.documentElement.scrollHeight+4)+'px'}catch(e){}}
-if(canHover){Object.keys(T).forEach(function(k){var f=document.createElement('iframe');f.title='Preview: '+k;f.tabIndex=-1;f.srcdoc=docFor(k);f.addEventListener('load',function(){if(tact===k){tfit(f);place()}});tip.appendChild(f);tf[k]=f;});}
+if(canHover){Object.keys(T).forEach(function(k){var f=document.createElement('iframe');f.title='Preview: '+k;f.tabIndex=-1;f.srcdoc=docFor(k);f.addEventListener('load',function(){syncPanel(f);if(tact===k){tfit(f);place()}});tip.appendChild(f);tf[k]=f;});}
 var tm=null;
 function place(){if(!tm)return;var row=tm.parentNode.getBoundingClientRect(),cr=tm.getBoundingClientRect();var w=Math.min(row.width,820);tip.style.width=w+'px';var top=cr.bottom+scrollY+14;var left=Math.max(8,row.left+scrollX);tip.style.top=top+'px';tip.style.left=left+'px';var left0=left-scrollX;var ax=cr.left+cr.width/2-left0;tip.style.setProperty('--ax',Math.max(24,Math.min(w-24,ax))+'px');}
-function showTip(m,k){if(!canHover||cur===k||!tf[k])return;tm=m;tact=k;Object.keys(tf).forEach(function(j){tf[j].classList.toggle('act',j===k)});tfit(tf[k]);tip.classList.add('on');place();}
+function showTip(m,k){if(!canHover||cur===k||!tf[k])return;tm=m;tact=k;Object.keys(tf).forEach(function(j){tf[j].classList.toggle('act',j===k)});place();tfit(tf[k]);tip.classList.add('on');}
 function hideTip(){tip.classList.remove('on');tact=null}
 
 function mark(k){btns.forEach(function(o){var on=o.k===k;o.b.setAttribute('aria-expanded',on?'true':'false');o.m.classList.toggle('sel',on)})}
@@ -2381,14 +2369,14 @@ function open(k){
  if(cur===k){close();return;}
  if(!T[k])return;cur=k;mark(k);title.textContent=k;card.innerHTML='';
  fr=document.createElement('iframe');fr.title='How we got this: '+k;
- fr.addEventListener('load',function(){fit();try{fr.contentDocument.fonts.ready.then(fit)}catch(e){}setTimeout(fit,500)});
- fr.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CSS+'</head><body>'+T[k]+'<style>html body img.ph-pic,html body img.ab-photo{aspect-ratio:522/478!important;object-fit:cover!important;object-position:50% 24%!important;border-radius:48% 48% 44% 44%!important;height:auto!important}</style></body></html>';
+ fr.addEventListener('load',function(){syncPanel(fr);fit()});
+ fr.srcdoc=docFor(k);
  card.appendChild(fr);ov.classList.add('on');
  setTimeout(function(){var r=ov.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)ov.scrollIntoView({behavior:'smooth',block:'nearest'})},80);
 }
 x.addEventListener('click',function(){var b=btns.filter(function(o){return o.k===cur})[0];close();if(b)b.b.focus();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)close();});
-window.addEventListener('resize',fit);
+window.addEventListener('resize',function(){fit();if(tact){place();tfit(tf[tact])}});
 [].forEach.call(wrap.querySelectorAll('.met'),function(m){var k=(m.querySelector('.ml')||{}).textContent;if(!T[k])return;
  var b=document.createElement('button');b.type='button';b.className='how';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ppdrop');
  b.innerHTML='How we got this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
