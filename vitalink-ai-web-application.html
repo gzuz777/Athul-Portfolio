@@ -1030,8 +1030,6 @@ main .vbox .vbtn.vsnd span{display:none !important}
 main .vbox .vbtn svg{width:15px !important;height:15px !important}
 main .res-r .vbox.vbox{flex:none !important;align-self:stretch !important;margin-bottom:clamp(20px,3vw,36px) !important}
 /* arrows sit out in the side space on wide screens */
-@media (min-width:1200px){.tnav.prev{left:-104px !important}.tnav.next{right:-104px !important}}
-@media (min-width:1001px) and (max-width:1199px){.tnav.prev{left:-72px !important}.tnav.next{right:-72px !important}}
 /* video controls: white icons on a dark glass circle so they show on any frame */
 main .vbox .vbtn.vsnd,main .vbox .vbtn.vplay{background:rgba(20,0,40,.55) !important;color:#FFFFFF !important;border:1.5px solid rgba(255,255,255,.85) !important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 main .vbox .vbtn.vsnd:hover,main .vbox .vbtn.vplay:hover{background:rgba(20,0,40,.8) !important}
@@ -1039,6 +1037,21 @@ main .vbox .vbtn svg path{stroke:#FFFFFF}
 main .vbox .vbtn.vplay svg path{fill:#FFFFFF !important;stroke:none}
 /* arrows: hide the one that has nowhere to go */
 .tnav:disabled{visibility:hidden !important}
+/* Give each navigation button its own space, clear of the chapter rail. */
+#blue-site .tcar{--reach:clamp(0px,10vw - 108px,64px);padding-inline:calc(64px - var(--reach))}
+#blue-site .tcar .tnav.prev{left:calc(-1 * var(--reach))}
+#blue-site .tcar .tnav.next{right:calc(-1 * var(--reach))}
+#blue-site .tcar .tnav:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+html[data-theme=dark] #blue-site main .tcar .tnav{color:#f4f7ff!important;background:#24385c!important;border-color:#7995d2!important}
+html[data-theme=dark] #blue-site main .tcar .tnav:hover{background:#294de7!important}
+@media(max-width:1000px){
+ #blue-site .tcar{padding:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:14px 8px;align-items:center}
+ #blue-site .tcar .tpanes{grid-column:1/-1;grid-row:1;min-width:0;margin:0}
+ #blue-site .tcar .tnav{position:relative;inset:auto;width:44px;height:44px;grid-row:2}
+ #blue-site .tcar .tnav.prev{grid-column:1}
+ #blue-site .tcar .tnav.next{grid-column:3}
+ #blue-site .tcar .tcount{grid-row:2;grid-column:2;text-align:center;margin:0}
+}
 /* after video: always the same share of its frame, so it scales with the frame */
 main .cmp-col.new{display:flex !important;flex-direction:column !important;padding-bottom:0 !important;overflow:hidden}
 main .cmp-col.new .afterv{flex:1 1 auto !important;aspect-ratio:auto !important;display:grid !important;place-items:center !important;padding:20px 0 !important;margin-bottom:0 !important}
