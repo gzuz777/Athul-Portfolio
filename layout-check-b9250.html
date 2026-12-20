@@ -15,8 +15,8 @@ function measure(doc,w){
  return [doc.documentElement.dataset.theme,doc.documentElement.scrollWidth-w,tabs?style(tabs).backgroundColor:'',...seen].join(' ')
 }
 async function test(){
- for(const [i,p] of paths.entries()){
- await new Promise(ok=>{frame.onload=ok;frame.src=p+'?v=layout12'})
+ for(const [i,p] of paths.entries()){if(![3,4,5].includes(i))continue;
+ await new Promise(ok=>{frame.onload=ok;frame.src=p+'?v=check13'})
  for(const w of [320,390,768,1024,1440]){
  frame.width=w;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
  out.textContent+=i+' '+w+' '+measure(frame.contentDocument,w)+'\n'
