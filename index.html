@@ -870,15 +870,15 @@ body *{box-shadow:none !important;text-shadow:none !important}
 <body>
 
 <div class="az azHero" id="top"><div class="azShell">
-<header class="azNav"><nav aria-label="Main"><a href="./">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
+<header class="azNav"><a class="availability" href="#contact"><i aria-hidden="true"></i>Open to work<span>· UI/UX Design</span></a><nav aria-label="Main"><a href="./">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
 <a class="azLink" href="#contact"><span>Let’s connect</span><i aria-hidden="true">↗</i></a></header>
 <section class="azScene" aria-label="Introduction">
 <svg class="azWord" viewBox="0 0 1320 300" aria-hidden="true"><defs><linearGradient id="faded" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".04"/></linearGradient></defs><text x="0" y="245" font-size="276" textLength="1320" lengthAdjust="spacingAndGlyphs" font-weight="800" letter-spacing="-16" fill="url(#faded)">DESIGNER</text></svg>
 <div id="v1Photo" class="ph-photo azPortrait" role="button" tabindex="0" aria-label="Tap Athul’s portrait to say hi">
 <div class="portraitOrbit" aria-hidden="true"><i></i></div><img class="portraitPhoto" src="athul.png" width="850" height="1106" fetchpriority="high" alt="Athul H.">
-<span class="azChip">UX<em>Research</em></span><span class="azChip">UI<em>Prototyping</em></span><span class="azChip">AI<em>Workflows</em></span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l4-8h5l3 8M10 8l3 8M8.5 6h3"/></svg>Bike</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4.1H9.8l-1.3-4.1zM12 8V3.2M15.5 10.5l4.6-1.4M14.2 14.6l2.9 3.8M9.8 14.6l-2.9 3.8M8.5 10.5L3.9 9.1"/></svg>Football</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 10l1.4-5 16.2 4.2L20.4 10M8 6.2l2 3.8M13 7.5l2 3.8"/><path d="M10.5 13.5v4l3.5-2z"/></svg>Video editing</span><span class="v1-bubble" aria-live="polite"></span></div>
+<span class="azChip">AI<em>AI-first</em></span><span class="azChip">UX<em>Research</em></span><span class="azChip">UI<em>Visual</em></span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l4-8h5l3 8M10 8l3 8M8.5 6h3"/></svg>Bike</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4.1H9.8l-1.3-4.1zM12 8V3.2M15.5 10.5l4.6-1.4M14.2 14.6l2.9 3.8M9.8 14.6l-2.9 3.8M8.5 10.5L3.9 9.1"/></svg>Football</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 10l1.4-5 16.2 4.2L20.4 10M8 6.2l2 3.8M13 7.5l2 3.8"/><path d="M10.5 13.5v4l3.5-2z"/></svg>Video editing</span><span class="v1-bubble" aria-live="polite">Tap me!</span><span class="portraitNote" aria-hidden="true">that’s me!<svg width="56" height="36" viewBox="0 0 56 36" fill="none" stroke="#294de7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8Q30 0 50 29M39 26L50 30L51 18"/></svg></span></div>
 <div class="azIntro"><p>Hey, I’m Athul H.</p><h1>AI Product <br>Designer</h1><div class="heroActions"><a id="hireBtn-v1" href="#contact">Hire me ↗</a><a class="heroResume" href="https://docs.google.com/document/d/1wE9KhX-oe5KhAhT9dgtNR_pKyTM3pleIiS_WxkyytXg/edit?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></div></div>
-<a class="azView" href="#work"><small>Open to work</small><strong>View case studies <i aria-hidden="true">↓</i></strong></a></section></div></div>
+<a class="azView" href="#work"><strong>View case studies <i aria-hidden="true">↓</i></strong></a></section></div></div>
 <section class="ticker" aria-label="Tools I use">
   <div class="tk" id="tk">
     <span><b>Tools I use</b></span>
@@ -1459,7 +1459,7 @@ function rest(){p.style.setProperty('--ry','0deg');p.style.setProperty('--rx','0
 p.addEventListener('pointermove',tilt);p.addEventListener('pointerleave',rest);
 function tap(x,y){if(!rm){var r=document.createElement('span');r.className='v1-rip';r.style.left=x+'px';r.style.top=y+'px';p.appendChild(r);setTimeout(function(){r.remove()},800);}
  bub.textContent=msgs[i%msgs.length];i++;bub.classList.remove('chg');void bub.offsetWidth;bub.classList.add('chg');
- p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');clearTimeout(p.closeBubble);p.closeBubble=setTimeout(()=>p.classList.remove('pop'),2600);}
+ p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');clearTimeout(p.closeBubble);p.closeBubble=setTimeout(()=>{p.classList.remove('pop');bub.classList.remove('chg');bub.textContent='Tap me!'},2600);}
 p.addEventListener('click',function(e){var r=p.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)});
 p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=p.getBoundingClientRect();tap(r.width/2,r.height/2)}});});
 })();
@@ -1584,5 +1584,43 @@ html body .w2-card .w2-phone,html body .w2-card .w2-phone.vl,html body .w2-card 
 #blue-site .azPortrait .azChip:nth-of-type(6){left:-8%}
 }
 @media(max-width:359px){#blue-site .azHobby svg{display:none}}
+</style>
+<style id="profile-details">
+#blue-site .azNav{gap:clamp(18px,3vw,42px)}
+#blue-site .azNav nav{margin-left:auto}
+#blue-site .azNav .azLink{margin:0}
+#blue-site .azNav .availability{display:inline-flex;align-items:center;gap:7px;border:1px solid #294de7;box-shadow:0 2px 0 #395bff;background:#ffffffd9;color:#14295d;padding:10px 16px;border-radius:40px;font-weight:700;font-size:clamp(14px,1.1cqw,17px);white-space:nowrap}
+#blue-site .availability i{width:10px;height:10px;background:#1aab72;border-radius:50%}
+#blue-site .availability:hover{background:white;box-shadow:0 3px 0 #395bff}
+#blue-site .azView strong{margin:0;width:100%}
+#blue-site #v1Photo .azChip{border:1.5px solid #18388d;color:#10265e;box-shadow:0 3px 7px #12255a14;font-weight:700;min-height:34px}
+#blue-site #v1Photo .azChip:nth-of-type(1){background:#ffdda9;top:10%;left:8%;transform:rotate(-9deg)}
+#blue-site #v1Photo .azChip:nth-of-type(2){background:#dae4ff;top:9%;right:8%;transform:rotate(7deg)}
+#blue-site #v1Photo .azChip:nth-of-type(3){background:#e0f5c9;top:63%;right:2%;transform:rotate(-7deg)}
+#blue-site #v1Photo .azChip:nth-of-type(4){background:#ffe2bd;top:35%;left:-9%;transform:rotate(-7deg)}
+#blue-site #v1Photo .azChip:nth-of-type(5){background:#e3dcff;top:30%;right:-11%;transform:rotate(7deg)}
+#blue-site #v1Photo .azChip:nth-of-type(6){background:#fff4ba;top:81%;left:50%;transform:translateX(-50%) rotate(-4deg)}
+#blue-site #v1Photo .azChip em{display:block;position:absolute;top:calc(100% + 5px);left:50%;padding:4px 9px;background:white;color:#132b65;border-radius:12px;opacity:0;transform:translate(-50%,-4px);font-size:12px;transition:opacity .18s,transform .18s}
+#blue-site #v1Photo:is(:hover,:focus-visible,.pop) .azChip em{opacity:1;transform:translate(-50%,0)}
+#blue-site #v1Photo .v1-bubble{opacity:1!important;top:1%!important;border:2px solid #18388d;border-radius:17px 17px 17px 2px;transform:translateX(-50%) rotate(-3deg)!important;font-weight:700;color:#14295d!important;padding:7px 13px;line-height:1.3}
+#blue-site #v1Photo .portraitNote{position:absolute;display:flex;align-items:center;gap:3px;left:1%;top:67%;z-index:3;pointer-events:none;transform:rotate(-7deg);font:700 clamp(20px,2cqw,30px)/1 Caveat,cursive;color:#132b65;white-space:nowrap;text-shadow:0 1px 3px white,0 -1px 4px white}
+#blue-site .portraitNote svg{width:clamp(28px,3.8cqw,55px);height:auto;transform:translateY(28%)}
+@media(max-width:940px){#blue-site .availability span{display:none}#blue-site .azNav nav{gap:16px}#blue-site .azNav{gap:16px}}
+@media(max-width:700px){
+#blue-site .azNav{gap:8px;flex-wrap:wrap}
+#blue-site .azNav nav{margin:0 0 0 auto;gap:12px}
+#blue-site .azNav .availability{font-size:12px;padding:8px 10px;gap:5px}
+#blue-site .azNav .availability i{width:8px;height:8px}
+#blue-site #v1Photo .azChip{min-height:28px}
+#blue-site #v1Photo .portraitNote{left:-6%;font-size:clamp(17px,4.5vw,22px)}
+#blue-site #v1Photo .v1-bubble{padding:5px 9px;font-size:12px!important}
+#blue-site #v1Photo .azChip em{font-size:10px}
+}
+@media(max-width:510px){
+#blue-site .azNav nav a[href="#work"]{display:none}
+#blue-site #v1Photo .azChip:nth-of-type(1){left:2%}
+#blue-site #v1Photo .azChip:nth-of-type(2){right:2%}
+}
+@media(max-width:340px){#blue-site .azNav .availability,#blue-site .azNav .azLink span{font-size:11px;padding-inline:8px}}
 </style>
 </body></html>
