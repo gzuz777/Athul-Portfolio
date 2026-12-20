@@ -2720,7 +2720,12 @@ html[data-theme=dark] #blue-site main .frame .zoomhint{box-shadow:none!important
 html[data-theme=dark] #blue-site main section.block .phase .pn{background:none!important}
 html[data-theme=dark] #blue-site main #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
-</style><style id="responsive-impact">/* Size metric cards by the width available inside the article. */
+</style><style id="responsive-impact">
+/* Reserve the grid column even before lazy media has intrinsic dimensions. */
+#blue-site main .mkfig{min-width:0}
+#blue-site main .mkfig>.frame.mkf{width:100%;min-width:0;flex:1 1 100%}
+#blue-site main .mkfig>.frame.mkf>img{width:100%;min-width:0;height:auto}
+/* Size metric cards by the width available inside the article. */
 #blue-site #impact .mets{container-type:inline-size;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
 #blue-site #impact .mets .met{min-width:0;overflow-wrap:anywhere}
 #blue-site #impact .mets .met .mv.mv{white-space:normal!important;font-size:clamp(28px,4.1cqi,44px)!important}
