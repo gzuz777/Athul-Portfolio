@@ -937,7 +937,7 @@ body *{box-shadow:none !important;text-shadow:none !important}
 
 
     <section class="cstrip" id="contact" aria-label="Contact links">
-      <div class="az azEnd"><h2>Let’s work together.</h2><a class="azLink" href="mailto:athulh2234@gmail.com"><span>Get in touch</span><i>↗</i></a></div><div class="cs-r">
+      <div class="az azEnd"><h2>Let’s work together.</h2></div><div class="cs-r">
         <a class="pill main" href="mailto:athulh2234@gmail.com" id="emailLink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span id="email">athulh2234@gmail.com</span><span aria-hidden="true">↗</span></a>
         <a class="pill" href="https://app.notion.com/p/athulh/UI-UX-PORTFOLIO-67858a0ee9974299897755cb49ba6fbb?source=copy_link" target="_blank" rel="noopener">Notion ↗</a>
 <a class="pill" href="https://www.linkedin.com/in/athul-h-523a52242/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn ↗</a>
@@ -1591,7 +1591,24 @@ html body .w2-card .w2-phone,html body .w2-card .w2-phone.vl,html body .w2-card 
 #blue-site .azNav .azLink{margin:0}
 #blue-site .azNav .availability{display:inline-flex;align-items:center;gap:7px;border:1px solid #294de7;box-shadow:0 2px 0 #395bff;background:#ffffffd9;color:#14295d;padding:10px 16px;border-radius:40px;font-weight:700;font-size:clamp(14px,1.1cqw,17px);white-space:nowrap}
 #blue-site .availability i{width:10px;height:10px;background:#1aab72;border-radius:50%}
-#blue-site .availability:hover{background:white;box-shadow:0 3px 0 #395bff}
+#blue-site .azNav .availability,
+#blue-site #contact.cstrip .cs-r a.pill {
+  transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s !important;
+}
+#blue-site #contact.cstrip .cs-r a.pill :is(span,svg),
+#blue-site .azNav .availability span {color:inherit!important;transition:none!important}
+#blue-site .azNav .availability:is(:hover,:focus-visible),
+#blue-site #contact.cstrip .cs-r a.pill:is(:hover,:focus-visible) {
+  background:#294de7!important;color:white!important;transform:translateY(-2px)!important;
+  box-shadow:0 3px 0 #819dff!important;
+}
+#blue-site .azNav .availability:is(:hover,:focus-visible) i {background:#58edab}
+#blue-site .azNav .availability:focus-visible {outline:2px solid #14295d;outline-offset:5px}
+#blue-site #contact.cstrip .cs-r a.pill:focus-visible {outline:2px solid white;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+  #blue-site .azNav .availability:is(a,:hover,:focus-visible),
+  #blue-site #contact.cstrip .cs-r a.pill:is(a,:hover,:focus-visible){transition:none!important;transform:none!important}
+}
 #blue-site .azView strong{margin:0;width:100%}
 #blue-site #v1Photo .azChip{border:1.5px solid #18388d;color:#10265e;box-shadow:0 3px 7px #12255a14;font-weight:700;min-height:34px}
 #blue-site #v1Photo .azChip:nth-of-type(1){background:#ffdda9;top:10%;left:8%;transform:rotate(-9deg)}
