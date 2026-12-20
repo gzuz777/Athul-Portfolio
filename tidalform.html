@@ -1225,7 +1225,7 @@ html body .m2-card[href="paisawise-mobile-app-design.html"],html body .m2-card[h
 @media(max-width:760px){.tf-grid{grid-template-columns:1fr}html body .h2-grid{grid-template-columns:minmax(0,1fr)!important}.tf-film video{border-radius:14px}}
 @media(min-width:1200px) and (min-height:620px){html body .chap.chap{left:max(4px,calc((100vw - var(--content) - 180px)/4))!important;width:min(164px,calc((100vw - var(--content))/2 - 12px))!important}}
 </style></head>
-<body>
+<body id="blue-site">
 
 <header class="top gut" id="top">
   <div class="wrap">
@@ -1334,4 +1334,5 @@ links.forEach(a=>{a.classList.toggle('on',a===current);if(a===current)a.setAttri
 if(current){const bar=q('#chap');bar.scrollLeft=current.offsetLeft-(bar.clientWidth-current.offsetWidth)/2;bar.scrollTop=current.offsetTop-(bar.clientHeight-current.offsetHeight)/2}
 }
 addEventListener('scroll',updateNav,{passive:true});updateNav()
-</script></body></html>
+</script><link rel="stylesheet" href="athul-blue.css?v=1">
+</body></html>
