@@ -154,3 +154,10 @@ html body#blue-site{background:#f4f6fa!important;color:#0d1016!important;font-fa
 #blue-site #contact.connect .note{color:#071f61!important}
 #blue-site .azShell .azPortrait .v1-bubble{font-size:14px}
 @media(max-width:450px){#blue-site .azPortrait .v1-bubble{font-size:12px!important}}
+
+#blue-site .wrap:has(> #work.w2){width:min(91vw,1312px)!important;max-width:100%!important}
+#blue-site #work .w2-grid{max-width:1080px;margin-inline:auto}
+#blue-site #work .azMore{max-width:1080px;margin-inline:auto}
+#blue-site .azPortrait svg{mask-image:linear-gradient(#000 54%,transparent 81%)}
+#blue-site .azPortrait:after{background:linear-gradient(transparent,#d3dae8 94%)}
+@media(max-width:700px){#blue-site .wrap:has(> #work.w2){width:100%!important}}
