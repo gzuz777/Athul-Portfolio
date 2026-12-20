@@ -1520,9 +1520,9 @@ html[data-theme=dark] #blue-site .chap.chap nav#chap,html[data-theme=dark] #blue
 html[data-theme=dark] #blue-site .chap.chap nav#chap a{color:var(--ink-2)!important}
 html[data-theme=dark] #blue-site .chap.chap nav#chap a:is(.on,:hover,:focus-visible),html[data-theme=dark] #blue-site .controls button:is(:hover,[aria-pressed=true]),html[data-theme=dark] #blue-site #fit:hover{background:#294de7!important;color:white!important}
 html[data-theme=dark] #blue-site #experience .xr:hover .xr-head,html[data-theme=dark] #blue-site #experience .xr-head[aria-expanded=true]{background:#263c66!important}
-html[data-theme=dark] #blue-site main section.block :is(.pcard,.hcard,.met.met,.insight,.af,.ba-c,.m2-card,.fn,.step,.lend,.bld-card,.bld-tbl,.bld-note,.ux-card,.chip,.pol,.tabs,.tpanes,.ux-flow,.abtn,.frame:not(.omen-section .frame)),html[data-theme=dark] #blue-site .ab .abtn,html[data-theme=dark] #blue-site .qf,html[data-theme=dark] #blue-site .ux-card,html[data-theme=dark] #blue-site .pol,html[data-theme=dark] #blue-site .tools .chip{background:#18243c!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] #blue-site main section.block :is(.pcard,.hcard,.met.met,.insight,.af,.ba-c,.m2-card,.bld-card,.ux-card,.chip,.pol,.tabs,.ux-flow,.abtn,.frame:not(.omen-section .frame)),html[data-theme=dark] #blue-site .ab .abtn,html[data-theme=dark] #blue-site .ux-card,html[data-theme=dark] #blue-site .pol,html[data-theme=dark] #blue-site .tools .chip{background:#18243c!important;border-color:var(--line)!important;color:var(--ink)!important}
 html[data-theme=dark] #blue-site main section.block :is(.pcard,.hcard,.met,.m2-card,.fn,.af,.step,.ba-c,.bld-card,.lend,.insight) :is(p,h3,b,li,.mv,.md,.ml,.m2-go){color:var(--ink)!important}
-html[data-theme=dark] #blue-site main section.block :is(.met.met .ar,.m2-go,.tg,.xk,.xn,.pn,.lab,.chip,.sn){color:#c2d1ff!important;background:#24385c!important;border-color:#415780!important}
+html[data-theme=dark] #blue-site main section.block :is(.met.met .ar,.m2-go,.tg,.xn,.chip,.sn){color:#c2d1ff!important;background:#24385c!important;border-color:#415780!important}
 html[data-theme=dark] #blue-site #result .res,html[data-theme=dark] #blue-site #result .res .res-l{background:linear-gradient(125deg,#071f61,#163b9f)!important;color:white!important;border-color:var(--line)!important}
 html[data-theme=dark] #blue-site #result .res .res-l :is(h2,em,p,b,.res-pts li,.res-pts li span){color:#fff!important}
 html[data-theme=dark] #blue-site #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
@@ -1533,7 +1533,7 @@ html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:not(:hover,:focus-v
 html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:not(:hover,:focus-visible) *{color:#10141b!important}
 html[data-theme=dark] #blue-site #contact :is(.acts,.cs-r) a:is(:hover,:focus-visible) *{color:#fff!important}
 
-html[data-theme=dark] #blue-site :is(.vsteps > div,.ph-facts li,.afterv,.bld-r,.ba-row,.flow11,.flow3,.ux-tags span,.project-pair,.job-meta){background:#192844!important;color:#f4f7ff!important;border-color:#354462!important}
+html[data-theme=dark] #blue-site :is(.vsteps > div,.ph-facts li,.afterv,.ux-tags span){background:#192844!important;color:#f4f7ff!important;border-color:#354462!important}
 html[data-theme=dark] #blue-site main #impact .mets .met.met .ar{color:#c2d1ff!important;background:#24385c!important;border-color:#415780!important}
 html[data-theme=dark] #blue-site main #result .res .res-l h2 em{background:none!important}
 html[data-theme=dark] #blue-site .azNav .availability span{color:inherit!important}
@@ -1551,6 +1551,13 @@ html[data-theme=dark] #blue-site #process .ux-flow :is(.ux-fl,b),html[data-theme
 html[data-theme=dark] #blue-site #impact .mets .met.met:nth-child(2) .mv.mv{color:#79ded2!important}
 html[data-theme=dark] #blue-site #impact .mets .met.met:nth-child(3) .mv.mv{color:#ffabc7!important}
 html[data-theme=dark] #blue-site #impact .mets .met.met:nth-child(4) .mv.mv{color:#b2bcff!important}
+/* Keep layout gaps and inline labels clear. Only paint the cards. */
+html[data-theme=dark] #blue-site main section.block :is(.fn,.xk,.insight .lab,.pst .lab,.nstar .lab){color:#b6caff!important}
+html[data-theme=dark] #blue-site main section.block .phase .pn{color:transparent!important;-webkit-text-stroke:2px #91aaff}
+html[data-theme=dark] #blue-site #experience :is(.job-meta,.project-pair),html[data-theme=dark] #blue-site main section.block :is(.lend,.bld-note,.bld-r,.flow3,.flow11,.ba-row){color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] #blue-site main .ba-c.bf .ci{stroke:#ffab89}
+html[data-theme=dark] #blue-site main .ba-c.af2 .ci{stroke:#79ded2}
+@media(max-width:640px){html[data-theme=dark] #blue-site main .ba-row{background:#131e34!important}}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
 </style></head>
 <body id="blue-site">
