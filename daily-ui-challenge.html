@@ -79,22 +79,54 @@ html.project-opening #intro2 .cover2.rv{opacity:1!important;transform:none!impor
 <script>
 (()=>{
   const root=document.documentElement;
+  let reset=()=>{};
   function share(vt,el){
     if(!el || matchMedia("(prefers-reduced-motion: reduce)").matches)return vt.skipTransition();
     root.classList.add("project-opening");
     el.style.viewTransitionName="project-cover";
-    const clear=()=>{
+    const clear=reset=()=>{
+      if(reset!==clear)return;
+      reset=()=>{};
       root.classList.remove("project-opening");
       el.style.removeProperty("view-transition-name");
     };
     vt.finished.then(clear,clear);
-    window.addEventListener("pageshow",e=>{if(e.persisted)clear()},{once:true});
+
   }
+  const home=new URL("./",location.href);
+  const anchor="#project-"+location.pathname.split("/").pop().replace(/\.html$/,"");
+  function isHome(url){
+    if(!url)return false;
+    const u=new URL(url);
+    return u.origin===home.origin && [home.pathname,home.pathname+"index.html"].includes(u.pathname);
+  }
+  document.addEventListener("click",e=>{
+    if(!e.target.closest("header a.logo") || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
+    const nav=window.navigation;
+    const previous=nav?.entries?.()[nav.currentEntry.index-1];
+    if(isHome(previous?.url)){
+      e.preventDefault();
+      history.back();
+    }
+  });
+  window.addEventListener("pageswap",e=>{
+    reset();
+    const vt=e.viewTransition;
+    if(!vt)return;
+    const to=e.activation?.entry?.url;
+    if(!isHome(to) || !(e.activation.navigationType==="traverse" || new URL(to).hash===anchor))return vt.skipTransition();
+    const cover=document.querySelector("#intro2 .cover2");
+    // Capture the cover even when the reader is several sections down.
+    if(cover && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const r=cover.getBoundingClientRect();
+      if(r.bottom<100 || r.top>=innerHeight)window.scrollTo({top:0,behavior:"instant"});
+    }
+    share(vt,cover);
+  });
   window.addEventListener("pagereveal",e=>{
+    reset();
     if(!e.viewTransition)return;
-    const from=window.navigation?.activation?.from?.url;
-    const home=new URL("./",location.href);
-    if(!from || ![home.pathname,home.pathname+"index.html"].includes(new URL(from).pathname))return e.viewTransition.skipTransition();
+    if(!isHome(window.navigation?.activation?.from?.url))return e.viewTransition.skipTransition();
     share(e.viewTransition,document.querySelector("#intro2 .cover2"));
   });
 })();
@@ -1699,7 +1731,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
 <header class="top gut" id="top">
   <div class="wrap">
     <div class="lft">
-    <a class="logo" href="./" aria-label="Back to home"><svg class="lgarr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Athul H</span></a></div>
+    <a class="logo" href="./#project-daily-ui-challenge" aria-label="Back to case studies"><svg class="lgarr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Athul H</span></a></div>
     <nav class="menu" aria-label="Main">
       <a href="./">Home</a>
       <a class="keep" href="about-me.html">About me</a>
