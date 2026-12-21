@@ -1893,7 +1893,24 @@ html[data-theme=dark] #blue-site .homeBar.raised{background:#111b30fa;box-shadow
  #blue-site .homeBar .azNav .availability{font-size:13px;padding-inline:12px}
 }
 @media(prefers-reduced-motion:no-preference){#blue-site .homeBar{transition:background-color .2s,box-shadow .2s}}
-</style></head>
+</style><style id="designer-universe">
+@media (prefers-reduced-motion:no-preference){
+  #blue-site .azScene .azWord{translate:var(--universe-shift,0px) 0;transition:translate .36s ease-out}
+  #blue-site #v1Photo .portraitOrbit{animation-duration:7.5s}
+  #blue-site #v1Photo .portraitOrbit i{
+    background:#fff;box-shadow:0 0 5px 2px #baf8ff,0 0 15px 6px #66bfff,0 0 25px 7px #356aff80
+  }
+  #blue-site #v1Photo .portraitOrbit::before{
+    content:"";position:absolute;inset:-3px;border-radius:50%;
+    background:conic-gradient(from -46deg,transparent,#a8efff 46deg,transparent 47deg);
+    mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))
+  }
+  #blue-site #v1Photo.orbiting .azChip{margin:0;transition:none}
+  #blue-site #v1Photo.orbiting .azChip em{visibility:hidden}
+  #blue-site #v1Photo.orbiting:not(.pop) .v1-bubble{visibility:hidden}
+}
+</style>
+</head>
 <body id="blue-site">
 
 <div class="az homeBar"><div class="azShell">
@@ -1917,7 +1934,67 @@ html[data-theme=dark] #blue-site .homeBar.raised{background:#111b30fa;box-shadow
 <div class="portraitOrbit" aria-hidden="true"><i></i></div><img class="portraitPhoto" src="athul.png" width="850" height="1106" fetchpriority="high" alt="Athul H.">
 <span class="azChip">AI<em>AI-first</em></span><span class="azChip">UX<em>Research</em></span><span class="azChip">UI<em>Visual</em></span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l4-8h5l3 8M10 8l3 8M8.5 6h3"/></svg>Bike</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4.1H9.8l-1.3-4.1zM12 8V3.2M15.5 10.5l4.6-1.4M14.2 14.6l2.9 3.8M9.8 14.6l-2.9 3.8M8.5 10.5L3.9 9.1"/></svg>Football</span><span class="azChip azHobby" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 10l1.4-5 16.2 4.2L20.4 10M8 6.2l2 3.8M13 7.5l2 3.8"/><path d="M10.5 13.5v4l3.5-2z"/></svg>Video editing</span><span class="v1-bubble" aria-live="polite">Tap me!</span><span class="portraitNote" aria-hidden="true">that’s me!<svg width="56" height="36" viewBox="0 0 56 36" fill="none" stroke="#294de7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="arrow-edge" d="M3 8Q30 0 50 29M39 26L50 30L51 18"/><path d="M3 8Q30 0 50 29M39 26L50 30L51 18"/></svg></span></div>
 <div class="azIntro"><p>Hey, I’m Athul H.</p><h1>AI Product <br>Designer</h1><div class="heroActions"><a id="hireBtn-v1" href="#contact">Hire me ↗</a><a class="heroResume" href="https://docs.google.com/document/d/1wE9KhX-oe5KhAhT9dgtNR_pKyTM3pleIiS_WxkyytXg/edit?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></div></div>
-<a class="azView" href="#work"><strong>View case studies <i aria-hidden="true">↓</i></strong></a></section></div></div>
+<a class="azView" href="#work"><strong>View case studies <i aria-hidden="true">↓</i></strong></a></section>
+<script id="universe-motion">
+(()=>{
+  const hero=document.querySelector(".azScene"), portrait=hero.querySelector("#v1Photo");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  if(reduced.matches || !portrait.animate)return;
+  const scene=hero.getBoundingClientRect(), size=portrait.offsetWidth;
+  if(!size || scene.bottom<=0 || scene.top>=innerHeight)return;
+  const word=hero.querySelector(".azWord");
+  hero.addEventListener("pointermove",e=>{
+    if(e.pointerType!=="mouse" || reduced.matches)return;
+    const r=hero.getBoundingClientRect();
+    word.style.setProperty("--universe-shift",((e.clientX-r.left)/r.width-.5)*26+"px");
+  });
+  hero.addEventListener("pointerleave",()=>word.style.removeProperty("--universe-shift"));
+  const chips=[...portrait.querySelectorAll(".azChip")];
+  const cx=size/2, cy=size/2, video=portrait.querySelector(".azChip:nth-of-type(6)");
+  // Keep the existing transform and float. Only add the distance from each resting position.
+  const title=hero.querySelector(".azIntro h1").getBoundingClientRect();
+  const paths=chips.map(chip=>{
+    const x=chip.offsetLeft+(chip===video?0:chip.offsetWidth/2)-cx;
+    const y=chip.offsetTop+chip.offsetHeight/2-cy;
+    const angle=Math.atan2(y,x), radius=Math.hypot(x,y);
+    const safeX=Math.max(0,(scene.width-chip.offsetWidth)/2-9);
+    const safeY=cy+portrait.offsetTop-chip.offsetHeight/2-10;
+    return Array.from({length:81},(_,j)=>{
+      const t=j/80, u=t*t*(3-2*t), a=angle-2*Math.PI*(1-u);
+      const r=size*.475*(1-u)+radius*u;
+      const overTitle=title.right<scene.left+scene.width/2 && scene.top+portrait.offsetTop+cy+r*Math.sin(a)+chip.offsetHeight>title.top;
+      const minX=overTitle?Math.min(x,title.right+chip.offsetWidth/2+12-scene.left-scene.width/2):-safeX;
+      const dx=Math.max(-safeX,minX,Math.min(safeX,r*Math.cos(a)))-x;
+      const dy=Math.max(-safeY,r*Math.sin(a))-y;
+      return {translate:dx.toFixed(2)+"px "+dy.toFixed(2)+"px"};
+    });
+  });
+  const animations=[];
+  const play=(el,frames,options)=>animations.push(el.animate(frames,options));
+  function finish(){
+    portrait.classList.remove("orbiting");
+    animations.forEach(a=>a.cancel());
+    window.removeEventListener("resize",finish);
+    window.removeEventListener("pagehide",finish);
+    portrait.removeEventListener("pointerdown",finish);
+    portrait.removeEventListener("keydown",finish);
+    reduced.removeEventListener("change",finish);
+  }
+  portrait.classList.add("orbiting");
+  try{
+    chips.forEach((chip,i)=>{
+      play(chip,paths[i],{duration:2050,composite:"add"});
+      play(chip,[{opacity:0},{opacity:1}],{duration:230});
+    });
+    play(portrait.querySelector(".portraitPhoto"),[{scale:".82",opacity:.3},{scale:"1",opacity:1}],{duration:640,easing:"cubic-bezier(.16,.78,.28,1)"});
+    play(portrait.querySelector(".portraitNote"),[{clipPath:"inset(-18% 102% -18% -10%)"},{clipPath:"inset(-18% -10% -18% -10%)"}],{delay:1560,duration:650,fill:"backwards",easing:"ease-in-out"});
+    for(const type of ["resize","pagehide"])window.addEventListener(type,finish);
+    for(const type of ["pointerdown","keydown"])portrait.addEventListener(type,finish);
+    reduced.addEventListener("change",finish);
+    Promise.all(animations.map(a=>a.finished)).then(finish,finish);
+  }catch{finish()}
+})();
+</script></div></div>
 <section class="ticker" aria-label="Tools I use">
   <div class="tk" id="tk">
     <span><b>Tools I use</b></span>
