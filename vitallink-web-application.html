@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VitalLink Web Application · Athul H.</title>
 <meta name="description" content="A UX review of VitalLink Clinical OS, a web application for healthcare staffing, compliance and finance.">
-<meta property="og:title" content="PharmEasy redesign · Athul H.">
-<meta property="og:description" content="A voice-first, accessible healthcare experience for senior citizens.">
+<meta property="og:title" content="VitalLink Web Application · Athul H.">
+<meta property="og:description" content="A UX review of VitalLink Clinical OS, a web application for healthcare staffing, compliance and finance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
@@ -634,7 +637,17 @@ body *{box-shadow:none !important;text-shadow:none !important}
 .csp,.xr,.step-p,.side,.sc,.met,.hcard,.pcard,.scard,.mcard,.af,.pr,.xc,.fl,.rk,.st,.evid div,.etbl,.cmp-col,.cmp-tbl,.frame,.res,.fbw,.quote,.connect,.cstrip,.learn,.insight,.about,.fact,.mt,.tgt,.dr,.qf div,.pf,.res,.sc2 .scl,.sc2 .scr2,.pst,.xbar,.nstar{border-width:1.5px !important}
 .frame{border-color:var(--line) !important}
 </style>
-</head>
+<style>
+@media(max-width:380px){
+ #top.top.gut{padding-inline:10px}
+ #top.top .wrap{gap:4px}
+ #top.top .logo{font-size:17px;gap:4px}
+ #top.top .menu a.keep,#top.top .menu a.cta{padding:9px 7px;font-size:13px}
+}
+@media(max-width:1180px){
+ main section.block[id],main .step[id],#contact{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
+}
+</style></head>
 <body>
 
 <header class="top gut" id="top">

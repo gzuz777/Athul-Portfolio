@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="theme-color" content="#f4f6fa"><script>
+<head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f4f6fa"><script>
 (function(){
   const root=document.documentElement, key="athul.portfolio.theme", meta=document.querySelector('meta[name="theme-color"]');
   function read(){try{return localStorage.getItem(key)==="dark"}catch{return root.dataset.theme==="dark"}}
@@ -66,8 +69,8 @@ html.theme-wave #modeThumb,html.theme-wave #nightSky{transition:none!important}
 <title>About · Athul H.</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Athul H. is an AI Product Designer. I design apps and websites that are simple to use.">
-<meta property="og:title" content="Athul H. · AI Product Designer">
-<meta property="og:description" content="Case studies, experience and process. Open to full-time AI Product Designer roles.">
+<meta property="og:title" content="About · Athul H.">
+<meta property="og:description" content="Athul H. is an AI Product Designer. I design apps and websites that are simple to use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=optional" media="print" onload="this.media='all'">

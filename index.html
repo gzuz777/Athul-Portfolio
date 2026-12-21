@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#f4f6fa"><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f4f6fa"><script>
 (function(){
   const root=document.documentElement, key="athul.portfolio.theme", meta=document.querySelector('meta[name="theme-color"]');
   function read(){try{return localStorage.getItem(key)==="dark"}catch{return root.dataset.theme==="dark"}}
@@ -1285,13 +1288,8 @@ html body .w2-card[href="vitalink-ai-web-application.html"] .w2-media.devs img{w
 html body .w2-stars{display:inline-flex;gap:.14em;font-size:max(11px,3.3cqw);line-height:1}
 html body .w2-stars u{text-decoration:none;display:inline-block;background:linear-gradient(90deg,var(--sf) var(--f),var(--se) var(--f));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
-<style id="toolimg">
-html body .tk img.ti{width:auto;height:26px;max-width:none;flex:none;margin-right:-30px;object-fit:contain;stroke:none}
-html body .tk img.tl-stitch,html body .tk img.tl-miro,html body .tk img.tl-photoshop,html body .tk img.tl-claude{width:26px;border-radius:7px}
-html body .tk img.tl-framer{height:26px}
-html body .tk img.tl-figma{height:28px}
-</style>
-<style id="toolimg2">html body .tk img.tl-canva{width:26px;height:26px;border-radius:50%}</style>
+
+
 <style id="tickertransp">html body .ticker{background:transparent !important}</style>
 <style id="v1hero">
 :is(#home-v1,#home-v2) .ph-role{font-size:15px !important;padding:5px 12px !important;margin-bottom:12px !important}
