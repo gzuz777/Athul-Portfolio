@@ -2,7 +2,7 @@
 const f=document.querySelector("iframe"),log=document.querySelector('pre'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 f.onload=async()=>{try{
 let d=f.contentDocument,w=f.contentWindow,s=d.createElement("style");s.textContent="*{transition:none!important;animation:none!important;scroll-behavior:auto!important}";d.head.append(s);
-let n=0,err=new Set(),rect=e=>e.getBoundingClientRect();
+let n=0,err=new Set();if(w.getComputedStyle(d.querySelector('#contact h2 .hand')).overflowWrap!=='anywhere')err.add('old CSS');let dummy=0,rect=e=>e.getBoundingClientRect();
 for(let width of [320,360,390,430,600,768,801,901,1024,1440]){
  f.width=width;await wait(50);
  for(let mode of ['light','dark']){
@@ -22,4 +22,4 @@ for(let width of [320,360,390,430,600,768,801,901,1024,1440]){
  }}
  f.width=1024;d.querySelector('.xr-head').click();d.querySelector('#experience').scrollIntoView();log.textContent+=' done'
 }catch(e){log.textContent+=e.message}};
-f.src="about-me.html?v=cardcheck";</script>
+f.src="about-me.html?v=27e61740";</script>
