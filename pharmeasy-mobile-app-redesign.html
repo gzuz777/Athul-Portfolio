@@ -2422,7 +2422,7 @@ var tip=document.createElement('div');tip.className='pptip';tip.setAttribute('ar
 var canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 var tf={},tact=null;
 function theme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
-function docFor(k){return '<!doctype html><html lang="en" data-theme="'+theme()+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CSS+'</head><body>'+T[k]+'<script src="./contact-options.js"></script>
+function docFor(k){return '<!doctype html><html lang="en" data-theme="'+theme()+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CSS+'</head><body>'+T[k]+'<script src="./contact-options.js?v=mail-motion-3"></script>
 </body></html>'}
 function syncPanel(f){if(f&&f.contentDocument&&f.contentDocument.documentElement)f.contentDocument.documentElement.dataset.theme=theme()}
 new MutationObserver(function(){Object.keys(tf).forEach(function(k){syncPanel(tf[k])});syncPanel(fr)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

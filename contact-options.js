@@ -29,26 +29,38 @@
     #mailChoices :is(a,button):focus-visible{outline:2px solid var(--mc-focus);outline-offset:2px}
     #mailChoices #mailGmail{background:#294de7;color:white;border-color:#294de7}
     #mailChoices #mailGmail:hover{background:#193abe}
-    #mailChoices svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    #mailChoices svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     #mailChoices [role=status]:not(:empty){margin-top:14px;color:var(--mc-muted);font-weight:600;font-size:14px}
      
     #mailChoices #mailCopy.copied{background:var(--mc-hover);border-color:#32b787}
     #mailCopy .mailTick,#mailCopy.copied .copySheets{display:none}
     #mailCopy.copied .mailTick{display:block;stroke:#147951;stroke-width:2.6}
     html[data-theme=dark] #mailCopy.copied .mailTick{stroke:#66e6bb}
+    #mailChoices #mailCopy.copied{background:#d8faeb;color:#095a40}
+    #mailChoices #mailCopy.copied .mailTick{stroke:#095a40}
+    #mailChoices #mailDefault.moving{background:var(--mc-hover);border-color:var(--mc-focus)}
     @media(prefers-reduced-motion:no-preference){
+      #mailChoices[open] :is(#mailGmail,#mailCopy,#mailDefault){animation:mailRise .45s cubic-bezier(.2,.8,.2,1) backwards}
+      #mailChoices[open] #mailCopy{animation-delay:.08s}
+      #mailChoices[open] #mailDefault{animation-delay:.16s}
+      #mailChoices[open] :is(#mailGmail,#mailDefault).moving,#mailChoices[open] #mailCopy.copied{animation:mailPress .42s ease-out}
+      #mailChoices #mailCopy.copied .mailTick{animation:mailPop .65s ease-out}
+      #mailChoices #mailCopy.copied .mailTick path{stroke-dasharray:25;animation:mailDraw .5s ease-out}
+      @keyframes mailPress{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:none}}
+      @keyframes mailPop{0%{transform:scale(.3)}55%{transform:scale(1.35)}100%{transform:none}}
+      @keyframes mailRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
       #mailChoices[open]{animation:mailEnter .22s ease-out}
       #mailChoices[open]::backdrop{animation:mailFade .18s ease-out}
       #mailChoices :is(a,button){transition:background-color .18s,transform .15s,border-color .18s}
       #mailChoices :is(a,button):active{transform:scale(.975)}
       #mailChoices #mailGmail.moving svg{animation:mailLaunch .46s ease-out}
       #mailChoices #mailDefault.moving svg{animation:mailTilt .5s ease-out}
-      #mailChoices #mailCopy.copied .mailTick{stroke-dasharray:25;animation:mailDraw .38s ease-out}
+
       #mailChoices [role=status]:not(:empty){animation:mailEnter .22s ease-out}
       @keyframes mailEnter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
       @keyframes mailFade{from{opacity:0}to{opacity:1}}
-      @keyframes mailLaunch{40%{transform:translate(8px,-8px);opacity:0}41%{transform:translate(-6px,6px);opacity:0}100%{transform:none;opacity:1}}
-      @keyframes mailTilt{30%{transform:translateY(-4px) rotate(-14deg)}65%{transform:rotate(8deg)}100%{transform:none}}
+      @keyframes mailLaunch{40%{transform:translate(15px,-15px);opacity:0}41%{transform:translate(-12px,12px);opacity:0}100%{transform:none;opacity:1}}
+      @keyframes mailTilt{30%{transform:translateY(-8px) rotate(-22deg)}65%{transform:rotate(8deg)}100%{transform:none}}
       @keyframes mailDraw{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
     }
     </style>
@@ -66,13 +78,44 @@
   find('#mailGmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
   find('#mailDefault').href = trigger.href;
   const copyButton=find('#mailCopy');
-  for(const link of [find('#mailDefault'),find('#mailGmail')]){
-    link.addEventListener('click',()=>{
-      copyButton.classList.remove('copied');
-      status.textContent='';
-      link.classList.remove('moving');
+  const gmail=find('#mailGmail'), mail=find('#mailDefault');
+  let pending;
+  function reset(){
+    clearTimeout(pending);
+    for(const el of [gmail,mail,copyButton]){
+      el.classList.remove('moving','copied');
+      el.firstChild.nodeValue=el.dataset.label;
+    }
+    status.textContent='';
+  }
+  for(const el of [gmail,mail,copyButton])el.dataset.label=el.firstChild.nodeValue;
+  dialog.addEventListener('close',reset);
+  for(const link of [mail,gmail]){
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.defaultPrevented)return;
+      reset();
       void link.offsetWidth;
       link.classList.add('moving');
+      const web=link===gmail;
+      link.firstChild.nodeValue=web?'Opening Gmail…':'Opening mail app…';
+      function finish(){
+        reset();
+        status.textContent=web?'If Gmail didn’t open, try copying the address.':'If your mail app doesn’t open, use Gmail or copy the address.';
+      }
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+        pending=setTimeout(finish,800);
+        return;
+      }
+      event.preventDefault();
+      pending=setTimeout(()=>{
+        if(!dialog.open)return;
+        pending=setTimeout(finish,700);
+        if(web){
+          const tab=window.open('about:blank','_blank');
+          if(tab){tab.opener=null;tab.location.replace(link.href);}
+          else location.assign(link.href);
+        }else location.assign(link.href);
+      },460);
     });
   }
   trigger.setAttribute('aria-haspopup','dialog');
@@ -89,12 +132,8 @@
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  find('#mailDefault').onclick = () => {
-    status.textContent = 'If your mail app doesn’t open, use Gmail or copy the address.';
-  };
-  find('#mailCopy').onclick = async () => {
-    copyButton.classList.remove('copied');
-    status.textContent='';
+  copyButton.onclick = async () => {
+    reset();
     void copyButton.offsetWidth;
     let copied = false;
     try {
@@ -109,7 +148,7 @@
       try { copied = document.execCommand('copy'); } catch {}
       if (copied) selection.removeAllRanges();
     }
-    if(copied)copyButton.classList.add('copied');
+    if(copied){copyButton.classList.add('copied');copyButton.firstChild.nodeValue='Copied!';}
     status.textContent = copied ? 'Email copied!' : 'Select the address above and copy it manually.';
   };
 })();
