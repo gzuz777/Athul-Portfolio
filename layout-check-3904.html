@@ -1,0 +1,25 @@
+<!doctype html><meta name="robots" content="noindex"><pre></pre><style>iframe{border:0;display:block}</style><iframe height="800"></iframe><script>
+const f=document.querySelector("iframe"),log=document.querySelector('pre'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{try{
+let d=f.contentDocument,w=f.contentWindow,s=d.createElement("style");s.textContent="*{transition:none!important;animation:none!important;scroll-behavior:auto!important}";d.head.append(s);
+let n=0,err=new Set(),rect=e=>e.getBoundingClientRect();
+for(let width of [320,360,390,430,600,768,801,901,1024,1440]){
+ f.width=width;await wait(50);
+ for(let mode of ['light','dark']){
+ d.documentElement.dataset.theme=mode;
+ let note=d.querySelector('#contact .note'),contact=d.querySelector('#contact');
+ if(w.getComputedStyle(note).borderRadius!=='18px'||rect(note).right>rect(contact).right+1)err.add(width+' note');
+ for(let h of d.querySelectorAll('.xr-head')){
+ if(h.getAttribute('aria-expanded')!=='true')h.click();
+ let p=h.nextElementSibling,m=p.querySelector('.job-meta,ul'),pair=p.querySelector('.project-pair');
+ let a=Math.round(rect(m).top-rect(h).bottom),b=pair?Math.round(rect(pair).top-rect(m).bottom):22;
+ if(a!==22||b!==22||p.clientHeight<40)err.add([width,p.id,a,b,p.clientHeight].join(' '));
+ for(let e of d.querySelectorAll('#experience .xr.act *,#contact,#contact *')){
+ if(e.clientWidth&&e.scrollWidth>e.clientWidth+3)err.add([width,e.className||e.tagName,e.scrollWidth-e.clientWidth].join(' '))}
+ n++;
+ }
+ log.textContent=n+' checks '+Array.from(err).join(' / ');
+ }}
+ f.width=1024;d.querySelector('.xr-head').click();d.querySelector('#experience').scrollIntoView();log.textContent+=' done'
+}catch(e){log.textContent+=e.message}};
+f.src="about-me.html?v=cardcheck";</script>

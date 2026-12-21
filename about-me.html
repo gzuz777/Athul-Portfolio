@@ -1563,6 +1563,28 @@ html[data-theme=dark] #blue-site #about .pf figcaption{color:var(--ink)!importan
 html[data-theme=dark] #blue-site :is(#process,#tools) .ux-card .ux-num{color:#a9bfff!important;-webkit-text-stroke:0;opacity:1}
 html[data-theme=dark] #blue-site #about .hx{background:none!important;text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#7599ff}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style>
+#blue-site #contact.connect .note{border-radius:18px!important;padding:24px 22px;max-width:calc(100% - 48px);overflow-wrap:anywhere}
+#blue-site #contact.connect .cbody,#blue-site #contact.connect .acts{min-width:0}
+#blue-site #contact.connect .acts a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){
+ #blue-site #contact.connect .cbody{padding:24px 18px}
+ #blue-site #contact.connect .note{margin:0 18px 24px;max-width:calc(100% - 36px)}
+ #blue-site #contact.connect .acts a{padding-inline:12px;font-size:14px!important}
+}
+html[data-theme=dark] #blue-site #contact.connect .note{background:#203e84!important;color:#f4f7ff!important}
+#blue-site #experience .xr-in>div{display:block;padding:22px clamp(16px,3vw,28px)}
+html #blue-site #experience .xr .job-meta{margin:0 0 22px;color:#52617a!important;line-height:1.55}
+html[data-theme=dark] #blue-site #experience .xr .job-meta{color:#becce2!important}
+#blue-site #experience .project-pair section{border-top-color:#d2dbe9!important}
+html[data-theme=dark] #blue-site #experience .project-pair section{border-top-color:#435675!important}
+#blue-site #experience .project-pair h3{flex-wrap:wrap;gap:6px 10px}
+#blue-site #experience .xr-head{padding-inline:clamp(16px,3vw,28px)}
+@media(max-width:900px){
+ #blue-site #experience .xr-head{grid-template-columns:minmax(0,1fr) 40px;gap:6px 10px;padding-block:18px}
+ #blue-site #experience .xr-head :is(.when,.xt,.xc){grid-column:1;text-align:left;min-width:0;overflow-wrap:anywhere}
+ #blue-site #experience .xr-head .pl{grid-column:2;grid-row:1/span 3}
+}
 </style></head>
 <body id="blue-site">
 
