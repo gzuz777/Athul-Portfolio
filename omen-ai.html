@@ -103,10 +103,15 @@ html.project-opening #intro2 .cover2.rv{opacity:1!important;transform:none!impor
   document.addEventListener("click",e=>{
     if(!e.target.closest("header a.logo") || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
     const nav=window.navigation;
-    const previous=nav?.entries?.()[nav.currentEntry.index-1];
-    if(isHome(previous?.url)){
+    if(!nav?.currentEntry || !nav.entries)return;
+    const entries=nav.entries();
+    const current=nav.currentEntry.index;
+    let i=current-1;
+    // A reader may have visited several chapter anchors in this study.
+    while(i>=0 && entries[i]?.url && new URL(entries[i].url).pathname===location.pathname)i--;
+    if(isHome(entries[i]?.url)){
       e.preventDefault();
-      history.back();
+      history.go(i-current);
     }
   });
   window.addEventListener("pageswap",e=>{
