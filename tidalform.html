@@ -1581,6 +1581,24 @@ html[data-theme=dark] #blue-site main .frame .zoomhint{box-shadow:none!important
 html[data-theme=dark] #blue-site main section.block .phase .pn{background:none!important}
 html[data-theme=dark] #blue-site main #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style id="chapter-layout">
+@media not all and (min-width:1200px) and (min-height:620px){
+  #blue-site{--chapter-surface:#f4f6fa;--header-height:96px;--chapter-height:66px}
+  html[data-theme=dark] #blue-site{--chapter-surface:#0c111e}
+  #blue-site .chap.chap{
+    position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--header-height))!important;
+    padding-block:8px;isolation:isolate;background:var(--chapter-surface)!important;
+  }
+  #blue-site .chap.chap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--chapter-surface);box-shadow:0 0 0 100vmax var(--chapter-surface);
+    clip-path:inset(0 -100vmax);
+  }
+  #blue-site .chap.chap nav#chap{position:relative;box-sizing:border-box;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+  #blue-site main :is(section[id],article[id]),#blue-site #contact{
+    scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-height) + var(--chapter-height) + 10px)!important
+  }
+}
 </style></head>
 <body id="blue-site">
 
@@ -1646,6 +1664,20 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
       </nav>
     </div>
   </div>
+<script>
+(function(){
+  const header=document.getElementById('top'), bar=document.querySelector('.chap');
+  function measure(){
+    document.body.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    document.body.style.setProperty('--chapter-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  }
+  measure();
+  if('ResizeObserver' in window){
+    const sizes=new ResizeObserver(measure);
+    sizes.observe(header);sizes.observe(bar);
+  }else window.addEventListener('resize',measure);
+})();
+</script>
 
   <div class="wrap"><section class="block" id="result"><div class="res"><div class="res-l"><p class="kick">The result</p><h2>Two ways to explore <em>Kochi</em></h2><ul class="res-pts"><li><b>Tour the city</b><span>Follow the Metro, cross the harbour and pause to frame a view.</span></li><li><b>Prepare a print</b><span>Check the size of a Kochi tile before downloading the STL.</span></li></ul><a class="pill main" href="https://gzuz777.github.io/Tidalform/">Open Tidalform ↗</a></div><div style="display:grid;align-items:center;background:#090e15"><img class="tf-shot" src="tidal/180.webp" alt="Aerial view of the Kochi city model"></div></div></section><section class="block" id="result2"><div class="phase"><div><p class="kick">Summary</p><h2>From a moving scene to a <em>physical model</em></h2></div></div><p class="tf-copy">I designed the camera controls, the four stages of scene detail and the print editor. The main decision was how to connect exploring a city with preparing a file for a printer.</p></section><section class="block" id="problem"><div class="phase"><div><p class="kick">Problem</p><h2>What will I actually <em>print?</em></h2></div></div><p class="tf-copy">A train pulls into Edappally. A ferry passes the High Court terminal. Those details make Kochi recognisable, but a visitor could reasonably expect the same view to appear in their print. The available STL covers a fixed area and excludes the animated vehicles.</p></section><section class="block" id="discover"><div class="phase"><div><p class="kick">Discover</p><h2>Two different <em>tasks</em></h2></div></div><p class="tf-copy">I walked through the process of choosing a view and preparing an export. Each task required different information.</p><div class="tf-grid"><div class="tf-card"><h3>Exploring</h3><p>Which neighbourhood am I looking at? Can I pause the train, rotate the scene and save this angle?</p></div><div class="tf-card"><h3>Printing</h3><p>Which area is in the file? How wide is the tile, and how much room will remain around it?</p></div></div></section><section class="block" id="define"><div class="phase"><div><p class="kick">Define</p><h2>Give each export a <em>clear purpose</em></h2></div></div><p class="tf-copy">A PNG preserves the camera view. An STL contains the geometry of the printable tile. I gave each its own preview and controls so visitors can see what they are about to download.</p></section><section class="block" id="hmw"><div class="phase"><div><p class="kick">How might we</p><h2>How might we keep the city <em>easy to explore?</em></h2></div></div><p class="tf-copy">How can someone follow a route through a dense scene, then check a printable model without losing track of which details belong to each view?</p></section><section class="block" id="solution"><div class="phase"><div><p class="kick">Solution</p><h2>Build up the scene in <em>four layers</em></h2></div></div><p class="tf-copy">Try the same camera angle at Edappally with different levels of detail. The fixed viewpoint makes it easier to see what each step adds.</p><div class="controls" role="group" aria-label="Scene detail"><button aria-pressed="true">01 &nbsp; Rails</button><button aria-pressed="false">02 &nbsp; Roads</button><button aria-pressed="false">03 &nbsp; Buildings</button><button aria-pressed="false">04 &nbsp; People and cars</button></div>
 <img id="scene" class="tf-shot" src="tidal/l1.webp" alt="Train on elevated tracks at Edappally"><p id="detail" aria-live="polite">The elevated line establishes the route through the scene.</p></section><section class="block" id="compare"><div class="phase"><div><p class="kick">Redesign</p><h2>Make the size limit <em>visible</em></h2></div></div><p class="tf-copy">I moved the fit check beside the width control. A 180 mm bed with a 5 mm margin on each side leaves 170 mm for the tile. Try resizing the example below.</p><div class="tf-grid"><div class="tf-card"><h3>Before downloading</h3><p>The outline shows the tile footprint on a sample printer bed. The full editor also lets you change bed depth, margins and vertical scale. Check the exported model in a slicer before printing.</p></div><div class="bed"><small>180 × 180 mm bed · 5 mm margin</small><div class="plate"><div class="tile"></div></div><label for="size">Tile width <strong id="mm">200 mm</strong></label><input type="range" min="120" max="210" value="200" id="size"><output for="size"></output><button id="fit">Set to 170 mm</button></div></div></section><section class="block" id="design"><div class="phase"><div><p class="kick">Design system</p><h2>One visual language for <em>rail and water</em></h2></div></div><p class="tf-copy">Thin outlines keep the tracks and streets readable against a dark background. Orange marks the active layer. On the water, the ferry’s turquoise cabin and blue hull identify the vessel, while its wake shows the direction of travel.</p></section><section class="block" id="screens"><div class="phase"><div><p class="kick">Screens</p><h2>Kochi at <em>street level</em></h2></div></div><p class="tf-copy">I brought platforms, footbridges, traffic and buildings into the same frame so the Metro feels connected to the surrounding streets.</p><div class="tf-grid"><figure><img class="tf-shot" src="tidal/l4.webp" alt="Edappally Metro station"><figcaption>Edappally · Elevated Metro</figcaption></figure><figure><img class="tf-shot" src="tidal/1190.webp" alt="Water Metro ferry"><figcaption>High Court · Water Metro</figcaption></figure></div></section><section class="block" id="impact"><div class="phase"><div><p class="kick">Impact</p><h2>What visitors can <em>do today</em></h2></div></div><p class="tf-copy">The published prototype lets visitors save a framed image, inspect a separate tile and check its footprint before exporting. I haven’t measured completion rates or print success yet.</p><a class="pill main" href="https://gzuz777.github.io/Tidalform/">Open Tidalform ↗</a></section><section class="block" id="learned"><div class="phase"><div><p class="kick">Learnings</p><h2>What I’d <em>test next</em></h2></div></div><p class="tf-copy">The hardest part was making the boundary between the tour and the printable area clear. I’d ask first-time visitors to frame a scene, describe what they expect the STL to contain and prepare a tile for their printer. Their answers would show where the transition needs work.</p><p class="tf-copy">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Kochi model from <a href="https://terraprinter.com/">TerraPrinter</a>. The tour uses illustrated architecture and simulated movement.</p><a class="pill" href="./?v=modes2#work">← All case studies</a></section>    <!-- ============ CONTACT ============ -->

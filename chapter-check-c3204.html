@@ -1,0 +1,25 @@
+<!doctype html><meta name="robots" content="noindex,nofollow"><title>Navigation layout check</title><pre id="log"></pre><iframe width="390" height="844" title="Study"></iframe><script>
+const pages=["tidalform.html","vitalink-ai-web-application.html","pharmeasy-mobile-app-redesign.html","paisawise-mobile-app-design.html","kotak-banking-app.html","daily-ui-challenge.html","omen-ai.html"], frame=document.querySelector('iframe'),log=document.getElementById('log');
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+(async()=>{
+for(const page of pages){
+ await new Promise(done=>{frame.onload=done;frame.src=page+'?v=check21'});
+ const d=frame.contentDocument,w=frame.contentWindow,h=d.querySelector('#top'),bar=d.querySelector('.chap'),nav=d.querySelector('#chap'),links=nav.querySelectorAll('a'),dest=d.querySelector(links[1].hash);
+ const rect=e=>e.getBoundingClientRect();
+ for(const width of [320,390,430,768,1024]){
+ frame.width=width;await tick();
+ for(const mode of ['dark','light']){
+ d.documentElement.dataset.theme=mode;
+ dest.scrollIntoView({behavior:'instant',block:'start'});await tick();
+ const clearance=Math.round(rect(dest).top-rect(bar).bottom);
+ w.scrollBy({top:350,behavior:'instant'});await tick();
+ const gap=Math.round(rect(bar).top-rect(h).bottom),pad=Math.round(rect(nav).top-rect(h).bottom),bg=w.getComputedStyle(bar).backgroundColor;
+ if(Math.abs(gap)>1||pad<5||clearance<0||bg.includes('rgba')||rect(nav).right>width||rect(nav).height<40)log.textContent+=['FAIL',page,width,mode,gap,pad,clearance,bg].join(' ')+'\n';
+ else log.textContent+='.';
+ }
+ }
+ log.textContent+=' '+page+'\n'
+}
+log.textContent+='Complete'
+})().catch(e=>log.textContent+=e.message)
+</script>

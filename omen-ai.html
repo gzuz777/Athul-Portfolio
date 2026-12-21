@@ -1605,6 +1605,24 @@ html[data-theme=dark] #blue-site main .frame .zoomhint{box-shadow:none!important
 html[data-theme=dark] #blue-site main section.block .phase .pn{background:none!important}
 html[data-theme=dark] #blue-site main #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style id="chapter-layout">
+@media not all and (min-width:1200px) and (min-height:620px){
+  #blue-site{--chapter-surface:#f4f6fa;--header-height:96px;--chapter-height:66px}
+  html[data-theme=dark] #blue-site{--chapter-surface:#0c111e}
+  #blue-site .chap.chap{
+    position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--header-height))!important;
+    padding-block:8px;isolation:isolate;background:var(--chapter-surface)!important;
+  }
+  #blue-site .chap.chap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--chapter-surface);box-shadow:0 0 0 100vmax var(--chapter-surface);
+    clip-path:inset(0 -100vmax);
+  }
+  #blue-site .chap.chap nav#chap{position:relative;box-sizing:border-box;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+  #blue-site main :is(section[id],article[id]),#blue-site #contact{
+    scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-height) + var(--chapter-height) + 10px)!important
+  }
+}
 </style></head>
 <body id="blue-site">
 
@@ -1654,7 +1672,21 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   <!-- chapter bar -->
   <div class="chap" aria-label="Case study chapters">
     <div class="wrap">
-<nav id="chap"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#audience">Audience</a><a href="#research">Research</a><a href="#sketches">Sketches</a><a href="#wireframes">Wireframes</a><a href="#screens">High fidelity</a><a href="#comparison">Final design</a><a href="#prototype">Prototype</a><a href="#learnings">Learnings</a></nav></div></div><div class="wrap">
+<nav id="chap"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#audience">Audience</a><a href="#research">Research</a><a href="#sketches">Sketches</a><a href="#wireframes">Wireframes</a><a href="#screens">High fidelity</a><a href="#comparison">Final design</a><a href="#prototype">Prototype</a><a href="#learnings">Learnings</a></nav></div></div>
+<script>
+(function(){
+  const header=document.getElementById('top'), bar=document.querySelector('.chap');
+  function measure(){
+    document.body.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    document.body.style.setProperty('--chapter-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  }
+  measure();
+  if('ResizeObserver' in window){
+    const sizes=new ResizeObserver(measure);
+    sizes.observe(header);sizes.observe(bar);
+  }else window.addEventListener('resize',measure);
+})();
+</script><div class="wrap">
 <section class="block omen-section" id="problem"><h2>Where do I <em>start?</em></h2><p>A crowded home screen can make even a simple request feel like work. I wanted someone opening Omen to see where to ask a question and know when the assistant had heard them.</p></section>
 <section class="block omen-section" id="solution"><h2>A clearer <em>first step</em></h2><p>I prioritised a few suggested prompts and kept the input controls together. I also planned for two moments that can leave people guessing. A status indicator would show when the app was working, and an error message would suggest what to try next.</p></section>
 <section class="block omen-section" id="audience"><h2>Who might <em>use Omen?</em></h2><p>I considered students, educators, people managing a household, older adults and professionals. Some might prefer speaking a request, while others might want to type or share an image.</p><div class="frame"><img src="omen/audience.png" width="1280" height="720" alt="People the assistant is designed for" loading="lazy"></div></section>
@@ -1721,8 +1753,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   var chap = document.querySelector('.chap');
-  function placeChap(){ chap.style.top = (top.getBoundingClientRect().height + 10) + 'px'; }
-  placeChap(); addEventListener('resize', placeChap);
+
 
   /* back: return to exactly where they came from on the home page; otherwise open the case studies */
   [].forEach.call(document.querySelectorAll('.js-back'), function(a){

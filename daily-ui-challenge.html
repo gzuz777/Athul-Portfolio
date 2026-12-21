@@ -1591,6 +1591,24 @@ html[data-theme=dark] #blue-site main .frame .zoomhint{box-shadow:none!important
 html[data-theme=dark] #blue-site main section.block .phase .pn{background:none!important}
 html[data-theme=dark] #blue-site main #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style id="chapter-layout">
+@media not all and (min-width:1200px) and (min-height:620px){
+  #blue-site{--chapter-surface:#f4f6fa;--header-height:96px;--chapter-height:66px}
+  html[data-theme=dark] #blue-site{--chapter-surface:#0c111e}
+  #blue-site .chap.chap{
+    position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--header-height))!important;
+    padding-block:8px;isolation:isolate;background:var(--chapter-surface)!important;
+  }
+  #blue-site .chap.chap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--chapter-surface);box-shadow:0 0 0 100vmax var(--chapter-surface);
+    clip-path:inset(0 -100vmax);
+  }
+  #blue-site .chap.chap nav#chap{position:relative;box-sizing:border-box;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+  #blue-site main :is(section[id],article[id]),#blue-site #contact{
+    scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-height) + var(--chapter-height) + 10px)!important
+  }
+}
 </style></head>
 <body id="blue-site">
 
@@ -1640,7 +1658,21 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   <!-- chapter bar -->
   <div class="chap" aria-label="Case study chapters">
     <div class="wrap">
-<nav id="chap"><a href="#about">About</a><a href="#shop">Product page</a><a href="#yoga">Sign-up</a><a href="#banking">Banking</a><a href="#music">Music player</a><a href="#hearing">Hearing aid</a></nav></div></div><div class="wrap">
+<nav id="chap"><a href="#about">About</a><a href="#shop">Product page</a><a href="#yoga">Sign-up</a><a href="#banking">Banking</a><a href="#music">Music player</a><a href="#hearing">Hearing aid</a></nav></div></div>
+<script>
+(function(){
+  const header=document.getElementById('top'), bar=document.querySelector('.chap');
+  function measure(){
+    document.body.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    document.body.style.setProperty('--chapter-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  }
+  measure();
+  if('ResizeObserver' in window){
+    const sizes=new ResizeObserver(measure);
+    sizes.observe(header);sizes.observe(bar);
+  }else window.addEventListener('resize',measure);
+})();
+</script><div class="wrap">
 <section class="block daily-section" id="about"><h2>Five <em>design exercises</em></h2><p>I started the Daily UI Challenge to practise interface design in Figma. I worked on two web pages and three mobile experiences, each with a different task in mind.</p><div class="frame"><img src="daily-ui/about.png" width="2560" height="1440" alt="Athul’s introduction to the Daily UI Challenge" loading="lazy"></div></section>
 <section class="block daily-section" id="shop"><h2>Shopping for a <em>graphic tee</em></h2><p>On the storefront, the featured tee takes centre stage. On the product page, shoppers can switch between front and back views while the price, sizes and Add to Bag button stay in place.</p><div class="frame"><img src="daily-ui/shop.png" width="5120" height="2880" alt="Clothing shop across desktop and laptop mockups" loading="lazy"></div><div class="frame"><img src="daily-ui/collection.png" width="2576" height="1518" alt="Yellow storefront with featured T-shirt and related items" loading="lazy"></div><div class="frame"><img src="daily-ui/product-front.png" width="2576" height="1518" alt="Product page with size selector and front view" loading="lazy"></div><div class="frame"><img src="daily-ui/product-back.png" width="2576" height="1518" alt="Back view with print detail and purchase controls" loading="lazy"></div></section>
 <section class="block daily-section" id="yoga"><h2>Joining <em>Yogzone</em></h2><p>I carried the illustrated yoga theme from the welcome screen into the sign-up form. The yellow button marks the main action, with social sign-in options underneath.</p><div class="frame"><img src="daily-ui/yoga.png" width="2560" height="1757" alt="Yogzone mobile sign-up flow" loading="lazy"></div><div class="frame"><img src="daily-ui/signup.png" width="1920" height="1317" alt="Welcome and account creation screens for Yogzone" loading="lazy"></div></section>
@@ -1703,8 +1735,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   var chap = document.querySelector('.chap');
-  function placeChap(){ chap.style.top = (top.getBoundingClientRect().height + 10) + 'px'; }
-  placeChap(); addEventListener('resize', placeChap);
+
 
   /* back: return to exactly where they came from on the home page; otherwise open the case studies */
   [].forEach.call(document.querySelectorAll('.js-back'), function(a){

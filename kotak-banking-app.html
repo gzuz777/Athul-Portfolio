@@ -1591,6 +1591,24 @@ html[data-theme=dark] #blue-site main .frame .zoomhint{box-shadow:none!important
 html[data-theme=dark] #blue-site main section.block .phase .pn{background:none!important}
 html[data-theme=dark] #blue-site main #result .res .res-l .kick{background:#dfe8ff!important;color:#102b68!important}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style id="chapter-layout">
+@media not all and (min-width:1200px) and (min-height:620px){
+  #blue-site{--chapter-surface:#f4f6fa;--header-height:96px;--chapter-height:66px}
+  html[data-theme=dark] #blue-site{--chapter-surface:#0c111e}
+  #blue-site .chap.chap{
+    position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--header-height))!important;
+    padding-block:8px;isolation:isolate;background:var(--chapter-surface)!important;
+  }
+  #blue-site .chap.chap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--chapter-surface);box-shadow:0 0 0 100vmax var(--chapter-surface);
+    clip-path:inset(0 -100vmax);
+  }
+  #blue-site .chap.chap nav#chap{position:relative;box-sizing:border-box;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+  #blue-site main :is(section[id],article[id]),#blue-site #contact{
+    scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-height) + var(--chapter-height) + 10px)!important
+  }
+}
 </style></head>
 <body id="blue-site">
 
@@ -1640,7 +1658,21 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   <!-- chapter bar -->
   <div class="chap" aria-label="Case study chapters">
     <div class="wrap">
-<nav id="chap"><a href="#context">Context</a><a href="#research">Research</a><a href="#home">Home</a><a href="#login">Login</a><a href="#send">Send money</a><a href="#statements">Statements</a><a href="#screens">Other screens</a><a href="#components">Components</a><a href="#palette">Palette</a><a href="#wireframes">Wireframes</a><a href="#prototype">Prototype</a></nav></div></div><div class="wrap"><section class="block kotak-section" id="context"><h2>Why I started</h2><p>My dad had just opened a Kotak account and asked me to send some money. I had to explore several menus before I found Send Money. When he asked for his balance, I opened the account overview. Only on my way back did I spot View Balance on the home screen.</p></section>
+<nav id="chap"><a href="#context">Context</a><a href="#research">Research</a><a href="#home">Home</a><a href="#login">Login</a><a href="#send">Send money</a><a href="#statements">Statements</a><a href="#screens">Other screens</a><a href="#components">Components</a><a href="#palette">Palette</a><a href="#wireframes">Wireframes</a><a href="#prototype">Prototype</a></nav></div></div>
+<script>
+(function(){
+  const header=document.getElementById('top'), bar=document.querySelector('.chap');
+  function measure(){
+    document.body.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    document.body.style.setProperty('--chapter-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  }
+  measure();
+  if('ResizeObserver' in window){
+    const sizes=new ResizeObserver(measure);
+    sizes.observe(header);sizes.observe(bar);
+  }else window.addEventListener('resize',measure);
+})();
+</script><div class="wrap"><section class="block kotak-section" id="context"><h2>Why I started</h2><p>My dad had just opened a Kotak account and asked me to send some money. I had to explore several menus before I found Send Money. When he asked for his balance, I opened the account overview. Only on my way back did I spot View Balance on the home screen.</p></section>
 <section class="block kotak-section" id="research"><h2>What people look for</h2><p>I checked Play Store reviews for similar frustrations. A <a href="https://www.storyly.io/post/10-statistics-mobile-banking-finance-app">Storyly article</a> I read during the project reported that 90% of mobile banking users checked balances and 79% viewed recent transactions. I used those two tasks to guide the home screen layout.</p><div class="frame"><img alt="Play Store reviews" height="720" loading="lazy" src="kotak/1.png" width="1280"/></div><div class="frame"><img alt="Problem statement" height="1000" loading="lazy" src="kotak/2.png" width="1400"/></div></section>
 <section class="block kotak-section" id="home"><h2>Home screen</h2><p>I put the balance and account number on a card above recent transactions. People can scan a QR code, send money, pay a contact or recharge directly from home. I placed Home and Profile at opposite ends of the navigation bar and grouped less frequent tasks in a vertical list.</p><div class="frame"><img alt="Home screen" height="1390" loading="lazy" src="kotak/3.png" width="2000"/></div></section>
 <section class="block kotak-section" id="login"><h2>A quieter login</h2><p>The text beneath the MPIN field looked like a warning. I removed the busy background and gave MPIN and Face ID a clear place on the screen.</p><div class="frame"><img alt="Login screen" height="1374" loading="lazy" src="kotak/4.png" width="2000"/></div></section>
@@ -1707,8 +1739,7 @@ html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9a
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   var chap = document.querySelector('.chap');
-  function placeChap(){ chap.style.top = (top.getBoundingClientRect().height + 10) + 'px'; }
-  placeChap(); addEventListener('resize', placeChap);
+
 
   /* back: return to exactly where they came from on the home page; otherwise open the case studies */
   [].forEach.call(document.querySelectorAll('.js-back'), function(a){

@@ -1716,6 +1716,24 @@ html[data-theme=dark] #blue-site #impact .mets .met .how:is(:hover,:focus-visibl
 #blue-site main .frame.mkf .viewfull{inset:auto 0 12px!important;margin-inline:auto!important;transform:none!important;width:fit-content;max-width:calc(100% - 16px);white-space:normal}
 #blue-site #impact .mets .met .mp{border-color:var(--line)}
 html[data-theme=dark] #blue-site #impact .mets .met .mp{opacity:1;color:var(--ink-2)!important}
+</style><style id="chapter-layout">
+@media not all and (min-width:1200px) and (min-height:620px){
+  #blue-site{--chapter-surface:#f4f6fa;--header-height:96px;--chapter-height:66px}
+  html[data-theme=dark] #blue-site{--chapter-surface:#0c111e}
+  #blue-site .chap.chap{
+    position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--header-height))!important;
+    padding-block:8px;isolation:isolate;background:var(--chapter-surface)!important;
+  }
+  #blue-site .chap.chap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--chapter-surface);box-shadow:0 0 0 100vmax var(--chapter-surface);
+    clip-path:inset(0 -100vmax);
+  }
+  #blue-site .chap.chap nav#chap{position:relative;box-sizing:border-box;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+  #blue-site main :is(section[id],article[id]),#blue-site #contact{
+    scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-height) + var(--chapter-height) + 10px)!important
+  }
+}
 </style></head>
 <body id="blue-site">
 
@@ -1784,6 +1802,20 @@ html[data-theme=dark] #blue-site #impact .mets .met .mp{opacity:1;color:var(--in
       </nav>
     </div>
   </div>
+<script>
+(function(){
+  const header=document.getElementById('top'), bar=document.querySelector('.chap');
+  function measure(){
+    document.body.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    document.body.style.setProperty('--chapter-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  }
+  measure();
+  if('ResizeObserver' in window){
+    const sizes=new ResizeObserver(measure);
+    sizes.observe(header);sizes.observe(bar);
+  }else window.addEventListener('resize',measure);
+})();
+</script>
 
   <div class="wrap">
 
@@ -2191,8 +2223,7 @@ html[data-theme=dark] #blue-site #impact .mets .met .mp{opacity:1;color:var(--in
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   var chap = document.querySelector('.chap');
-  function placeChap(){ chap.style.top = (top.getBoundingClientRect().height + 10) + 'px'; }
-  placeChap(); addEventListener('resize', placeChap);
+
 
   /* back: return to exactly where they came from on the home page; otherwise open the case studies */
   [].forEach.call(document.querySelectorAll('.js-back'), function(a){
