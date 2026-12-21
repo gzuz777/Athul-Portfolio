@@ -1717,12 +1717,48 @@ html[data-theme=dark] #blue-site main .ba-c.bf .ci{stroke:#ffab89}
 html[data-theme=dark] #blue-site main .ba-c.af2 .ci{stroke:#79ded2}
 @media(max-width:640px){html[data-theme=dark] #blue-site main .ba-row{background:#131e34!important}}
 html[data-theme=dark] #blue-site #top .menu .cta:focus-visible{outline-color:#9ab1ff}
+</style><style>
+#blue-site .homeBar{position:sticky;top:0;z-index:80;background:#e6eaf2;padding-top:env(safe-area-inset-top,0px)}
+#blue-site .homeBar .azNav{padding-block:clamp(10px,1.65svh,18px)}
+#blue-site .homeBar .azNav nav a{display:inline-flex;align-items:center;min-height:40px}
+#blue-site .homeBar.raised{background:#e6eaf2f7;box-shadow:0 1px 0 #1526451f;backdrop-filter:blur(14px)}
+html[data-theme=dark] #blue-site .homeBar{background:#0a101c}
+html[data-theme=dark] #blue-site .homeBar.raised{background:#111b30fa;box-shadow:0 1px 0 #91aaff40}
+#blue-site #top.azHero{display:flow-root;scroll-margin-top:calc(var(--home-bar,96px) + 24px)}
+#blue-site #top .azScene{margin-top:0}
+#blue-site :is(#work,#contact){scroll-margin-top:calc(var(--home-bar,96px) + 12px)!important}
+@media(max-width:900px){
+ #blue-site .homeBar .azNav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;align-items:center;padding-block:4px}
+ #blue-site .homeBar .availability{justify-self:start}
+ #blue-site .homeBar .azNav nav{grid-column:1/-1;grid-row:2;justify-self:center;gap:clamp(14px,5vw,32px);margin:0}
+ #blue-site .homeBar .azNav nav a{font-size:14px;white-space:nowrap}
+ #blue-site .homeBar .azNav .azLink i{display:none}
+}
+@media(max-width:390px){#blue-site .homeBar .azNav{gap:0 5px;padding-inline:3%}
+ #blue-site .homeBar .azNav .availability{font-size:11px;padding-inline:7px;gap:4px}
+ #blue-site .homeBar .azNav .azLink span{padding-inline:7px}
+ #blue-site .homeBar #modeSwitch{width:46px}
+}
+@media(max-width:350px){#blue-site .homeBar .availability span{display:none}}
+@media(prefers-reduced-motion:no-preference){#blue-site .homeBar{transition:background-color .2s,box-shadow .2s}}
 </style></head>
 <body id="blue-site">
 
+<div class="az homeBar"><div class="azShell">
+<header class="azNav"><a class="availability" href="#contact"><i aria-hidden="true"></i>Open to work<span>· India</span></a><nav aria-label="Main"><a href="#top">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
+<button type="button" id="modeSwitch" role="switch" aria-label="Dark mode" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 80 36"><circle fill="#fff" cx="17" cy="14" r="7"/><path fill="#ffce44" d="M0 27L13 20 21 24 31 14 53 33H0Z"/><path fill="#eaa22b" d="M0 29L12 26 19 31 36 20 58 36H0Z"/><g id="nightSky"><rect width="80" height="36" fill="#0d2b42"/><path fill="#fff" d="M61 4a8 8 0 1 1-11 10A8 8 0 0 0 61 4"/><path fill="#496780" d="M0 36L30 17 44 26 53 20 71 30 80 23V36Z"/><path fill="#28445d" d="M0 36L27 22 48 32 65 22 80 30V36Z"/><g fill="white"><circle cx="34" cy="9" r="1"/><circle cx="44" cy="15" r=".8"/><circle cx="70" cy="14" r="1"/><circle cx="42" cy="4" r=".65"/></g></g><circle id="modeThumb" cx="62" cy="18" r="15" fill="white"/></svg></button><script>document.getElementById("modeSwitch").setAttribute("aria-checked",String(document.documentElement.dataset.theme==="dark"))</script><a class="azLink" href="#contact"><span>Let’s connect</span><i aria-hidden="true">↗</i></a></header></div></div>
+<script>
+(()=>{
+ const bar=document.querySelector('.homeBar');
+ const measure=()=>document.documentElement.style.setProperty('--home-bar', Math.ceil(bar.getBoundingClientRect().height)+'px');
+ const pin=()=>bar.classList.toggle('raised',scrollY>8);
+ measure();pin();
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(bar);
+ else window.addEventListener('resize',measure);
+ window.addEventListener('scroll',pin,{passive:true});
+})();
+</script>
 <div class="az azHero" id="top"><div class="azShell">
-<header class="azNav"><a class="availability" href="#contact"><i aria-hidden="true"></i>Open to work<span>· India</span></a><nav aria-label="Main"><a href="./">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
-<button type="button" id="modeSwitch" role="switch" aria-label="Dark mode" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 80 36"><circle fill="#fff" cx="17" cy="14" r="7"/><path fill="#ffce44" d="M0 27L13 20 21 24 31 14 53 33H0Z"/><path fill="#eaa22b" d="M0 29L12 26 19 31 36 20 58 36H0Z"/><g id="nightSky"><rect width="80" height="36" fill="#0d2b42"/><path fill="#fff" d="M61 4a8 8 0 1 1-11 10A8 8 0 0 0 61 4"/><path fill="#496780" d="M0 36L30 17 44 26 53 20 71 30 80 23V36Z"/><path fill="#28445d" d="M0 36L27 22 48 32 65 22 80 30V36Z"/><g fill="white"><circle cx="34" cy="9" r="1"/><circle cx="44" cy="15" r=".8"/><circle cx="70" cy="14" r="1"/><circle cx="42" cy="4" r=".65"/></g></g><circle id="modeThumb" cx="62" cy="18" r="15" fill="white"/></svg></button><script>document.getElementById("modeSwitch").setAttribute("aria-checked",String(document.documentElement.dataset.theme==="dark"))</script><a class="azLink" href="#contact"><span>Let’s connect</span><i aria-hidden="true">↗</i></a></header>
 <section class="azScene" aria-label="Introduction">
 <svg class="azWord" viewBox="0 0 1320 300" aria-hidden="true"><defs><linearGradient id="faded" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".04"/></linearGradient></defs><text x="0" y="245" font-size="276" textLength="1320" lengthAdjust="spacingAndGlyphs" font-weight="800" letter-spacing="-16" fill="url(#faded)">DESIGNER</text></svg>
 <div id="v1Photo" class="ph-photo azPortrait" role="button" tabindex="0" aria-label="Tap Athul’s portrait to say hi">
