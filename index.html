@@ -1930,6 +1930,9 @@ html.portrait-trip::view-transition-new(root){animation:trip-in .48s .20s ease-o
 @keyframes trip-in{from{opacity:0}}
 @keyframes trip-sticker{from{opacity:0;scale:.65;rotate:-14deg}to{opacity:1;scale:1;rotate:0deg}}
 @keyframes trip-text{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+html.portrait-trip::view-transition-group(portrait-note){z-index:5}
+html.portrait-trip::view-transition-old(portrait-note){animation:trip-out .14s ease-in both}
+html.portrait-trip::view-transition-new(portrait-note){animation:trip-in .24s .65s ease-out both}
 html.portrait-trip::view-transition-group(orbit-chip-0){z-index:4}
 html.portrait-trip::view-transition-old(orbit-chip-0){animation:trip-sticker .24s ease-in reverse both}
 html.portrait-trip::view-transition-new(orbit-chip-0){animation:trip-sticker .32s 475ms cubic-bezier(.2,1.55,.4,1) both}
@@ -1985,6 +1988,13 @@ html.portrait-trip::view-transition-new(orbit-chip-5){animation:trip-sticker .32
     const named=[photo];
     root.classList.add("portrait-trip");
     photo.style.viewTransitionName="athul-photo";
+    if(home){
+      const note=document.querySelector("#v1Photo .portraitNote");
+      if(note){
+        note.style.viewTransitionName="portrait-note";
+        named.push(note);
+      }
+    }
     const items=home?"#v1Photo .azChip":"#about .bio > *";
     document.querySelectorAll(items).forEach((item,i)=>{
       item.style.viewTransitionName=(home?"orbit-chip-":"about-line-")+i;
@@ -2033,7 +2043,7 @@ html.portrait-trip::view-transition-new(orbit-chip-5){animation:trip-sticker .32
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   if(reduced.matches || !portrait.animate)return;
   const scene=hero.getBoundingClientRect(), size=portrait.offsetWidth;
-  if(!size || scene.bottom<=0 || scene.top>=innerHeight || document.documentElement.classList.contains("portrait-trip"))return;
+  if((location.hash && location.hash!=="#top") || !size || scene.bottom<=0 || scene.top>=innerHeight || document.documentElement.classList.contains("portrait-trip"))return;
   const word=hero.querySelector(".azWord");
   hero.addEventListener("pointermove",e=>{
     if(e.pointerType!=="mouse" || reduced.matches)return;
