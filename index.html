@@ -11,20 +11,125 @@
   apply(read());
   window.addEventListener("pageshow",()=>apply(read()));
   window.addEventListener("storage",e=>{if(!e.key||e.key===key)apply(read())});
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let wave;
   document.addEventListener("click",e=>{
-    if(!e.target.closest("#modeSwitch"))return;
+    const button=e.target.closest("#modeSwitch");
+    if(!button)return;
     const dark=root.dataset.theme!=="dark";
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      root.classList.add("modeChanging");
-      clearTimeout(timer);
-      timer=setTimeout(()=>root.classList.remove("modeChanging"),390);
+    const update=()=>{
+      apply(dark);
+      try{localStorage.setItem(key,root.dataset.theme)}catch{}
+    };
+    if(wave){
+      wave.skipTransition();
+      root.classList.remove("theme-wave");
+      wave=null;
     }
-    apply(dark);
-    try{localStorage.setItem(key,root.dataset.theme)}catch{}
+    if(reduce.matches || !document.startViewTransition)return update();
+    const rect=button.getBoundingClientRect();
+    const x=rect.left+rect.width/2, y=rect.top+rect.height/2;
+    const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+    root.style.setProperty("--wave-center",x+"px "+y+"px");
+    root.style.setProperty("--wave-radius",radius+"px");
+    root.classList.add("theme-wave");
+    try{
+      const transition=wave=document.startViewTransition(update);
+      transition.finished.finally(()=>{
+        if(wave===transition){
+          wave=null;
+          root.classList.remove("theme-wave");
+        }
+      });
+    }catch{
+      root.classList.remove("theme-wave");
+      update();
+    }
   });
-  let timer;
 })();
-</script><style>html{background:#f4f6fa;color:#0d1016}</style><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+</script>
+<style>
+@keyframes theme-reveal{
+  from{clip-path:circle(0px at var(--wave-center))}
+  to{clip-path:circle(var(--wave-radius) at var(--wave-center))}
+}
+html.theme-wave::view-transition-old(root),html.theme-wave::view-transition-new(root){
+  animation:none;mix-blend-mode:normal
+}
+html.theme-wave::view-transition-new(root){animation:theme-reveal .72s cubic-bezier(.45,0,.18,1) both}
+html.theme-wave #modeThumb,html.theme-wave #nightSky{transition:none!important}
+</style><style>
+@view-transition{navigation:auto}
+html.project-opening::view-transition-group(project-cover){
+  animation-duration:.68s;animation-timing-function:cubic-bezier(.22,.75,.2,1);
+  overflow:hidden;border-radius:20px
+}
+html.project-opening::view-transition-old(project-cover),
+html.project-opening::view-transition-new(project-cover){
+  height:100%;width:100%;object-fit:contain;animation-duration:.42s;animation-delay:.14s;animation-fill-mode:both
+}
+html.project-opening::view-transition-group(root){animation-duration:.48s}
+html.project-opening #intro2 .cover2.rv{opacity:1!important;transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}
+}
+</style>
+<script>
+(()=>{
+  const root=document.documentElement;
+  function share(vt,el){
+    if(!el || matchMedia("(prefers-reduced-motion: reduce)").matches)return vt.skipTransition();
+    root.classList.add("project-opening");
+    el.style.viewTransitionName="project-cover";
+    const clear=()=>{
+      root.classList.remove("project-opening");
+      el.style.removeProperty("view-transition-name");
+    };
+    vt.finished.then(clear,clear);
+    window.addEventListener("pageshow",e=>{if(e.persisted)clear()},{once:true});
+  }
+  window.addEventListener("pageswap",e=>{
+    if(!e.viewTransition)return;
+    const card=Array.from(document.querySelectorAll(".azPair a")).find(a=>a.href===e.activation?.entry?.url);
+    share(e.viewTransition,card?.querySelector("figure"));
+  });
+  document.addEventListener("DOMContentLoaded",()=>{
+    const fine=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+    const badge=document.createElement("span");
+    badge.id="project-pointer";
+    badge.setAttribute("aria-hidden","true");
+    badge.textContent="View project";
+    document.body.append(badge);
+    const hide=()=>badge.classList.remove("show");
+    document.querySelectorAll(".azPair a figure").forEach(figure=>{
+      figure.addEventListener("pointermove",e=>{
+        if(!fine.matches||e.pointerType!=="mouse")return hide();
+        badge.style.left=Math.max(52,Math.min(innerWidth-52,e.clientX))+"px";
+        badge.style.top=Math.max(52,Math.min(innerHeight-52,e.clientY))+"px";
+        badge.classList.add("show");
+      });
+      figure.addEventListener("pointerleave",hide);
+      figure.addEventListener("pointerdown",hide);
+    });
+    for(const event of ["scroll","blur","pagehide","keydown","resize"])window.addEventListener(event,hide);
+    fine.addEventListener("change",hide);
+  });
+})();
+</script><style>
+#blue-site #project-pointer{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #blue-site #project-pointer{
+    display:grid;place-items:center;position:fixed;pointer-events:none;z-index:9999;
+    width:96px;height:96px;box-sizing:border-box;padding:15px;text-align:center;
+    background:#294ee7!important;color:white!important;border-radius:50%;
+    font:800 16px/1.15 Manrope,sans-serif;opacity:0;transform:translate(-50%,-50%) scale(.5);
+    transition:opacity .14s,transform .2s cubic-bezier(.25,1.5,.45,1)
+  }
+  #blue-site #project-pointer.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #blue-site:has(#project-pointer.show) .azPair figure,
+  #blue-site:has(#project-pointer.show) .azPair figure *{cursor:none!important}
+}
+</style><style>html{background:#f4f6fa;color:#0d1016}</style><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <title>Athul H. · AI Product Designer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
