@@ -1739,13 +1739,25 @@ html[data-theme=dark] #blue-site .homeBar.raised{background:#111b30fa;box-shadow
  #blue-site .homeBar .azNav .azLink span{padding-inline:7px}
  #blue-site .homeBar #modeSwitch{width:46px}
 }
-@media(max-width:350px){#blue-site .homeBar .availability span{display:none}}
+@media(max-width:520px){
+ #blue-site .homeBar .azNav{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:7px 3%}
+ #blue-site .homeBar .azNav .availability{font-size:clamp(12px,3.4vw,14px);gap:5px;padding:8px 10px}
+ #blue-site .homeBar .azNav #modeSwitch{grid-area:1/2;justify-self:end}
+ #blue-site .homeBar .azNav nav{grid-area:2/1;justify-self:stretch;justify-content:space-between;gap:4px}
+ #blue-site .homeBar .azNav nav a,#blue-site .homeBar .azNav .azLink span{font-size:clamp(11px,3.35vw,14px)}
+ #blue-site .homeBar .azNav .azLink{grid-area:2/2;justify-self:end}
+ #blue-site .homeBar .azNav .azLink span{padding-inline:clamp(6px,2.2vw,12px)}
+}
+@media(min-width:901px) and (max-width:1080px){
+ #blue-site .homeBar .azNav,#blue-site .homeBar .azNav nav{gap:16px}
+ #blue-site .homeBar .azNav .availability{font-size:13px;padding-inline:12px}
+}
 @media(prefers-reduced-motion:no-preference){#blue-site .homeBar{transition:background-color .2s,box-shadow .2s}}
 </style></head>
 <body id="blue-site">
 
 <div class="az homeBar"><div class="azShell">
-<header class="azNav"><a class="availability" href="#contact"><i aria-hidden="true"></i>Open to work<span>· India</span></a><nav aria-label="Main"><a href="#top">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
+<header class="azNav"><a class="availability" href="#contact"><i aria-hidden="true"></i>Open to full-time roles <span>· India</span></a><nav aria-label="Main"><a href="#top">Home</a><a href="#work">Case studies</a><a href="about-me.html">About me</a></nav>
 <button type="button" id="modeSwitch" role="switch" aria-label="Dark mode" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 80 36"><circle fill="#fff" cx="17" cy="14" r="7"/><path fill="#ffce44" d="M0 27L13 20 21 24 31 14 53 33H0Z"/><path fill="#eaa22b" d="M0 29L12 26 19 31 36 20 58 36H0Z"/><g id="nightSky"><rect width="80" height="36" fill="#0d2b42"/><path fill="#fff" d="M61 4a8 8 0 1 1-11 10A8 8 0 0 0 61 4"/><path fill="#496780" d="M0 36L30 17 44 26 53 20 71 30 80 23V36Z"/><path fill="#28445d" d="M0 36L27 22 48 32 65 22 80 30V36Z"/><g fill="white"><circle cx="34" cy="9" r="1"/><circle cx="44" cy="15" r=".8"/><circle cx="70" cy="14" r="1"/><circle cx="42" cy="4" r=".65"/></g></g><circle id="modeThumb" cx="62" cy="18" r="15" fill="white"/></svg></button><script>document.getElementById("modeSwitch").setAttribute("aria-checked",String(document.documentElement.dataset.theme==="dark"))</script><a class="azLink" href="#contact"><span>Let’s connect</span><i aria-hidden="true">↗</i></a></header></div></div>
 <script>
 (()=>{
