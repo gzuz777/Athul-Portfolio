@@ -1624,7 +1624,104 @@ html[data-theme=dark] #blue-site #experience .project-pair section{border-top-co
 </style><style>
 #blue-site #about .pf .st1{top:9%;right:-10px;font-size:clamp(12px,1.1vw,14px);padding:8px 10px;line-height:1.4}
 @media(max-width:400px){#blue-site #about .pf .st1{right:0;max-width:100%;white-space:normal}}
-</style></head>
+</style><style id="orbit-polaroid">
+@view-transition{navigation:auto}
+html.portrait-trip::view-transition-group(athul-photo){
+  z-index:3;overflow:hidden;border-radius:49%;
+  animation-duration:.82s;animation-timing-function:cubic-bezier(.42,0,.16,1)
+}
+html.portrait-trip::view-transition-image-pair(athul-photo){isolation:isolate}
+html.portrait-trip::view-transition-old(athul-photo),
+html.portrait-trip::view-transition-new(athul-photo){
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  animation-duration:.36s;animation-delay:.23s;animation-fill-mode:both
+}
+html.portrait-trip::view-transition-old(root){animation:trip-out .30s ease-in both}
+html.portrait-trip::view-transition-new(root){animation:trip-in .48s .20s ease-out both}
+@keyframes trip-out{to{opacity:0}}
+@keyframes trip-in{from{opacity:0}}
+@keyframes trip-sticker{from{opacity:0;scale:.65;rotate:-14deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes trip-text{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+html.portrait-trip::view-transition-group(orbit-chip-0){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-0){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-0){animation:trip-sticker .32s 475ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-group(orbit-chip-1){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-1){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-1){animation:trip-sticker .32s 509ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-group(orbit-chip-2){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-2){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-2){animation:trip-sticker .32s 543ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-group(orbit-chip-3){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-3){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-3){animation:trip-sticker .32s 577ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-group(orbit-chip-4){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-4){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-4){animation:trip-sticker .32s 611ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-group(orbit-chip-5){z-index:4}
+html.portrait-trip::view-transition-old(orbit-chip-5){animation:trip-sticker .24s ease-in reverse both}
+html.portrait-trip::view-transition-new(orbit-chip-5){animation:trip-sticker .32s 645ms cubic-bezier(.2,1.55,.4,1) both}
+html.portrait-trip::view-transition-new(about-line-0){animation:trip-text .36s 245ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-1){animation:trip-text .36s 300ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-2){animation:trip-text .36s 355ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-3){animation:trip-text .36s 410ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-4){animation:trip-text .36s 465ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-5){animation:trip-text .36s 520ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-6){animation:trip-text .36s 575ms ease-out both}
+html.portrait-trip::view-transition-new(about-line-7){animation:trip-text .36s 630ms ease-out both}
+</style>
+<link rel="expect" href="#about" blocking="render">
+<script>
+(()=>{
+  const root=document.documentElement;
+  const base=new URL("./",location.href);
+  let clean=()=>{};
+  const home=onHome();
+  function onHome(){return location.pathname!==base.pathname+"about-me.html"}
+  function trip(e,leaving){
+    clean();
+    const vt=e.viewTransition;
+    if(!vt)return;
+    const activation=leaving?e.activation:window.navigation?.activation;
+    const other=leaving?activation?.entry?.url:activation?.from?.url;
+    if(!other)return;
+    const url=new URL(other);
+    if(url.origin!==base.origin)return;
+    const homeURL=home?location:url;
+    const aboutURL=home?url:location;
+    if(aboutURL.pathname!==base.pathname+"about-me.html" ||
+       ![base.pathname,base.pathname+"index.html"].includes(homeURL.pathname))return;
+    if((!leaving && location.hash && location.hash!==(home?"#top":"#about")) ||
+       (leaving && url.hash && url.hash!==(home?"#about":"#top")) ||
+       matchMedia("(prefers-reduced-motion: reduce)").matches)return vt.skipTransition();
+    const photo=document.querySelector(home?".portraitPhoto":"#about .ab-photo");
+    if(!photo)return vt.skipTransition();
+    if(home)window.dispatchEvent(new Event("portrait-trip-start"));
+    const bounds=photo.getBoundingClientRect();
+    if(bounds.bottom<60 || bounds.top>=innerHeight){
+      if(!leaving)return vt.skipTransition();
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+    const named=[photo];
+    root.classList.add("portrait-trip");
+    photo.style.viewTransitionName="athul-photo";
+    const items=home?"#v1Photo .azChip":"#about .bio > *";
+    document.querySelectorAll(items).forEach((item,i)=>{
+      item.style.viewTransitionName=(home?"orbit-chip-":"about-line-")+i;
+      named.push(item);
+    });
+    const clear=clean=()=>{
+      if(clean!==clear)return;
+      clean=()=>{};
+      root.classList.remove("portrait-trip");
+      named.forEach(el=>el.style.removeProperty("view-transition-name"));
+    };
+    vt.finished.then(clear,clear);
+  }
+  window.addEventListener("pageswap",e=>trip(e,true));
+  window.addEventListener("pagereveal",e=>trip(e,false));
+})();
+</script>
+</head>
 <body id="blue-site">
 
 
