@@ -1,10 +1,10 @@
 // Homepage sticker interactions. All temporary effects share one cleanup path.
 (() => {
  const $ = s => document.querySelector(s);
- const p = $('#v1Photo'), photo = $('.portraitPhoto'), view = $('.azView'), work = $('#work-h');
+ const p = $('#v1Photo'), photo = $('.portraitPhoto'), view = $('.azView');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const chips = [...p.querySelectorAll('.azChip')];
- const names = ['AI wireframe','UX visitor journey','UI button styles','Bike ride','Football shot','Video editing filmstrip'];
+ const names = ['AI wireframe','UX prototype','UI button styles','Bike ride','Football shot','Video editing filmstrip'];
  const style = document.createElement('style');
  style.textContent = `
  #blue-site #v1Photo .azChip{pointer-events:auto;cursor:pointer;touch-action:manipulation;z-index:6}
@@ -41,16 +41,61 @@
    #blue-site #top .azView.styled{transition:none}
  }
  #blue-site #v1Photo.playing .azChip{margin:0}
- #blue-site .journey-target{outline:3px solid #395bfa;outline-offset:4px}
- body:has(.orbit-panel) .travel-light{visibility:hidden}
- .travel-light{position:fixed;left:0;top:0;width:11px;height:11px;pointer-events:none;border-radius:100%;background:white;box-shadow:0 0 4px 2px #67ceff,0 0 16px 6px #426dff;z-index:12}
+ #blue-site .ux-demo{
+   --paper:#fff;--draw:#c4d1ed;--text:#112349;--active:#3456ed;
+   position:absolute;z-index:8;container-type:inline-size;box-sizing:border-box;
+   background:var(--paper);color:var(--text);border:1px solid var(--draw);
+   border-radius:18px;padding:clamp(9px,1vw,16px);box-shadow:0 8px 24px #0b204512;
+   font:600 clamp(12px,1vw,16px)/1.25 Inter,system-ui,sans-serif;
+ }
+ html[data-theme=dark] #blue-site .ux-demo{--paper:#14223c;--draw:#415881;--text:#f1f6ff;--active:#a8baff}
+ #blue-site .ux-demo .ux-bars{display:flex;gap:5px;margin-bottom:9px}
+ #blue-site .ux-bars i{height:3px;flex:1;border-radius:5px;background:var(--draw)}
+ #blue-site .ux-bars i.lit{background:var(--active)}
+ #blue-site .ux-demo .ux-head{display:flex;align-items:center;justify-content:space-between;color:var(--active);margin-bottom:9px}
+ #blue-site .ux-demo .ux-head span{font-size:.86em;font-variant-numeric:tabular-nums}
+ #blue-site .ux-demo .ux-grid{position:relative;height:65cqw}
+ #blue-site .ux-demo .ux-tile{
+   position:absolute;top:0;left:0;width:48%;height:100%;box-sizing:border-box;
+   padding:4cqw;border:1px solid var(--draw);border-radius:10px;overflow:hidden;
+   background:var(--paper);color:var(--text);text-decoration:none;display:block;
+ }
+ #blue-site .ux-demo .ux-tile:nth-child(2){left:52%}
+ #blue-site .ux-demo .ux-img{position:relative;display:block;background:var(--draw);height:34cqw;border-radius:6px;overflow:hidden}
+ #blue-site .ux-demo .ux-img img{width:100%;height:100%;object-fit:cover;opacity:0;display:block}
+ #blue-site .ux-demo .ux-img:before,#blue-site .ux-demo .ux-img:after{content:"";position:absolute;inset:49% -22%;background:var(--paper);transform:rotate(40deg)}
+ #blue-site .ux-demo .ux-img:after{transform:rotate(-40deg)}
+ #blue-site .ux-demo .ux-line{display:block;height:4cqw;background:var(--draw);border-radius:10px;margin-top:5cqw}
+ #blue-site .ux-demo .ux-line:last-child{width:64%;margin-top:3cqw}
+ #blue-site .ux-demo .ux-name{display:none;font-size:clamp(11px,7cqw,18px);margin-top:6cqw;line-height:1.1;letter-spacing:-.03em}
+ #blue-site .ux-demo.ready .ux-img:before,#blue-site .ux-demo.ready .ux-img:after,#blue-site .ux-demo.ready .ux-line{display:none}
+ #blue-site .ux-demo.ready .ux-name{display:block}
+ #blue-site .ux-demo.ready img{opacity:1}
+ #blue-site .ux-demo .ux-hand{position:absolute;z-index:3;width:11cqw;height:15cqw;left:32%;top:45%;filter:drop-shadow(0 2px 3px #0718354a);pointer-events:none;opacity:0}
+ #blue-site .ux-demo.opened .ux-tile:first-child{width:100%;border-color:var(--active)}
+ #blue-site .ux-demo.opened .ux-tile:nth-child(2){opacity:0;pointer-events:none}
+ #blue-site .ux-demo.opened .ux-img{height:41cqw}
+ #blue-site .ux-demo.opened .ux-name{margin-top:3cqw}
+ #blue-site .ux-demo .ux-link{
+   display:flex;align-items:center;justify-content:space-between;margin-top:9px;
+   padding:9px 10px;border-radius:10px;background:#304fe3;color:#fff;text-decoration:none;
+   font-size:clamp(11px,6cqw,15px);line-height:1.3;white-space:nowrap;
+ }
+ #blue-site .ux-demo .ux-link:focus-visible{outline:3px solid var(--active);outline-offset:2px}
+ #blue-site .ux-demo .ux-link:hover{background:#213dbd}
+ #blue-site .ux-demo:not(.opened) .ux-link{visibility:hidden}
+ @media(prefers-reduced-motion:no-preference){
+   #blue-site .ux-demo .ux-tile{transition:width .52s cubic-bezier(.2,.8,.2,1),opacity .16s,border-color .2s}
+   #blue-site .ux-demo .ux-img{transition:height .52s}
+   #blue-site .ux-demo img{transition:opacity .38s}
+ }
  `;
  document.head.append(style);
  p.removeAttribute('tabindex'); p.removeAttribute('role');
  photo.tabIndex=0; photo.setAttribute('role','button');photo.setAttribute('aria-label',p.getAttribute('aria-label'));p.removeAttribute('aria-label');
  let current=-1, panel, canvas, frame, timer;
  function reset(){
-   clearTimeout(timer);clearTimeout(demo);p.classList.remove('filming','split');view.classList.remove('journey-target');delete view.dataset.radius;view.style.removeProperty('--label');cancelAnimationFrame(frame);
+   clearTimeout(timer);clearTimeout(demo);p.classList.remove('filming','split');delete view.dataset.radius;view.style.removeProperty('--label');cancelAnimationFrame(frame);
    if(current>=0)chips[current].setAttribute('aria-pressed','false');
    if(panel?.contains(document.activeElement)) chips[current]?.focus({preventScroll:true});
    panel?.remove();canvas?.remove();panel=canvas=null;
@@ -94,7 +139,7 @@
  }
  // Original motion paths use the preview's 1280 x 720 coordinate system.
  const {sin,cos,PI,exp}=Math,T=2*PI,X=640,Y=308,blue='#395bfa',ink='#0c1220',white='#f5f8ff';
- let c,mesh,startPoint,goal,points,phoneScale;
+ let c,mesh,startPoint,goal;
  const imgs=[,,,photo];
  function loadFrame(n,url){const im=new Image();im.decoding='async';im.fetchPriority='low';im.src=url;imgs[n]=im}
  function preload(){
@@ -197,31 +242,70 @@ soccer(...pos(s),A(.6,.91,s)*end*(1+.46*sin(PI*clamp((s-.6)/2.16))),s*6)
 let d=Math.max(0,s-hit)
 if(d>0){for(let j=0;j<54;j++){let a=j*2.4,b=125+(j*53%139);at(goal[0]+cos(a)*b*d*.58,goal[1]-29+sin(a)*b*d-134*d+166*d*d,end,d*6+j,()=>box(-3,-6,6,12,1,[blue,'#ffb83f','#22cf97','#f95a91'][j%4]))}
 at(goal[0],goal[1]-125,A(0,.21,d)*end,-.08,()=>{box(-86,-29,172,58,29,'#dbff67');tx('GOAL!',0,0,32,ink,center)})}}
-function ux(s){
-let end=1-A(4.42,4.98,s)
-const pts=points
-for(let i=1;i<6;i++){
-let [x,y]=pts[i-1],[u,v]=pts[i],k=A(.57+(i-1)*.61,1.18+(i-1)*.61,s)
-if(i===5&&small()){
-  const edge=(stage.clientWidth-8)/phoneScale;
-  const path=[[x,y],[edge,y],[edge,v],[u,v]];
-  fade(end,()=>{for(let j=0;j<3;j++){
-    const z=clamp(k*3-j),a=path[j],b=path[j+1];
-    if(z>0)line([a,[mix(a[0],b[0],z),mix(a[1],b[1],z)]],blue,3);
-  }});
-  continue;
-}
-if(k>0)fade(end,()=>{let a=mix(x,u,k),b=mix(y,v,k);line([[x,y],[a,b]],blue,3);dot(a,b,8,blue);dot(a,b,4,white)})
-}
-for(let i=1;i<5;i++){
-let q=A(.9+(i-1)*.61,1.26+(i-1)*.61,s),[x,y]=pts[i]
-at(x,y,q*end,0,()=>{let on=s<1.65+(i-1)*.61;box(-133,-30,266,60,16,on?blue:white,on?blue:'#a5b9e2');dot(-102,0,17,on?white:'#dff8ef');tx(on?String(i):'✓',-102,0,18,on?blue:'#007560',center);tx(['','Discover the work','Choose a project','Explore decisions','Get in touch'][i],-73,0,17,on?white:ink)})
-}
-view.classList.toggle('journey-target',s>3.52 && s<4.7)
-}
-
+ // A short, self-contained prototype. The final link is a real project link.
+ function ux(){
+   const phone=small();
+   if(phone)p.classList.add('split');
+   const rect=stage.getBoundingClientRect(),cta=view.getBoundingClientRect();
+   const w=phone?Math.min(rect.width*.48,214,p.offsetWidth*.85):Math.min(Math.max(196,cta.width),300,(cta.top-rect.top-100)*1.38);
+   const projects=[$('#project-tidalform'),$('#project-vitalink-ai-web-application')];
+   panel=document.createElement('div');
+   panel.className='ux-demo';
+   panel.setAttribute('role','group');
+   panel.setAttribute('aria-label','From wireframe to case study');
+   panel.innerHTML=`
+     <div class="ux-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="ux-head"><b>Wireframe</b><span>01 / 03</span></div>
+     <div class="ux-grid" aria-hidden="true">
+       <svg class="ux-hand" viewBox="0 0 26 34"><path d="M2 2 24 20 14 21 9 31Z" fill="#fff" stroke="#14264b" stroke-width="2" stroke-linejoin="round"/></svg>
+     </div>
+     <a class="ux-link">View case study <span aria-hidden="true">↗</span></a>`;
+   const grid=panel.querySelector('.ux-grid'),link=panel.querySelector('a');
+   link.href=projects[0].closest('a').href;
+   link.setAttribute('aria-label','View Tidalform case study');
+   projects.forEach((project,i)=>{
+     const tile=document.createElement('div');
+     tile.className='ux-tile';
+     tile.innerHTML='<div class="ux-img"></div><b class="ux-name"></b><i class="ux-line"></i><i class="ux-line"></i>';
+     const image=new Image();image.alt='';image.src=project.querySelector('img').src;
+     tile.firstChild.append(image);
+     tile.querySelector('b').textContent=i?'VitaLink':'Tidalform';
+     grid.insertBefore(tile,grid.querySelector('svg'));
+   });
+   panel.style.width=w+'px';
+   stage.append(panel);
+   panel.style.left=(phone?rect.width*.742-w/2:cta.left-rect.left+(cta.width-w)/2)+'px';
+   panel.style.top=Math.max(4,phone?p.offsetTop+p.offsetWidth*.52-panel.offsetHeight/2:cta.top-rect.top-panel.offsetHeight-20)+'px';
+   function step(n){
+     panel.querySelector('.ux-head b').textContent=['Wireframe','Prototype','Final design'][n];
+     panel.querySelector('.ux-head span').textContent='0'+(n+1)+' / 03';
+     panel.querySelectorAll('.ux-bars i').forEach((el,i)=>el.classList.toggle('lit',i<=n));
+     if(n>=1)panel.classList.add('ready');
+     if(n===2){
+       panel.classList.add('opened');
+       if(!reduced.matches)link.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{delay:320,duration:300,fill:'backwards'});
+     }
+   }
+   if(reduced.matches){step(2);return}
+   step(0);
+   panel.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+   timer=setTimeout(()=>{
+     step(1);
+     grid.querySelector('svg').animate([
+       {opacity:0,transform:'translate(45cqw,28cqw)'},
+       {opacity:1,transform:'translate(45cqw,28cqw)',offset:.18},
+       {opacity:1,transform:'translate(0,0)',offset:.68},
+       {opacity:1,transform:'scale(.76)',offset:.79},
+       {opacity:0,transform:'scale(1)'}
+     ],{duration:1360,easing:'ease-in-out'});
+     timer=setTimeout(()=>{
+       grid.firstElementChild.animate([{scale:1},{scale:.93},{scale:1}],{duration:260});
+       step(2);
+     },950);
+   },1100);
+ }
  function art(id){
-   if(small() && (id===1||id===4)){
+   if(small() && id===4){
      p.classList.add('split');
    }
    const r=stage.getBoundingClientRect(),v=view.getBoundingClientRect(),f=photo.getBoundingClientRect();
@@ -229,16 +313,13 @@ view.classList.toggle('journey-target',s>3.52 && s<4.7)
    let scale=f.width/354,ox=f.left+f.width/2-r.left-X*scale,oy=f.top+f.height/2-r.top-Y*scale;
    let left=Math.max(0,ox+335*scale),right=Math.min(r.width,ox+945*scale);
    const cx=chip.left+chip.width/2-r.left,cy=chip.top+chip.height/2-r.top;
-   if(id===4||id===1){
+   if(id===4){
      left=phone?0:Math.min(cx-55,r.width*.54);right=r.width;
      scale=phone?Math.min(.87,r.width/588,p.offsetWidth/340):Math.min(v.width/288,r.height/505);
-     phoneScale=scale;ox=left;oy=0;startPoint=[(cx-left)/scale,cy/scale];
-     if(phone)startPoint=[r.width*.456/scale,(p.offsetTop+p.offsetWidth*(id===4?.40:.29))/scale];
+     ox=left;oy=0;startPoint=[(cx-left)/scale,cy/scale];
+     if(phone)startPoint=[r.width*.456/scale,(p.offsetTop+p.offsetWidth*.40)/scale];
      const targetX=phone?r.width*.741/scale:(v.left+v.width/2-r.left-left)/scale;
      goal=[targetX,phone?(p.offsetTop+p.offsetWidth*.54)/scale:(v.top-r.top)/scale-164];
-     const top=phone?(p.offsetTop+p.offsetWidth*.17)/scale:Math.max(42,(v.top-r.top)/scale-330);
-     const gap=phone?76:88;
-     points=[startPoint,...[0,1,2,3].map(j=>[targetX,top+gap*j]),[phone?(v.right-left-r.left-28)/scale:targetX+70,(v.top+v.height/2-r.top)/scale]];
    }
    if(id===0&&!mesh)buildMesh();
    if(id===5&&!imgs[4])preload();
@@ -247,7 +328,7 @@ view.classList.toggle('journey-target',s>3.52 && s<4.7)
    canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(r.height*dpr);
    Object.assign(canvas.style,{left:left+'px',top:'0',width:w+'px',height:r.height+'px'});
    stage.append(canvas);c=canvas.getContext('2d');
-   const draw=[wire,ux,null,bike,kick,strip][id];
+   const draw=[wire,null,null,bike,kick,strip][id];
    const start=performance.now();
    function tick(now){
      const t=reduced.matches?3.65:.56+Math.max(0,now-start)/1000;
@@ -268,6 +349,7 @@ view.classList.toggle('journey-target',s>3.52 && s<4.7)
      e.stopPropagation();const close=current===id;reset();if(close)return;
      current=id;el.setAttribute('aria-pressed','true');p.classList.add('playing');
      if(id===2){styles();if(!e.detail)panel.querySelector('button').focus({preventScroll:true})}
+     else if(id===1)ux();
      else if(photo.naturalWidth)art(id);else reset();
    });
  });
@@ -278,44 +360,4 @@ view.classList.toggle('journey-target',s>3.52 && s<4.7)
  window.addEventListener('pagehide',reset);
  window.addEventListener('portrait-trip-start',reset);
  reduced.addEventListener('change',reset);
- // Hand off the existing orbit light to the scroll path. No idle animation loop.
- const source=p.querySelector('.portraitOrbit i'), light=document.createElement('div');
- light.className='travel-light';light.setAttribute('aria-hidden','true');document.body.append(light);
- let pending=false,origin,lastX,lastY,docked=false;
- function travel(){
-   pending=false;
-   const h=work.getBoundingClientRect(), nav=$('.azNav').getBoundingClientRect();
-   const distance=Math.max(1,h.top+scrollY-nav.height-70),u=Math.min(1,scrollY/distance);
-   if(reduced.matches||u<=0||h.bottom<0||scrollY<1){
-     light.hidden=true;source.style.opacity='';origin=null;lastX=0;docked=false;return;
-   }
-   if(!origin){const r=source.getBoundingClientRect();origin=[r.left+r.width/2,r.top+r.height/2+scrollY]}
-   const w=document.documentElement.clientWidth;
-   const card=$(small()?'#project-tidalform':'#project-vitalink-ai-web-application').getBoundingClientRect();
-   const end=card.left+card.width*.165;
-   const finishY=card.top-6;
-   const k=1-u;
-   const x=k**3*origin[0]+3*k*k*u*w*.9375+3*k*u*u*w*.60+u**3*end;
-   const y=k**3*origin[1]+3*k*k*u*(nav.bottom+18)+3*k*u*u*Math.min(innerHeight*.86,finishY+340)+u**3*finishY;
-   const dx=x-lastX,dy=y-lastY;
-   if(lastX && u<1 && Math.hypot(dx,dy)>1 && !panel){
-     const trail=light.cloneNode();
-     trail.setAttribute('aria-hidden','true');trail.hidden=false;
-     document.body.append(trail);
-     const motion=trail.animate([{opacity:.65,scale:'.74'},{opacity:0,scale:'.15'}],{duration:225});
-     trail.style.transformOrigin='center';
-     trail.style.left=lastX-5+'px';trail.style.top=lastY-5+'px';trail.style.transform='none';
-     motion.onfinish=()=>trail.remove();
-   }
-   if(u===1&&!docked){docked=true;light.animate([{scale:'1'},{scale:'2.3'},{scale:'1'}],{duration:620})}
-   if(u<1)docked=false;
-   lastX=x;lastY=y;
-   source.style.opacity='0';light.hidden=false;
-   light.style.opacity=Math.min(1,Math.max(0,(h.top-nav.bottom)/28));
-   light.style.left=x-6+'px';light.style.top=y-6+'px';
- }
- function queue(){if(!pending){pending=true;requestAnimationFrame(travel)}}
- window.addEventListener('scroll',queue,{passive:true});
- window.addEventListener('resize',()=>{origin=null;queue()});
- reduced.addEventListener('change',queue);window.addEventListener('pageshow',queue);travel();
 })();
