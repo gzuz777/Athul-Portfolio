@@ -160,11 +160,28 @@ function wheel(x,y,t){
  for(let i=0;i<5;i++)line([[x,y],[x+6*cos(t*22+i*T/5),y+6*sin(t*22+i*T/5)]],'#caeaff',1)
  dot(x,y,2,'#fff')
 }
-function bike(t){
+// Fit the path to the visible canvas in portrait coordinates. The helmet
+// reaches 43 units beyond the wheels at 1.12x. Reserve extra room for shadow.
+function bikePath(width,height,ox,oy,scale){
+ const x=(ox+X*scale), y=(oy+Y*scale);
+ const inset=50+8/scale;
+ const radius=space=>Math.max(0,Math.min(212,space/scale-inset));
+ const rx=radius(Math.min(x,width-x));
+ const above=radius(y),below=radius(height-y);
+ return angle=>{
+   const ry=sin(angle)<0?above:below;
+   return [X+rx*cos(angle),Y+ry*sin(angle),Math.atan2(ry*cos(angle),-rx*sin(angle))];
+ };
+}
+function bike(t,path){
  let q=A(.58,1,t)*(1-A(4.19,4.63,t)),u=A(.75,4.5,t),a=PI+.08+T*u
  if(!q)return
- for(let j=46;j>=1;j--){let b=a-.019*j*sin(PI*u);fade((1-j/47)*q*.75,()=>dot(X+212*cos(b),Y+212*sin(b),3,'#245eff'))}
- at(X+212*cos(a),Y+212*sin(a),q*1.12,a+PI/2,()=>{
+ for(let j=46;j>=1;j--){
+   const [x,y]=path(a-.019*j*sin(PI*u));
+   fade((1-j/47)*q*.75,()=>dot(x,y,3,'#245eff'));
+ }
+ const [x,y,heading]=path(a);
+ at(x,y,q*1.12,heading,()=>{
  c.shadowColor='#12254a77';c.shadowBlur=7;dot(0,-13,25,'#f7faff');c.shadowColor='transparent'
  wheel(-21,0,t);wheel(21,0,t)
  line([[-21,0],[-4,-3],[10,-17],[21,0]],ink,4);line([[-21,0],[-13,-12],[0,-1],[9,-13]],'#3168fc',4)
@@ -328,7 +345,8 @@ at(goal[0],goal[1]-125,A(0,.21,d)*end,-.08,()=>{box(-86,-29,172,58,29,'#dbff67')
    canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(r.height*dpr);
    Object.assign(canvas.style,{left:left+'px',top:'0',width:w+'px',height:r.height+'px'});
    stage.append(canvas);c=canvas.getContext('2d');
-   const draw=[wire,null,null,bike,kick,strip][id];
+   const path=id===3?bikePath(w,r.height,ox-left,oy,scale):null;
+   const draw=[wire,null,null,t=>bike(t,path),kick,strip][id];
    const start=performance.now();
    function tick(now){
      const t=reduced.matches?3.65:.56+Math.max(0,now-start)/1000;
