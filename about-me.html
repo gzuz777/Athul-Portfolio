@@ -1628,6 +1628,15 @@ html[data-theme=dark] #blue-site #experience .project-pair section{border-top-co
 #blue-site #about .pf .st1{top:9%;right:-10px;font-size:clamp(12px,1.1vw,14px);padding:8px 10px;line-height:1.4}
 @media(max-width:400px){#blue-site #about .pf .st1{right:0;max-width:100%;white-space:normal}}
 </style><style id="orbit-polaroid">
+/* Keep both About badges above the moving portrait in either direction. */
+html.portrait-trip #about .pf .st1{view-transition-name:about-availability}
+html.portrait-trip #about .pf .st2{view-transition-name:about-experience}
+html.portrait-trip::view-transition-group(about-availability),
+html.portrait-trip::view-transition-group(about-experience){z-index:6}
+html.portrait-trip::view-transition-new(about-availability),
+html.portrait-trip::view-transition-new(about-experience){animation:trip-in .48s .20s ease-out both}
+html.portrait-trip::view-transition-old(about-availability),
+html.portrait-trip::view-transition-old(about-experience){animation:trip-out .30s ease-in both}
 @view-transition{navigation:auto}
 html.portrait-trip::view-transition-group(athul-photo){
   z-index:3;overflow:hidden;border-radius:49%;

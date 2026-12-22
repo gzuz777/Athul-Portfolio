@@ -1902,6 +1902,15 @@ html[data-theme=dark] #blue-site .homeBar.raised{background:#111b30fa;box-shadow
 }
 </style>
 <style id="orbit-polaroid">
+/* Keep both About badges above the moving portrait in either direction. */
+html.portrait-trip #about .pf .st1{view-transition-name:about-availability}
+html.portrait-trip #about .pf .st2{view-transition-name:about-experience}
+html.portrait-trip::view-transition-group(about-availability),
+html.portrait-trip::view-transition-group(about-experience){z-index:6}
+html.portrait-trip::view-transition-new(about-availability),
+html.portrait-trip::view-transition-new(about-experience){animation:trip-in .48s .20s ease-out both}
+html.portrait-trip::view-transition-old(about-availability),
+html.portrait-trip::view-transition-old(about-experience){animation:trip-out .30s ease-in both}
 
 html.portrait-trip::view-transition-group(athul-photo){
   z-index:3;overflow:hidden;border-radius:49%;
