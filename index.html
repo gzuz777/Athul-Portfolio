@@ -2090,7 +2090,7 @@ p.addEventListener('keydown',function(e){if(e.target.closest('.azChip'))return;i
  const {sin,cos,PI,random}=Math;
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const compact=matchMedia("(max-width: 860px)").matches;
- const stars=Array.from({length:compact?56:96},()=>[random(),random(),random()*6.28,random()]);
+ const stars=Array.from({length:compact?68:184},()=>[random(),random(),random()*6.28,random()]);
  let w,h,visible=false,frame=0,last=-100,scan=null;
  function resize(){
    const scale=Math.min(1,devicePixelRatio,960/Math.max(1,host.clientWidth));
@@ -2126,11 +2126,11 @@ p.addEventListener('keydown',function(e){if(e.target.closest('.azChip'))return;i
    }
    bg.fillStyle=night?"#b8eaff":"#4664de";
    for(const [x,y,a,b] of stars){
-     const s=.7+b*1.6;
+     const s=night?.55+b*1.15:.7+b*1.6;
      bg.globalAlpha=(.45+.38*sin(t*2+a))*(.25+b*.6);
-     const sx=(x*w+t*(6+b*13))%w, sy=y*h+10*sin(t+a);
+     const sx=night?x*w+10*sin(t*.58+a):(x*w+t*(6+b*13))%w, sy=y*h+10*sin(t+a);
      bg.fillRect(sx,sy,s,s);
-     if(night && b>.72){
+     if(night && b>.92){
        const ray=s*(1+1.6*bg.globalAlpha);
        bg.fillStyle="#fff";bg.fillRect(sx-ray,sy,2*ray+1,1);bg.fillRect(sx,sy-ray,1,2*ray+1);
        bg.fillStyle="#b8eaff";
@@ -2549,7 +2549,7 @@ p.addEventListener('keydown',function(e){if(e.target.closest('.azChip'))return;i
 
 
 
-<script src="./orbit.js?v=1"></script>
+<script src="./orbit.js?v=2"></script>
 <script src="./contact-options.js?v=mail-motion-3"></script>
 </body>
 </html>
