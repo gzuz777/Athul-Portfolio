@@ -43,14 +43,14 @@ function layout(){
   // Keep the same camera framing as the information card changes sides.
   const gutter=w*.04+card.offsetWidth+26
   const room=phone||low.matches?width:Math.max(w*.45,w-2*gutter)
-  scale=Math.min(room*.966,height*(phone?.84:.89))
+  scale=Math.min(room*.966,height*(phone?.90:low.matches?.89:1.08))
   if(!phone&&!low.matches){
    const drift=Math.max(0,gutter-(w-scale)/2)
    x=(w-scale)/2+(right?-drift:drift)
   }else x=left+(width-scale)/2
   const rest=top+Math.max(0,(height-1.49*scale)/2)
   const overflow=Math.max(0,rest+1.34*scale-bottom)
-  y=rest-overflow*Math.max(0,Math.min(1,(v-.22)/.46))
+  y=rest-overflow*Math.max(0,Math.min(1,(v-.45)/.23))
   if(phone){
    scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
    scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
@@ -76,10 +76,11 @@ $('#count').innerHTML='<em>0'+i+'</em> / 07'
 $('aside nav').innerHTML=[-2,-1,0,1,2].map(k=>{let j=(i+6+k)%7;return '<button class="'+(!k?'selected':'')+'" onclick="'+(k?'go('+(j+1)+')':'openPage(n)')+'">0'+(j+1)+'　'+layers[j][1]+'</button>'}).join('')
 if(motion){
 card.getAnimations().forEach(a=>a.cancel())
-card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay:630,duration:480,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})
-for(let el of [card,focusBox,$('#connector')]){el.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.opacity!=null)).forEach(a=>a.cancel());el.animate([{opacity:0},{opacity:0,offset:.62},{opacity:1}],{duration:1050})}
+const line=$("#wire");line.getAnimations().forEach(a=>a.cancel());line.animate([{strokeDashoffset:520},{strokeDashoffset:0}],{delay:1180,duration:540,fill:"backwards"})
+card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay:1230,duration:510,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})
+for(let el of [card,focusBox,$('#connector')]){el.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.opacity!=null)).forEach(a=>a.cancel());el.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:1640})}
 let start=performance.now(),titleEl=$('#card b')
-function decode(t){if(id!==serial)return;let p=(t-start-630)/420;titleEl.textContent=Array.from(title,(c,k)=>p>k/title.length?c:'AFX9+_03'[Math.random()*8|0]).join('');if(p<1)requestAnimationFrame(decode)}
+function decode(t){if(id!==serial)return;let p=(t-start-1230)/420;titleEl.textContent=Array.from(title,(c,k)=>p>k/title.length?c:'AFX9+_03'[Math.random()*8|0]).join('');if(p<1)requestAnimationFrame(decode)}
 requestAnimationFrame(decode)
 $('aside nav').animate([{transform:'translateY(24px)',opacity:.3},{transform:'none',opacity:1}],360)
 }
@@ -136,7 +137,7 @@ if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key))move(-1)}
 let last=0,startY
 let travel=0
 function stepCanvas(d,now){
- if((stepTime&&now-stepTime<840)||(!n&&d<0))return
+ if((stepTime&&now-stepTime<1240)||(!n&&d<0))return
  stepTime=now;move(d)
 }
 main.onwheel=e=>{

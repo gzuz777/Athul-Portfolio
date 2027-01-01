@@ -200,7 +200,7 @@
   wire.setAttribute('d',phone?'M'+a+' '+b+' V'+(b-10)+' H'+(n===3||cx<innerWidth/2?5:innerWidth-5)+' V'+ty+' H'+tx:'M'+a+' '+b+' H'+(tx-dir*24)+' L'+tx+' '+ty)
   const start=$('#connector rect');start.setAttribute('x',a-2.5);start.setAttribute('y',b-2.5)
   end.setAttribute('x',tx-2.5);end.setAttribute('y',ty-2.5)
-  const progress=motion?Math.min(100,Math.max(0,Math.floor((elapsed-395)/9))):100
+  const progress=motion?Math.min(100,Math.max(0,Math.floor((elapsed-1180)/8))):100
   if(progress===100&&focusBox.lastElementChild?.textContent==="100%")return
   const status=card.querySelector('#scanStatus')
   if(status)status.textContent=(progress===100?'Locked':'Scan')+' / '+String(progress).padStart(3,'0')+'%'
