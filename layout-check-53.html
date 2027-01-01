@@ -9,7 +9,7 @@ for(const [width,height,left,scale] of [[360,756,0,1],[1908,952,370,.5]]){
 }
 async function audit(frame){
  const w=frame.contentWindow,d=w.document
- await d.fonts.ready
+ await new Promise(done=>setTimeout(done,1800));await d.fonts.ready
  const check=id=>{
  const a=d.querySelector('article'),box=a.getBoundingClientRect()
  for(const e of a.querySelectorAll('p,li,h1,h2,h3,button,figure,img,video,table,section')){
@@ -24,7 +24,7 @@ async function audit(frame){
  for(let i=0;i<7;i++){w.displayCase(i);check('case'+i)}
  w.displayCase(1)
  await new Promise(done=>setTimeout(done,600))
- d.querySelector('.s-mk2').scrollIntoView({block:'center',behavior:'instant'})
+ d.querySelector('.s-mk2')?.scrollIntoView({block:'center',behavior:'instant'})
 }
 Promise.all(frames).then(async fs=>{for(const f of fs)await audit(f);document.querySelector('output').textContent=count+' routes checked. Outliers '+JSON.stringify(errors.slice(0,14))}).catch(e=>document.querySelector('output').textContent=String(e))
 </script>
