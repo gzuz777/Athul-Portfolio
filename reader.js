@@ -167,7 +167,7 @@ if(motion){
  if(main.hidden)return
  $('#figure').style.translate='0px 0px'
  if(!n)return
- $('#focus').animate([{scale:'1.42',opacity:0},{scale:'1.42',opacity:0,offset:.53},{scale:'.95',opacity:1,offset:.9},{scale:'1',opacity:1}],1000)
+ $('#focus').animate([{scale:'1.09',opacity:0},{scale:'1.09',opacity:0,offset:.53},{scale:'.99',opacity:1,offset:.9},{scale:'1',opacity:1}],1000)
  }).observe($('#count'),{childList:true})
 }
 if(motion){
@@ -192,5 +192,5 @@ if(motion){
  }
  requestAnimationFrame(frame)
  }
- new MutationObserver(()=>{if(n)reveal()}).observe(main,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(()=>{if(n===1)reveal()}).observe(main,{attributes:true,attributeFilter:['class']})
 }

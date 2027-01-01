@@ -40,17 +40,18 @@ function layout(){
    else{left=bounds.right+26;rightEdge=nav.left-12}
   }
   const width=Math.max(1,rightEdge-left),height=Math.max(1,bottom-top)
-  const close=n<=3,margin=phone?1.08:1.115
-  const zoom=[0,1.08,1.10,1.24,.91,.92,.745,.745][n]
-  scale=Math.min(width/(n===3?1.01:margin),height*zoom)
-  if(phone)scale=Math.min(height*(close?.99:v>.6?.72:.84),width*(n===3?1.08:.943))
-  // Keep the upper pair below the header, then track down to the lower pairs.
-  const travel=width-scale
-  x=left+travel/2+Math.max(0,travel*.32)*(.5-u)*2
-  if(phone)x+=n===3?.04*scale:(.5-u)*scale*.045
-  y=close?top+scale*(n===3?.01:.09):Math.max(top*.65,top+height*.64-v*1.5*scale)
+  // Keep the same camera framing as the information card changes sides.
+  const gutter=w*.04+card.offsetWidth+26
+  const room=phone||low.matches?width:Math.max(w*.45,w-2*gutter)
+  scale=Math.min(room*.966,height*(phone?.84:.89))
+  if(!phone&&!low.matches){
+   const drift=Math.max(0,gutter-(w-scale)/2)
+   x=(w-scale)/2+(right?-drift:drift)
+  }else x=left+(width-scale)/2
+  const rest=top+Math.max(0,(height-1.49*scale)/2)
+  const overflow=Math.max(0,rest+1.34*scale-bottom)
+  y=rest-overflow*Math.max(0,Math.min(1,(v-.22)/.46))
   if(phone){
-   y=close?top+Math.max(scale*.082,(height-scale*1.31)*.48):Math.max(top+scale*.04,bottom-scale*1.47)
    scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
    scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
   }
@@ -133,10 +134,23 @@ if(e.repeat)return
 if(['ArrowDown','ArrowRight','PageDown'].includes(e.key))move(1)
 if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key))move(-1)}
 let last=0,startY
-main.onwheel=e=>{if(e.ctrlKey||modal.open||Math.abs(e.deltaY)<3)return;let now=performance.now();if(now-stepTime>540&&now-last>90){stepTime=now;move(Math.sign(e.deltaY))}last=now}
+let travel=0
+function stepCanvas(d,now){
+ if((stepTime&&now-stepTime<840)||(!n&&d<0))return
+ stepTime=now;move(d)
+}
+main.onwheel=e=>{
+ if(e.ctrlKey||modal.open||Math.abs(e.deltaY)<1)return
+ const now=performance.now(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+ if(now-last>150||Math.sign(delta)!==Math.sign(travel))travel=0
+ last=now
+ if(Math.abs(travel)>=32)return
+ travel+=delta
+ if(Math.abs(travel)>=32)stepCanvas(Math.sign(delta),now)
+}
 main.ontouchstart=e=>startY=e.touches.length===1?e.touches[0].clientY:null
-main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();move(Math.sign(d))}startY=null}
-const canvas=$('canvas'),ctx=canvas.getContext('2d'),particles=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()*3+1])
+main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();stepCanvas(Math.sign(d),performance.now())}startY=null}
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),particles=Array.from({length:380},()=>[Math.random(),Math.random(),Math.random()*3+1])
 function resize(){
  canvas.width=innerWidth;canvas.height=innerHeight
  if(!detail.hidden)return
@@ -151,7 +165,16 @@ window.visualViewport?.addEventListener('resize',resize,{passive:true})
 document.fonts.ready.then(resize)
 let burst=0,painted=0
 function draw(t){if(!main.hidden&&!privacyScreen.open&&!document.querySelector('body>canvas')&&t-painted>42){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
-for(let [a,b,c] of particles){ctx.globalAlpha=.14+.17*Math.abs(Math.sin(t/1800+c));let x=a*innerWidth+Math.sin(t/2400+b*7)*9,y=b*innerHeight+Math.cos(t/3200+a*7)*14;let f=(t-burst)/930;if(f<1&&n){ctx.globalAlpha=.8*(1-f);let k=1-(1-f)**3;x=innerWidth*(.5+(a-.5)*k);y=innerHeight*(.42+(b-.42)*k)}ctx.fillRect(x,y,c,c);if(c<1.6)ctx.fillRect(x-3,y,8,1)}
+const w=innerWidth,h=innerHeight,amount=Math.min(particles.length,Math.max(90,Math.round(w*h/3000)))
+const pulse=Math.max(0,1-(t-burst)/1300)
+for(let i=0;i<amount;i++){
+ const [a,b,c]=particles[i],blue=i%5===0||n&&i%3===0
+ const x=a*w+Math.sin(t/3600+b*7)*6,y=b*h+Math.cos(t/4200+a*7)*9
+ const size=blue?2+c*.32:2+c
+ ctx.fillStyle=blue?'#3973d0':'#8291ae'
+ ctx.globalAlpha=blue?.48+.22*Math.sin(t/1800+c)+pulse*.15:.056+.045*Math.sin(t/2300+a*10)
+ ctx.fillRect(Math.round(x),Math.round(y),size,size)
+}
 }if(motion)requestAnimationFrame(draw)}
 scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRect();scene.style.visibility='visible';scene.style.transition=''
 // Routes are restored by the reader.

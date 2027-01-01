@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" stroke="#708098" stroke-width=".75" fill="none">
+<path d="M2 14H94M2 82H94M14 2V94M82 2V94" opacity=".7"/>
+<circle cx="48" cy="48" r="25"/><ellipse cx="48" cy="48" rx="13" ry="25"/>
+<path d="M23 48H73M48 23V73M27 34Q48 40 69 34M27 62Q48 56 69 62"/>
+</svg>

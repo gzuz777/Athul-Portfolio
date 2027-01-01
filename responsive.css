@@ -208,3 +208,18 @@
 #privacyScreen small{font:12px/1.5 M;letter-spacing:.7px;color:var(--grey);overflow-wrap:anywhere}
 #privacyScreen button:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
 .screenIdle main *,.screenIdle #detail *{animation-play-state:paused!important}
+
+main{background-size:41px 41px}
+main::before,main::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+main::before{inset:0;background:url(draft.svg);opacity:.76}
+main::after{width:clamp(54px,7vw,98px);aspect-ratio:1;right:10%;bottom:18%;background:center/contain no-repeat url(globe.svg);opacity:.48;transition:opacity .5s}
+main.active::after{opacity:.12}
+.dark main::before,.dark main::after{filter:brightness(1.8)}
+@media(max-width:800px){main::after{right:6%;bottom:auto;top:42%;width:44px}}
+@media(prefers-reduced-motion:no-preference){
+ main #scene,main.active #scene{transition:transform .92s cubic-bezier(.37,0,.32,1);will-change:transform}
+ main #armature .mechanism{rotate:calc(var(--fold)*.13);scale:.94;transition:rotate .55s,scale .55s,opacity .38s}
+ main.active #armature .mechanism{rotate:0deg;scale:1;transition:rotate .76s ease-in-out var(--lag),scale .72s ease-in-out var(--lag),opacity .48s var(--lag)}
+ main.active #armature .mist{animation:inkDrift 6s ease-in-out infinite alternate}
+ @keyframes inkDrift{from{opacity:.82;transform:translateY(.35%)}to{opacity:1;transform:translateY(-.65%)}}
+}

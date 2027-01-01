@@ -166,7 +166,7 @@
     o.arm.classList.toggle('selectedTool',o.id===n)
     if(o.hit)o.hit.tabIndex=n===o.id?-1:0
     if(motion&&o.id===n&&n!==3){
-     o.wrist.animate([{scale:1,rotate:'0deg'},{scale:1.045,rotate:(o.index%2?-6:6)+'deg',offset:.45},{scale:1,rotate:'0deg'}],{duration:970,easing:'ease-in-out'})
+     o.wrist.animate([{scale:1,rotate:'0deg'},{scale:1.015,rotate:(o.index%2?-2:2)+'deg',offset:.45},{scale:1,rotate:'0deg'}],{duration:970,easing:'ease-in-out'})
     }
    }
   }
@@ -180,7 +180,7 @@
   const originX=focusBox.offsetLeft,originY=focusBox.offsetTop
   dx+=(px-dx)*.09;dy+=(py-dy)*.09
   if(motion){
-   stage.style.transform='translate('+(7*Math.sin(t*1.27)+dx*9)+'px,'+(13*Math.cos(t*1.55)+dy*8)+'px)'
+   stage.style.transform='translate('+(3*Math.sin(t*.94)+dx*4)+'px,'+(5*Math.cos(t*1.04)+dy*4)+'px)'
    for(const o of nodes){
     const {arm,wrist,index:i,id}=o,sign=i%2?1:-1
     o.amount+=((arm.classList.contains('over')?1:0)-o.amount)*.1
@@ -189,9 +189,9 @@
     const bend=Math.cos(phase*1.32)*.68+Math.sin(phase*.86)*.32
     if(id===3)continue
     const selected=n===id
-    const a=sign*(swing*(selected?5:7)+dy*3-o.amount*4)+dx*3
+    const a=sign*(swing*(selected?1.6:2.5)+dy*1.2-o.amount*1.8)+dx*1.3
     arm.style.transform='rotate('+a+'deg)'
-    wrist.style.transform='rotate('+(bend*(selected?7:9)-a*.46+dx*3+(id===6?Math.sin(t*29)*3*Math.max(0,Math.sin(t*2.6)):0))+'deg)'
+    wrist.style.transform='rotate('+(bend*(selected?2.4:3.6)-a*.46+dx*1.3+(id===6?Math.sin(t*10)*.7*Math.max(0,Math.sin(t*2.6)):0))+'deg)'
    }
   }
   focusBox.style.translate=(cx-side/2-originX)+'px '+(cy-side/2-originY)+'px'
