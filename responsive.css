@@ -345,3 +345,35 @@ main.active::after{opacity:.12}
  main.active #focus,main.active #connector{animation:lockAfterZoom .72s both}
  @keyframes lockAfterZoom{0%,72%{opacity:0}100%{opacity:1}}
 }
+
+/* Keep the list and its associated exhibit on one shared baseline. */
+#study .s-mk2{margin-block:clamp(16px,1.65vw,28px) 0;align-items:start}
+#study .s-mk2>*{min-width:0;margin:0}
+#study .s-mkfig .s-frame,#study .s-mkfig img,#study .s-finds li,#study .s-finds li p{margin:0}
+#study .s-mk2 .s-finds{padding-inline-start:1.45em;display:grid;align-content:start;gap:clamp(14px,1.3vw,22px)}
+#study .s-finds li{padding-inline-start:.2em}
+#study .s-finds li::marker{font-variant-numeric:tabular-nums}
+#study .s-mkfig figcaption{margin-top:10px}
+#study :is(.s-bld-two,.s-cmp,.s-tf-grid,.s-res,.s-tp,.s-ba-row,.s-bld-r,.s-probs,.s-hmw,.s-mets,.s-lgrid,.s-bld-grid)>*{min-width:0;overflow-wrap:anywhere}
+#study :is(.s-cmp,.s-bld-two,.s-tf-grid,.s-res)>.s-frame{margin-block:0}
+#study :is(.s-aff,.s-vsteps,.s-bld-flow)>li{margin-block:0}
+#study :is(img,video,svg,iframe){max-inline-size:100%}
+#detail .metadata>*{min-width:0;overflow-wrap:anywhere}
+#detail .end>*{white-space:normal;overflow-wrap:anywhere}
+#detail .rise{transition-duration:.32s}
+@media(min-width:981px){
+ #study .s-mk2:has(.s-finds>li:nth-child(3):last-child) .s-finds{align-self:stretch;align-content:space-between}
+}
+@media(max-width:980px){
+ #study .s-mk2{gap:18px}
+ #study .s-step{padding-block:22px}
+ #study .s-mk2 .s-finds{gap:12px}
+ #study .s-mkfig figcaption{font-size:14px}
+ #detail.reading .metadata{gap:14px}
+ #detail .end{gap:10px}
+}
+@media(max-width:420px){
+ #detail.reading .metadata{gap:14px 10px}
+ #detail .end{grid-template-columns:minmax(0,1fr)}
+ #detail .end button{width:100%;justify-self:stretch;text-align:center}
+}

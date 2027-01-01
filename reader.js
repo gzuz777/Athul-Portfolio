@@ -5,7 +5,14 @@ let watch=new IntersectionObserver(entries=>entries.forEach(({target,isIntersect
  else if(motion&&!privacyScreen.open&&target.muted)target.play().catch(()=>{})
  }else if(isIntersecting){target.classList.add('visible');watch.unobserve(target)}
 }),{root:detail,threshold:0})
+const revealWatch=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting){
+  target.classList.add('visible')
+  revealWatch.unobserve(target)
+ }
+},{root:detail,rootMargin:'180px 0px'})
 function flourish(){
+ revealWatch.disconnect()
  watch.disconnect()
  if(detail.hidden)return
  article.querySelectorAll('.entry').forEach(item=>{
@@ -18,8 +25,11 @@ function flourish(){
  }
  })
  for(const el of article.querySelectorAll('.entry,.s-step,.s-frame,.s-block>h2,.s-phase,video')){
- if(motion&&el.tagName!=='VIDEO')el.classList.add('rise')
- watch.observe(el)
+ if(el.tagName==='VIDEO')watch.observe(el)
+ else if(motion&&!el.closest('.s-step,.s-phase')){
+  el.classList.add('rise')
+  revealWatch.observe(el)
+ }
  }
  if(motion){
   headingWatch.disconnect()
@@ -31,12 +41,13 @@ function flourish(){
 const headingWatch=new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.isIntersecting){
   headingWatch.unobserve(entry.target)
-  typeLabel(entry.target,240,900)
+  typeLabel(entry.target,50,650)
  }
 },{root:detail,threshold:.12})
 const typingNow=new WeakMap()
 function typeLabel(el,delay=0,duration=650,blank=true){
  if(!el||!motion||typingNow.has(el))return
+ if(el.closest('#study')&&el.textContent.length>64)return
  const home=!!el.closest('#welcome')
  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
  const texts=[]
@@ -120,6 +131,7 @@ function displayCase(i){
  detail.scrollTop=0
  
  for(let img of article.querySelectorAll('img')){
+ if(!img.closest('.cover')&&!img.hasAttribute('loading'))img.loading='lazy'
  img.decoding='async';img.tabIndex=0;img.setAttribute('role','button');img.dataset.hint='Zoom +'
  img.onclick=()=>{zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;zoom.showModal();zoom.scrollTop=0}
  img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
@@ -142,7 +154,7 @@ function displayCase(i){
 zoom.onclick=e=>{if(e.target===zoom)zoom.close();else if(e.target.tagName==='IMG')zoom.classList.toggle('full')}
 zoom.onclose=()=>zoom.classList.remove('full')
 document.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||privacyScreen.open)return
+ if(e.pointerType!=='mouse'||privacyScreen.open||compact.matches)return
  const target=e.target.closest('[data-hint]')
  const label=target?.dataset.hint||''
  if(hint.textContent!==label)hint.textContent=label
@@ -153,7 +165,15 @@ for(const event of ['click','scroll','pointerleave'])document.addEventListener(e
 function restore(){if(history.state?.i){back=history.state.back;render(history.state.i);if(history.state.case!=null)displayCase(history.state.case)}
 else if(layers.some(l=>'#'+l[0]===location.hash)){let i=1+layers.findIndex(l=>'#'+l[0]===location.hash);history.replaceState(null,'',location.pathname+location.search);go(i);openPage(i)}
 else if(location.hash.startsWith('#project/')){let i=projects.findIndex(p=>p[2]===location.hash.slice(9));if(i>=0){history.replaceState(null,'',location.pathname);go(1);openPage(1);readCase(i)}}}
-detail.addEventListener('scroll',()=>$('#bar').style.setProperty('--progress',(100*detail.scrollTop/Math.max(1,detail.scrollHeight-detail.clientHeight))+'%'),{passive:true})
+const progressBar=$('#bar')
+let progressFrame
+detail.addEventListener('scroll',()=>{
+ if(progressFrame)return
+ progressFrame=requestAnimationFrame(()=>{
+  progressFrame=0
+  progressBar.style.setProperty('--progress',(100*detail.scrollTop/Math.max(1,detail.scrollHeight-detail.clientHeight)).toFixed(1)+'%')
+ })
+},{passive:true})
 if(motion){
  const fine=matchMedia('(pointer:fine)')
  main.addEventListener('pointermove',e=>{
@@ -161,6 +181,7 @@ if(motion){
  $('#figure').style.translate=(e.clientX/innerWidth-.5)*24+'px '+(e.clientY/innerHeight-.5)*16+'px'
  })
  document.addEventListener('pointerdown',e=>{
+ if(compact.matches||privacyScreen.open)return
  const pulse=document.createElement('i')
  pulse.style.cssText='pointer-events:none;position:fixed;z-index:999;border:1px solid var(--blue);width:12px;height:12px;left:'+(e.clientX-6)+'px;top:'+(e.clientY-6)+'px'
  document.body.append(pulse)

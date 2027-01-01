@@ -190,8 +190,8 @@ onresize=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFram
 // Only the layout viewport (window resize) determines the camera frame.
 document.fonts.ready.then(resize)
 let burst=0,painted=0
-function draw(t){if(!main.hidden&&!privacyScreen.open&&t-painted>=(narrow.matches?49:32)&&!document.querySelector('body>canvas')){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
-const w=innerWidth,h=innerHeight,amount=Math.min(particles.length,Math.max(90,Math.round(w*h/3000)))
+function draw(t){if(!main.hidden&&!privacyScreen.open&&t-painted>=(compact.matches?65:40)&&!document.querySelector('body>canvas')){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
+const w=innerWidth,h=innerHeight,amount=Math.min(compact.matches?90:220,Math.max(60,Math.round(w*h/5100)))
 const pulse=Math.max(0,1-(t-burst)/1300)
 for(let i=0;i<amount;i++){
  const [a,b,c]=particles[i],blue=i%5===0||n&&i%3===0
@@ -205,7 +205,7 @@ for(let i=0;i<amount;i++){
 scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRect();scene.style.visibility='visible';scene.style.transition=''
 // Routes are restored by the reader.
 ;(()=>{
- const loader=$('#loader'),start=performance.now(),duration=1550
+ const loader=$('#loader'),start=performance.now(),duration=1100
  let done=false,ready=false,lastMeter=-1
  if(!motion||location.hash){loader.remove();return}
  const rest=[...main.children].filter(el=>el!==loader)
@@ -235,13 +235,13 @@ scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRe
  Promise.allSettled([$('#hero').decode(),document.getElementById('portraitSource')?.decode().catch(()=>{}),$('#rig').decode(),document.fonts.ready]).then(()=>ready=true)
  function frame(now){
   if(done)return
-  const elapsed=now-start,v=Math.min(ready||elapsed>3500?100:96,Math.floor(100*(1-(1-Math.min(1,elapsed/duration))**1.6)))
-  if(v===lastMeter){requestAnimationFrame(frame);return}
+  const elapsed=now-start,v=Math.min(ready||elapsed>2200?100:96,Math.floor(100*(1-(1-Math.min(1,elapsed/duration))**1.6)))
+  if(v<100&&v-lastMeter<3){requestAnimationFrame(frame);return}
   lastMeter=v
   $('progress').value=v
   if(typeof meter==='function')meter(v)
   $('#phase').textContent=v<45?'Sketching':v<100?'Rendering':'Ready'
-  if(v===100)setTimeout(()=>finish(false),170)
+  if(v===100)finish(false)
   else requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame)

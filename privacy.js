@@ -5,7 +5,7 @@ privacyScreen.innerHTML='<button type="button" autofocus><span>Privacy screen</s
 document.body.append(privacyScreen)
 ;(()=>{
  const timeout=60000
- let last=Date.now(),timer,pressed=false
+ let last=Date.now(),timer,held=false
  const playing=new Set()
  function active(){if(!privacyScreen.open)last=Date.now()}
  function cover(){
@@ -26,15 +26,16 @@ document.body.append(privacyScreen)
  }
  // Some systems deliver only the release event. Never touch the clipboard.
  function shortcut(e){
-  const print=e.key==='PrintScreen'||e.code==='PrintScreen'||e.keyCode===44
-  const chord=e.metaKey&&e.shiftKey&&(/^(Digit[345]|KeyS)$/.test(e.code)||/^[345s]$/i.test(e.key))
+  const print=/^(PrintScreen|PrintScrn|PrtSc|PrtScn|Snapshot)$/i.test(e.key)||e.code==='PrintScreen'||e.keyCode===44
+  const chord=e.metaKey&&e.shiftKey&&(/^(Digit[345]|KeyS|KeyX)$/.test(e.code)||/^[345sx]$/i.test(e.key))
+  const capture=print||chord
   if(e.type==='keyup'){
-   if(print&&!pressed)cover()
-   if(print)pressed=false
+   if(capture&&!held)cover()
+   if(capture||['Meta','Shift','Control'].includes(e.key))held=false
    return
   }
-  if(!print&&!chord){active();return}
-  if(print)pressed=true
+  if(!capture){active();return}
+  held=true
   if(!e.repeat)cover()
  }
  for(const type of ['pointerdown','pointermove','wheel','touchstart','scroll','input']){
@@ -42,7 +43,17 @@ document.body.append(privacyScreen)
  }
  document.addEventListener('keydown',shortcut,true)
  document.addEventListener('keyup',shortcut,true)
- document.addEventListener('visibilitychange',()=>{pressed=false;if(!document.hidden)check()})
+ // A native snipping overlay can take focus without sending a key event.
+ // This also covers ordinary switches away from the portfolio.
+ if(typeof window!=='undefined'){
+  window.addEventListener('blur',cover)
+  window.addEventListener('pageshow',check)
+ }
+ document.addEventListener('visibilitychange',()=>{
+  held=false
+  if(document.hidden)cover()
+  else check()
+ })
  privacyScreen.onclick=()=>privacyScreen.close()
  privacyScreen.onclose=()=>{
   if(privacyScreen.open)return

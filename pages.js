@@ -83,13 +83,13 @@ function bindBrief(){
   if(w<1||h<1)return
   if(field.width!==w||field.height!==h){field.width=w;field.height=h}
   pen.clearRect(0,0,w,h)
-  const t=now/1100,step=w<600?5:7
+  const t=now/1100,step=w<600?6:8
   pen.fillStyle='#4278cc'
   for(let x=0;x<w;x+=step){
    const u=x/step
    for(let y=0;y<h;y+=step){
     const v=y/step
-    const cloud=Math.sin(u*.145+t)+.72*Math.sin(v*.43-u*.26+t*.77)+.53*Math.cos(u*.31+v*.38-t*1.4)+.2*Math.sin(u*1.5+v-t)
+    const cloud=y<h*.5?0:Math.sin(u*.145+t)+.72*Math.sin(v*.43-u*.26+t*.77)+.53*Math.cos(u*.31+v*.38-t*1.4)+.2*Math.sin(u*1.5+v-t)
     const seed=Math.sin(u*47.1+v*13.7)*1234
     const spark=seed-Math.floor(seed)
     if(cloud>1.1+4*(1-y/h)){

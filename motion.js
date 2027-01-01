@@ -25,7 +25,7 @@ function turn(change,reverse=false){
   cells.push({x:i*unit,y:j*unit,edge:.68*q/cols+.19*Math.random()+.06*j/rows,color:Math.random()<.74?'#2f6fe0':ink,spark:Math.random()<.48})
  }
  document.body.append(sheet)
- const start=performance.now(),duration=innerWidth<680?580:710
+ const start=performance.now(),duration=innerWidth<680?360:460
  let switched=false,raf
  function swap(){if(!switched){switched=true;change()}}
  function finish(){cancelAnimationFrame(raf);sheet.remove();pendingWave=null;swap()}
@@ -120,7 +120,7 @@ figure.append(trails)
  function pose(t){
   requestAnimationFrame(pose)
   if(main.hidden||pendingWave||privacyScreen.open||document.hidden)return
-  if(steadyPose()&&t-lastTime<32)return
+  if(t-lastTime<(steadyPose()?32:16))return
   const dt=Math.min(40,t-lastTime)
   lastTime=t
   const ease=1-Math.exp(-dt/125)
