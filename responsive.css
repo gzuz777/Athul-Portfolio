@@ -226,7 +226,7 @@ main.active::after{opacity:.12}
 
 /* Vintage railway print. Keep navigation, title and credits as real text. */
 #detail .pixelEnd{display:flex;align-items:center;gap:0 14px;padding:0 3.8% env(safe-area-inset-bottom,0px);justify-content:space-between;background:var(--paper);color:var(--ink);font:clamp(10px,.91vw,15px)/1.5 M;letter-spacing:.08em}
-.railScene{position:relative;isolation:isolate;overflow:hidden;flex:0 0 108.225%;margin-inline:-4.1125%;height:clamp(135px,16vw,285px);border-bottom:1px solid var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:41px 41px}
+.railScene{position:relative;isolation:isolate;overflow:hidden;flex:0 0 108.225%;margin-inline:-4.1125%;aspect-ratio:1774/598;border-bottom:1px solid var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:41px 41px}
 .railPanorama{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1774/598;mix-blend-mode:multiply}
 .railPrint{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:2;background:url(railway.webp) center/100% 100% no-repeat;bottom:-10.535%;clip-path:polygon(0 42.5%,46% 42.5%,46% 31%,100% 31%,100% 92.9%,0 92.9%)}
 .dark .railPanorama{filter:invert(1) hue-rotate(180deg) brightness(1.35);mix-blend-mode:screen}
@@ -240,9 +240,9 @@ main.active::after{opacity:.12}
  @keyframes railSteam{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:.42;transform:translate(-31%,-125%) scale(.85)}100%{opacity:0;transform:translate(280%,-224%) scale(2.1)}}
 }
 @media(max-width:700px){
- #detail .railScene{height:clamp(137px,41vw,245px)}
- .railPanorama{width:min(106%,760px);left:0}
- #detail .railScene strong{font-size:7.5vw;top:6%;left:5%}
+ #detail .railScene{aspect-ratio:1.63}
+ .railPanorama{width:156%;left:-8%}
+ #detail .railScene strong{font-size:9vw;top:8%;left:5%}
  #detail .pixelEnd{font-size:10px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
  #detail .pixelEnd span{padding-top:12px}
  #detail .pixelEnd span:nth-of-type(2){order:2;padding:0;flex:1}
@@ -250,7 +250,41 @@ main.active::after{opacity:.12}
  #detail .pixelEnd button{order:3}
 }
 
-@media(min-width:701px){
- .railPanorama{left:auto;right:0;width:min(53%,940px);mask-image:linear-gradient(90deg,transparent,#000 17%)}
- #detail .railScene strong{top:50%;transform:translateY(-50%);font-size:4.9vw}
+
+@media(prefers-reduced-motion:no-preference){
+ .railScene .steam{top:57%;width:5%;animation-duration:3.6s}
+ .railScene .steam:nth-child(3){animation-delay:-1.2s}
+ .railScene .steam:nth-child(4){animation-delay:-2.4s}
+ .railScene .bits i{animation:railDust 4s ease-in-out infinite}
+ @keyframes railDust{
+  0%{transform:translate(-12px,23px);opacity:0}
+  38%{opacity:.52}
+  100%{transform:translate(26px,-22px);opacity:0}
+ }
+ .railScene .railPrint::after{
+  content:"";position:absolute;inset:0;background:inherit;
+  mask-image:radial-gradient(ellipse 32% 8% at 60% 50%,#000,transparent);
+  animation:steamTrail 8s ease-in-out infinite alternate
+ }
+ @keyframes steamTrail{from{opacity:.1}to{opacity:.7;transform:translate(3%,-2%)}}
+ main.active #armature .mechanism.selectedTool .shine{animation-duration:1.45s}
+}
+@media(max-width:980px),(max-aspect-ratio:11/10),(pointer:coarse){
+ main.active #armature .mechanism,main #armature .mechanism{
+  rotate:0deg;scale:1;transition:opacity .45s ease var(--lag)
+ }
+ main.active #armature .mechanism .wrist{scale:1}
+ main.active #figure{animation:none}
+ main{touch-action:pan-x pinch-zoom}
+}
+@media(min-width:981px) and (min-aspect-ratio:11/10) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ main #armature .mechanism{rotate:calc(var(--fold)*.32);scale:.83}
+ main.active #armature .mechanism{transition:rotate 1.05s cubic-bezier(.22,.6,.26,1) var(--lag),scale 1s ease-out var(--lag),opacity .45s var(--lag)}
+}
+.palmInk{fill:none;stroke:#226ce6;stroke-width:6;stroke-linecap:round;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ main.active .palmInk{opacity:.75;transition:opacity .65s .6s}
+ .active .palmInk path{stroke-dasharray:18 82;animation:inkStream 2.7s linear infinite}
+ .active .palmInk path+path{animation-delay:-1.2s;animation-duration:3.1s}
+ @keyframes inkStream{to{stroke-dashoffset:-100}}
 }

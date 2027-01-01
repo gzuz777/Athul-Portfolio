@@ -43,14 +43,14 @@ function layout(){
   // Keep the same camera framing as the information card changes sides.
   const gutter=w*.04+card.offsetWidth+26
   const room=phone||low.matches?width:Math.max(w*.45,w-2*gutter)
-  scale=Math.min(room*.966,height*(phone?.90:low.matches?.89:1.08))
+  scale=Math.min(room*.966,height*(phone?.735:low.matches?.89:1.08))
   if(!phone&&!low.matches){
    const drift=Math.max(0,gutter-(w-scale)/2)
    x=(w-scale)/2+(right?-drift:drift)
   }else x=left+(width-scale)/2
   const rest=top+Math.max(0,(height-1.49*scale)/2)
   const overflow=Math.max(0,rest+1.34*scale-bottom)
-  y=rest-overflow*Math.max(0,Math.min(1,(v-.45)/.23))
+  y=phone?rest:rest-overflow*Math.max(0,Math.min(1,(v-.45)/.23))
   if(phone){
    scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
    scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
@@ -149,12 +149,14 @@ main.onwheel=e=>{
  travel+=delta
  if(Math.abs(travel)>=32)stepCanvas(Math.sign(delta),now)
 }
+main.ontouchcancel=()=>{startY=null}
 main.ontouchstart=e=>startY=e.touches.length===1?e.touches[0].clientY:null
 main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();stepCanvas(Math.sign(d),performance.now())}startY=null}
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),particles=Array.from({length:380},()=>[Math.random(),Math.random(),Math.random()*3+1])
 function resize(){
  canvas.width=innerWidth;canvas.height=innerHeight
  if(!detail.hidden)return
+ if(n&&narrow.matches){layout();return}
  scene.style.transition='none'
  layout()
  scene.getBoundingClientRect()
@@ -162,7 +164,8 @@ function resize(){
 }
 new ResizeObserver(()=>{if(n&&detail.hidden)layout()}).observe(card)
 onresize=resize
-window.visualViewport?.addEventListener('resize',resize,{passive:true})
+// Browser chrome can resize the visual viewport repeatedly during one swipe.
+// Only the layout viewport (window resize) determines the camera frame.
 document.fonts.ready.then(resize)
 let burst=0,painted=0
 function draw(t){if(!main.hidden&&!privacyScreen.open&&!document.querySelector('body>canvas')&&t-painted>42){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'

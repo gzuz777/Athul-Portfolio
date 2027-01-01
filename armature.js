@@ -4,6 +4,7 @@
  const src=$('#rig')
  try{await src.decode()}catch{return}
  const W=636,H=815,r=src.naturalWidth/W
+ const steady=matchMedia('(pointer:coarse), (max-width:980px), (max-aspect-ratio:11/10)')
  const stage=document.createElement('div')
  stage.id='armature'
  const base=document.createElement('canvas')
@@ -36,6 +37,19 @@
   '<g stroke-linecap="round">'+[ [20,'#161920'],[16,'#aab1b9'],[12,'#f2f5fa'],[8,'#275ec6'],[3,'#8acdff'] ].map(([w,c])=>'<path d="M300 '+v+' L'+x+' '+y+'" stroke="'+c+'" stroke-width="'+w+'"/>').join('')+
   '<circle cx="'+x+'" cy="'+y+'" r="14" stroke="#20232d" stroke-width="3" fill="#bec6d1"/><circle cx="'+x+'" cy="'+y+'" r="8" stroke="#fff" fill="#34373c"/></g>').join('')
  stage.append(ink,links)
+ if(motion){
+  // Follow the ink already painted above each palm in the 636 x 815 drawing.
+  const wisps=links.cloneNode(false)
+  wisps.setAttribute('aria-hidden','true')
+  wisps.classList.add('palmInk')
+  for(const d of ['M102 242 C122 222 79 211 51 214 S13 205 29 190 Q47 175 91 183','M483 253 C440 241 482 216 545 218 S608 191 574 186 Q537 179 507 201']){
+   const path=document.createElementNS(links.namespaceURI,'path')
+   path.setAttribute('d',d)
+   path.setAttribute('pathLength','100')
+   wisps.append(path)
+  }
+  stage.insertBefore(wisps,links)
+ }
  const specs=[
  [1,177,198,90,164,'M0 25L125 49L166 118V142L111 148L102 173L89 184H0Z'],
  [2,420,198,506,166,'M470 0H636V172L518 182L495 175L493 151L439 140L430 48L456 46L465 6Z'],
@@ -131,7 +145,7 @@
    hit.dataset.hint=id===5?'My experiments':title
    Object.assign(hit.style,{width:size*88+'%',height:size*62+'%',left:(u-size*.44)*100+'%',top:(v-size*.31)*100+'%'})
    hit.onclick=()=>n===id?openPage(id):go(id)
-   hit.onpointerenter=()=>arm.classList.add('over')
+   hit.onpointerenter=e=>{if(e.pointerType==='mouse')arm.classList.add('over')}
    hit.onpointerleave=()=>arm.classList.remove('over')
    wrist.append(hit)
   }
@@ -165,7 +179,7 @@
    for(const o of nodes){
     o.arm.classList.toggle('selectedTool',o.id===n)
     if(o.hit)o.hit.tabIndex=n===o.id?-1:0
-    if(motion&&o.id===n&&n!==3){
+    if(motion&&!steady.matches&&o.id===n&&n!==3){
      o.wrist.animate([{scale:1,rotate:'0deg'},{scale:1.015,rotate:(o.index%2?-2:2)+'deg',offset:.45},{scale:1,rotate:'0deg'}],{duration:970,easing:'ease-in-out'})
     }
    }
@@ -179,7 +193,7 @@
   const box=card.getBoundingClientRect(),dir=cx>box.right?1:-1
   const originX=focusBox.offsetLeft,originY=focusBox.offsetTop
   dx+=(px-dx)*.09;dy+=(py-dy)*.09
-  if(motion){
+  if(motion&&!steady.matches){
    stage.style.transform='translate('+(3*Math.sin(t*.94)+dx*4)+'px,'+(5*Math.cos(t*1.04)+dy*4)+'px)'
    for(const o of nodes){
     const {arm,wrist,index:i,id}=o,sign=i%2?1:-1
@@ -193,6 +207,10 @@
     arm.style.transform='rotate('+a+'deg)'
     wrist.style.transform='rotate('+(bend*(selected?2.4:3.6)-a*.46+dx*1.3+(id===6?Math.sin(t*10)*.7*Math.max(0,Math.sin(t*2.6)):0))+'deg)'
    }
+  }
+  if(steady.matches&&stage.style.transform){
+   stage.style.transform=''
+   for(const {arm,wrist} of nodes){arm.style.transform='';wrist.style.transform=''}
   }
   focusBox.style.translate=(cx-side/2-originX)+'px '+(cy-side/2-originY)+'px'
   const a=phone?Math.min(box.right-10,Math.max(box.left+10,cx)):dir===1?box.right:box.left,b=phone?box.top:box.top+18

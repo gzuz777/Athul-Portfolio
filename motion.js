@@ -75,7 +75,7 @@ new MutationObserver(()=>{if(n)showTools(false)}).observe(main,{attributes:true,
 const trails=document.createElement('div')
 trails.id='trails'
 trails.setAttribute('aria-hidden','true')
-trails.innerHTML=[0,1].map(side=>'<div class="stream"><svg viewBox="0 0 210 420" fill="none"><path d="M106 417 C 213 310, -31 310, 93 221 S 195 122, 88 87 Q 30 61, 112 4" stroke="#2f6fe0" stroke-width="6" stroke-linecap="round"/><path d="M106 417 C 213 310, -31 310, 93 221 S 195 122, 88 87 Q 30 61, 112 4" stroke="#2467ed" stroke-width="15" stroke-linecap="round"/></svg>'+kit.slice(4*side,4*side+4).map(([name],i)=>'<span style="--i:'+i+'" title="'+name+'"><img alt="" src="icons/'+toolIcon(name)+'"></span>').join('')+'</div>').join('')
+trails.innerHTML=[0,1].map(side=>'<div class="stream"><svg viewBox="0 0 210 420" fill="none"><path d="M106 417 C 213 310, -31 310, 93 221 S 195 122, 88 87 Q 30 61, 112 4" stroke="#2f6fe0" stroke-width="6" stroke-linecap="round"/><path d="M106 417 C 213 310, -31 310, 93 221 S 195 122, 88 87 Q 30 61, 112 4" stroke="#2467ed" stroke-width="15" stroke-linecap="round"/></svg>'+kit.slice(4*side,4*side+4).map(item=>item[0]==='FigJam'?kit.find(([name])=>name==='Miro'):item).map(([name],i)=>'<span style="--i:'+i+'" title="'+name+'"><img alt="" src="icons/'+toolIcon(name)+'"></span>').join('')+'</div>').join('')
 figure.append(trails)
 {
  const joints=document.createElement('div')
@@ -111,6 +111,7 @@ figure.append(trails)
  }
  let aim=0,pitch=0,x=0,y=0,charge=0,lastTime=0
  function track(e){
+  if(e.pointerType!=='mouse')return
   aim=e.clientX/innerWidth*2-1;pitch=e.clientY/innerHeight*2-1
  }
  main.addEventListener('pointermove',track)
@@ -143,7 +144,8 @@ figure.append(trails)
   const fields=[...card.querySelectorAll('.field span,.note')].map(el=>[el,el.textContent])
   function tick(t){
    if(token!==serial)return
-   const dt=t-begin
+   const dt=t-begin-940
+   if(dt<400){requestAnimationFrame(tick);return}
    for(let [i,[el,s]] of fields.entries())el.textContent=scramble(s,(dt-420-i*35)/380)
    if(dt<980)requestAnimationFrame(tick)
    else{focusBox.dataset.code='Locked / '+code;layout()}

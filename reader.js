@@ -167,7 +167,7 @@ if(motion){
  if(main.hidden)return
  $('#figure').style.translate='0px 0px'
  if(!n)return
- $('#focus').animate([{scale:'1.09',opacity:0},{scale:'1.09',opacity:0,offset:.53},{scale:'.99',opacity:1,offset:.9},{scale:'1',opacity:1}],1000)
+ $('#focus').animate([{scale:'1.08'},{scale:'1'}],{delay:1190,duration:440,easing:'ease-out'})
  }).observe($('#count'),{childList:true})
 }
 if(motion){
