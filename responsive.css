@@ -313,5 +313,5 @@ main.active::after{opacity:.12}
 #privacyScreen small{max-width:100%}
 #privacyScreen button{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media(prefers-reduced-motion:no-preference){
- main.quickLayer.active #scene{transition-duration:.46s}
+ main.quickLayer.active #scene{transition:transform .94s cubic-bezier(.4,0,.23,1)}
 }

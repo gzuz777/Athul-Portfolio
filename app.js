@@ -40,17 +40,24 @@ function layout(){
    else{left=bounds.right+26;rightEdge=nav.left-12}
   }
   const width=Math.max(1,rightEdge-left),height=Math.max(1,bottom-top)
-  // Keep the same camera framing as the information card changes sides.
+  // The artwork is in scene coordinates. Only this camera frames a layer.
+  const close=n<=3
+  const zoom=[0,1.08,1.10,1.24,.91,.92,.745,.745][n]
   const gutter=w*.04+card.offsetWidth+26
-  const room=phone||low.matches?width:Math.max(w*.45,w-2*gutter)
-  scale=Math.min(room*.966,height*(phone?.735:.71))
+  const room=phone||low.matches?width:Math.max(w*.55,w-gutter-Math.max(w*.12,126))
+  scale=Math.min(room/(n===3?1.01:1.115),height*zoom)
+  if(phone)scale=Math.min(height*(close?.99:v>.6?.72:.84),width*(n===3?1.08:.943))
+  if(low.matches)scale=Math.min(scale,height*.84)
   if(!phone&&!low.matches){
    const drift=Math.max(0,gutter-(w-scale)/2)
    x=(w-scale)/2+(right?-drift:drift)
   }else x=left+(width-scale)/2
-  const rest=top+Math.max(0,(height-1.49*scale)/2)
-  // Frame the head and the lowest articulated tool together, including Contact.
-  y=rest
+  // Preserve headroom on the lower layers without following the tool offscreen.
+  y=close?top+scale*(n===3?.01:.09):Math.max(top*.65,top+height*.64-v*1.5*scale)
+  if(!close)y=Math.min(y,top+height*.07)
+  if(phone||low.matches){
+   y=close?top+Math.max(scale*.045,(height-scale*1.31)*.48):Math.max(top+scale*.02,bottom-scale*1.47)
+  }
   if(phone){
    scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
    scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
