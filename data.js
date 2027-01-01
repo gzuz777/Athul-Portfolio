@@ -42,14 +42,14 @@ const kit=[
  ['Claude','AI','Design critique and product copy'],
  ['ChatGPT','AI','User flows and interactive prototypes'],
  ['Stitch','AI','Early interface concepts'],
- ['Figma AI','AI','First drafts and design variations'],
+ ['Figma Make','AI','Interactive prototypes from prompts and designs'],
  ['Gemini','AI','Research summaries and early concepts'],
  ['Midjourney','AI','Visual exploration and mood boards'],
  ['Perplexity','AI','Source discovery and research']
 ]
 const kitGroups=['All',...new Set(kit.map(t=>t[1]))]
 const kitNumber=n=>String(n).padStart(2,'0')
-function toolIcon(name){return name.toLowerCase().replaceAll(' ','')+(['HTML5','Bootstrap','Lottie','CSS3','JavaScript','Angular','WordPress','Lunacy','Penpot','Sketch','Miro','Figma AI','Gemini','Midjourney','Perplexity'].includes(name)?'.svg':'.png')}
+function toolIcon(name){if(name==='Figma Make')return 'figmamake.webp';return name.toLowerCase().replaceAll(' ','')+(['HTML5','Bootstrap','Lottie','CSS3','JavaScript','Angular','WordPress','Lunacy','Penpot','Sketch','Miro','Gemini','Midjourney','Perplexity'].includes(name)?'.svg':'.png')}
 function toolShelf(about=false){
  const filters=kitGroups.map((group,i)=>{
   const count=kit.filter(t=>!i||t[1]===group).length

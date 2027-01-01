@@ -195,7 +195,7 @@ if(motion){
  new MutationObserver(()=>{if(n===1)reveal()}).observe(main,{attributes:true,attributeFilter:['class']})
 }
 if(motion){
- const endTitle=document.querySelector('.railScene strong')
+ const endTitle=document.querySelector('.pixelEnd strong')
  const endWatch=new IntersectionObserver(entries=>{
   for(const entry of entries){
    if(!entry.isIntersecting)typingNow.get(endTitle)?.()

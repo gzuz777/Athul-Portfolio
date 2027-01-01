@@ -68,12 +68,48 @@ function bindBrief(){
   catch{let box=document.createElement('textarea');box.readOnly=true;box.value=body();info.replaceChildren(box);box.select()}
  }
 }
-const bits=document.querySelector('.bits')
-for(let i=0;i<32;i++){
- const pixel=document.createElement('i')
- pixel.style.cssText='left:'+Math.random()*100+'%;bottom:'+Math.pow(Math.random(),3)*95+'%;animation-delay:-'+Math.random()*6+'s;opacity:'+(Math.random()*.28+.035)
- bits.append(pixel)
-}
+// Draw in a coarse grid. Only run while the footer is visible.
+;(()=>{
+ const field=document.querySelector('.pixelEnd .bits')
+ if(!field?.getContext)return
+ const pen=field.getContext('2d')
+ let frame=0,last=-100,visible=false
+ function paint(now){
+  if(!visible)return
+  if(motion)frame=requestAnimationFrame(paint)
+  if(now-last<65&&motion)return
+  last=now
+  const w=field.clientWidth,h=field.clientHeight
+  if(w<1||h<1)return
+  if(field.width!==w||field.height!==h){field.width=w;field.height=h}
+  pen.clearRect(0,0,w,h)
+  const t=now/1100,step=w<600?5:7
+  pen.fillStyle='#4278cc'
+  for(let x=0;x<w;x+=step){
+   const u=x/step
+   for(let y=0;y<h;y+=step){
+    const v=y/step
+    const cloud=Math.sin(u*.145+t)+.72*Math.sin(v*.43-u*.26+t*.77)+.53*Math.cos(u*.31+v*.38-t*1.4)+.2*Math.sin(u*1.5+v-t)
+    const seed=Math.sin(u*47.1+v*13.7)*1234
+    const spark=seed-Math.floor(seed)
+    if(cloud>1.1+4*(1-y/h)){
+     pen.globalAlpha=.16+.22*y/h
+     pen.fillRect(x,y,step,step)
+    }else if(spark>.955){
+     pen.globalAlpha=.045+(.5+.5*Math.sin(t*2+seed))*(spark>.994?.49:.14)
+     pen.fillRect(x,y,step,step)
+    }
+   }
+  }
+ }
+ new IntersectionObserver(([e])=>{
+  visible=e.isIntersecting
+  cancelAnimationFrame(frame)
+  if(visible)paint(performance.now())
+ },{root:document.querySelector('#detail')}).observe(field)
+ new ResizeObserver(()=>{if(visible&&!motion)paint(0)}).observe(field)
+})()
+
 
 function experienceTimeline(){
  const roles=[

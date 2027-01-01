@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" fill="none">
+<defs>
+ <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#405897"/></pattern>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#394465"/></pattern>
+ <radialGradient id="wash"><stop stop-color="#225acc" stop-opacity=".26"/><stop offset="1" stop-color="#2d69ce" stop-opacity="0"/></radialGradient>
+ <path id="ribbon" d="M109 447C43 362 185 426 159 350S309 320 282 249C245 151 120 221 165 142S335 167 303 72"/>
+ <g id="cross" stroke="#475779" stroke-width="2"><path d="M-10 0H10M0-10V10"/><circle r="5"/></g>
+</defs>
+<ellipse cx="502" cy="478" rx="485" ry="472" fill="url(#wash)"/>
+<path fill="#597bba" opacity=".14" d="M41 1060L805 27 463 644 843 261 188 1101 362 704Z"/>
+<path fill="url(#hatch)" opacity=".38" d="M456 471L789 40 689 238ZM72 1032L421 520 323 732Z"/>
+<path fill="url(#dots)" opacity=".48" d="M119 226H440V515H119zM566 501H899V833H566zM225 810H400V954H225z"/>
+<g stroke="#405270" opacity=".45" stroke-width="1.4">
+ <path d="M74 291V83H351M777 86H938V362M59 683V757H271M932 658V878H786M62 1035L799 45M76 1041L721 180M481 889L905 370"/>
+ <path stroke-dasharray="6 9" d="M28 352H940M169 38V959M862 280V1104M78 865H977"/>
+ <circle cx="500" cy="454" r="325" stroke-dasharray="2 8"/><path d="M174 425A327 327 0 0 1 520 128M808 346A327 327 0 0 1 694 718"/>
+</g>
+<g opacity=".65"><use href="#cross" x="169" y="352"/><use href="#cross" x="862" y="865"/><use href="#cross" x="775" y="89"/><use href="#cross" x="277" y="753"/></g>
+<g fill="#53658c" opacity=".32"><path d="M854 567l20 20-20 20-20-20zM894 546l8 8-8 8-8-8zM151 804l11 11-11 11-11-11zM653 90l8 8-8 8-8-8z"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <use href="#ribbon" stroke="#26375a" stroke-width="38" opacity=".56"/>
+ <use href="#ribbon" stroke="#edf4ff" stroke-width="35"/>
+ <use href="#ribbon" stroke="#255fd2" stroke-width="20" opacity=".8"/>
+ <use href="#ribbon" stroke="#89baff" stroke-width="5" stroke-dasharray="45 117" transform="translate(-4 -3)">
+ </use>
+ <path d="M130 420Q172 395 136 355C114 330 157 295 193 301M242 276Q299 307 310 242T239 169M653 223Q589 162 679 111T722 27" stroke="#344f89" opacity=".63" stroke-width="2"/>
+</g>
+</svg>

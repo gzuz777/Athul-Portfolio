@@ -43,14 +43,14 @@ function layout(){
   // Keep the same camera framing as the information card changes sides.
   const gutter=w*.04+card.offsetWidth+26
   const room=phone||low.matches?width:Math.max(w*.45,w-2*gutter)
-  scale=Math.min(room*.966,height*(phone?.735:low.matches?.89:1.08))
+  scale=Math.min(room*.966,height*(phone?.735:.71))
   if(!phone&&!low.matches){
    const drift=Math.max(0,gutter-(w-scale)/2)
    x=(w-scale)/2+(right?-drift:drift)
   }else x=left+(width-scale)/2
   const rest=top+Math.max(0,(height-1.49*scale)/2)
-  const overflow=Math.max(0,rest+1.34*scale-bottom)
-  y=phone?rest:rest-overflow*Math.max(0,Math.min(1,(v-.45)/.23))
+  // Frame the head and the lowest articulated tool together, including Contact.
+  y=rest
   if(phone){
    scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
    scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
