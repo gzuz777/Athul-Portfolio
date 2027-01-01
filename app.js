@@ -47,7 +47,7 @@ function layout(){
   const gutter=w*.04+card.offsetWidth+26
   const room=phone||low.matches?width:Math.max(w*.55,w-gutter-Math.max(w*.12,126))
   scale=Math.min(room/(n===3?1.01:1.115),height*zoom)
-  if(phone)scale=Math.min(height*(close?.99:v>.6?.72:.84),width*(n===3?1.08:.943))
+  if(phone)scale=Math.min(height*(v>.6?.72:.753),width*(n===3?.975:.943))
   if(low.matches)scale=Math.min(scale,height*.84)
   if(!phone&&!low.matches){
    const drift=Math.max(0,gutter-(w-scale)/2)
@@ -66,7 +66,11 @@ function layout(){
   Object.assign(focusBox.style,{width:side+'px',height:side+'px',left:cx-side/2+'px',top:cy-side/2+'px'})
   const box=card.getBoundingClientRect(),dir=cx>box.right?1:-1
   const a=phone?cx:dir===1?box.right:box.left,b=phone?box.top:box.top+18
-  $('#wire').setAttribute('d',phone?'M'+a+' '+b+'V'+(cy+side/2):'M'+a+' '+b+'H'+(cx-dir*(side/2+22))+'L'+(cx-dir*side/2)+' '+Math.min(cy+side*.4,Math.max(cy-side*.4,b+20)))
+  const edge=cx<w/2?1:-1
+  const rail=edge===1?5:w-5
+  const targetX=cx-edge*side/2
+  const route='M'+a+' '+b+'V'+(b-3)+'H'+rail+'V'+cy+'H'+targetX
+  $('#wire').setAttribute('d',phone?route:'M'+a+' '+b+'H'+(cx-dir*(side/2+22))+'L'+(cx-dir*side/2)+' '+Math.min(cy+side*.4,Math.max(cy-side*.4,b+20)))
   const dot=$('#connector rect');dot.setAttribute('x',a-3);dot.setAttribute('y',b-3)
  }
  scene.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale/1000+')'
