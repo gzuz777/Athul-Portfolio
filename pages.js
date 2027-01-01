@@ -77,7 +77,7 @@ function bindBrief(){
  function paint(now){
   if(!visible)return
   if(motion)frame=requestAnimationFrame(paint)
-  if(now-last<65&&motion)return
+  if(privacyScreen.open||document.hidden||(now-last<65&&motion))return
   last=now
   const w=field.clientWidth,h=field.clientHeight
   if(w<1||h<1)return
@@ -153,8 +153,9 @@ function trackCareer(){
  if(!list)return
  const rect=list.getBoundingClientRect()
  const y=Math.max(0,Math.min(rect.height,innerHeight*.56-rect.top))
+ const rows=[...list.children],reached=rows.map(row=>row.offsetTop+44<=y)
  list.style.setProperty('--travel',y+'px')
- for(const row of list.children)row.classList.toggle('reached',row.offsetTop+44<=y)
+ rows.forEach((row,i)=>row.classList.toggle('reached',reached[i]))
 }
 detail.addEventListener('scroll',trackCareer,{passive:true})
 window.addEventListener('resize',trackCareer)

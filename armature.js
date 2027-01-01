@@ -153,7 +153,7 @@
  })
  figure.insertBefore(stage,src.nextSibling)
  main.classList.add('rigged')
- let readyWidth,readyHeight,px=0,py=0,dx=0,dy=0,stamp=0,previous=-1,from=0
+ let scanDelay,readyWidth,readyHeight,px=0,py=0,dx=0,dy=0,stamp=0,previous=-1,from=0
  main.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1}
  })
@@ -165,14 +165,16 @@
   requestAnimationFrame(update)
   if(privacyScreen.open||pendingWave||document.hidden)return
   if(main.hidden||!n){previous=-1;return}
-  if(!motion&&previous===serial&&readyWidth===innerWidth&&readyHeight===innerHeight)return
+  if(previous===serial&&readyWidth===innerWidth&&readyHeight===innerHeight&&
+    (!motion||(steady.matches&&time-from>scanDelay+950)))return
   readyWidth=innerWidth;readyHeight=innerHeight
-  const interval=1000/60
+  const interval=1000/(steady.matches?30:60)
   if(time-stamp<interval-1)return
   stamp=Math.max(stamp+interval,time-1)
   const t=time*.001
   if(previous!==serial){
    previous=serial;from=time
+   scanDelay=main.classList.contains('quickLayer')?160:980
    focusBox.style.translate='none';focusBox.style.width=focusBox.style.height=''
    layout()
    focusBox.querySelector('span')?.remove();const label=document.createElement('span');focusBox.append(label)
@@ -185,6 +187,7 @@
    }
   }
   const elapsed=time-from
+  if(motion&&elapsed<scanDelay-60)return
   const target=nodes.find(o=>o.id===n).hit.getBoundingClientRect()
   const phone=narrow.matches&&!low.matches
   const side=focusBox.offsetWidth
@@ -218,8 +221,8 @@
   wire.setAttribute('d',phone?'M'+a+' '+b+' V'+(b-10)+' H'+(n===3||cx<innerWidth/2?5:innerWidth-5)+' V'+ty+' H'+tx:'M'+a+' '+b+' H'+(tx-dir*24)+' L'+tx+' '+ty)
   const start=$('#connector rect');start.setAttribute('x',a-2.5);start.setAttribute('y',b-2.5)
   end.setAttribute('x',tx-2.5);end.setAttribute('y',ty-2.5)
-  const progress=motion?Math.min(100,Math.max(0,Math.floor((elapsed-1180)/8))):100
-  if(progress===100&&focusBox.lastElementChild?.textContent==="100%")return
+  const progress=motion?Math.min(100,Math.max(0,Math.floor((elapsed-scanDelay)/(scanDelay===160?4.6:7)))):100
+  if(focusBox.lastElementChild?.textContent===String(progress).padStart(3,'0')+'%')return
   const status=card.querySelector('#scanStatus')
   if(status)status.textContent=(progress===100?'Locked':'Scan')+' / '+String(progress).padStart(3,'0')+'%'
   if(focusBox.lastElementChild)focusBox.lastElementChild.textContent=String(progress).padStart(3,'0')+'%'

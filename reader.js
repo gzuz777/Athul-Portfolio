@@ -1,8 +1,8 @@
 const article=$('#detail article'), zoom=$('#zoom'),hint=$('#hint')
 let watch=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(target.tagName==='VIDEO'){
- if(!isIntersecting||!target.isConnected||detail.hidden)target.pause()
- else if(motion&&target.muted)target.play().catch(()=>{})
+ if(!isIntersecting||!target.isConnected||detail.hidden||privacyScreen.open)target.pause()
+ else if(motion&&!privacyScreen.open&&target.muted)target.play().catch(()=>{})
  }else if(isIntersecting){target.classList.add('visible');watch.unobserve(target)}
 }),{root:detail,threshold:0})
 function flourish(){
@@ -142,8 +142,11 @@ function displayCase(i){
 zoom.onclick=e=>{if(e.target===zoom)zoom.close();else if(e.target.tagName==='IMG')zoom.classList.toggle('full')}
 zoom.onclose=()=>zoom.classList.remove('full')
 document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||privacyScreen.open)return
  const target=e.target.closest('[data-hint]')
- hint.textContent=e.pointerType==='mouse'&&target?target.dataset.hint:''
+ const label=target?.dataset.hint||''
+ if(hint.textContent!==label)hint.textContent=label
+ if(!label)return
  hint.style.transform='translate('+Math.min(innerWidth-136,e.clientX+21)+'px,'+Math.min(innerHeight-42,e.clientY+20)+'px)'
 })
 for(const event of ['click','scroll','pointerleave'])document.addEventListener(event,()=>hint.textContent='',true)
@@ -154,7 +157,7 @@ detail.addEventListener('scroll',()=>$('#bar').style.setProperty('--progress',(1
 if(motion){
  const fine=matchMedia('(pointer:fine)')
  main.addEventListener('pointermove',e=>{
- if(!fine.matches||n)return
+ if(!fine.matches||n||e.pointerType!=='mouse')return
  $('#figure').style.translate=(e.clientX/innerWidth-.5)*24+'px '+(e.clientY/innerHeight-.5)*16+'px'
  })
  document.addEventListener('pointerdown',e=>{
@@ -167,7 +170,7 @@ if(motion){
  if(main.hidden)return
  $('#figure').style.translate='0px 0px'
  if(!n)return
- $('#focus').animate([{scale:'1.08'},{scale:'1'}],{delay:1190,duration:440,easing:'ease-out'})
+ $('#focus').animate([{scale:'1.08'},{scale:'1'}],{delay:main.classList.contains("quickLayer")?160:980,duration:330,easing:'ease-out'})
  }).observe($('#count'),{childList:true})
 }
 if(motion){

@@ -116,9 +116,11 @@ figure.append(trails)
  }
  main.addEventListener('pointermove',track)
  main.addEventListener('pointerleave',()=>{aim=pitch=0})
+ function steadyPose(){return narrow.matches||n>0}
  function pose(t){
   requestAnimationFrame(pose)
   if(main.hidden||pendingWave||privacyScreen.open||document.hidden)return
+  if(steadyPose()&&t-lastTime<32)return
   const dt=Math.min(40,t-lastTime)
   lastTime=t
   const ease=1-Math.exp(-dt/125)
@@ -144,7 +146,7 @@ figure.append(trails)
   const fields=[...card.querySelectorAll('.field span,.note')].map(el=>[el,el.textContent])
   function tick(t){
    if(token!==serial)return
-   const dt=t-begin-940
+   const dt=t-begin-(main.classList.contains("quickLayer")?-225:610)
    if(dt<400){requestAnimationFrame(tick);return}
    for(let [i,[el,s]] of fields.entries())el.textContent=scramble(s,(dt-420-i*35)/380)
    if(dt<980)requestAnimationFrame(tick)

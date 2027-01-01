@@ -65,6 +65,10 @@ function layout(){
  scene.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale/1000+')'
 }
 function go(i){
+const quick=!!(i&&n&&!main.hidden)
+main.classList.toggle('quickLayer',quick)
+const delay=quick?160:980
+
 burst=performance.now();n=i;serial++;let id=serial
 main.classList.toggle('active',!!i);$('#welcome').hidden=!!i;$('#scan').hidden=!i
 if(i){
@@ -76,11 +80,11 @@ $('#count').innerHTML='<em>0'+i+'</em> / 07'
 $('aside nav').innerHTML=[-2,-1,0,1,2].map(k=>{let j=(i+6+k)%7;return '<button class="'+(!k?'selected':'')+'" onclick="'+(k?'go('+(j+1)+')':'openPage(n)')+'">0'+(j+1)+'　'+layers[j][1]+'</button>'}).join('')
 if(motion){
 card.getAnimations().forEach(a=>a.cancel())
-const line=$("#wire");line.getAnimations().forEach(a=>a.cancel());line.animate([{strokeDashoffset:520},{strokeDashoffset:0}],{delay:1180,duration:540,fill:"backwards"})
-card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay:1230,duration:510,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})
-for(let el of [card,focusBox,$('#connector')]){el.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.opacity!=null)).forEach(a=>a.cancel());el.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:1640})}
+const line=$("#wire");line.getAnimations().forEach(a=>a.cancel());line.animate([{strokeDashoffset:520},{strokeDashoffset:0}],{delay,duration:quick?300:480,fill:"backwards"})
+card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay,duration:quick?300:450,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})
+for(let el of [card,focusBox,$('#connector')]){el.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.opacity!=null)).forEach(a=>a.cancel());el.animate([{opacity:0},{opacity:1}],{delay,duration:quick?240:390,fill:'backwards'})}
 let start=performance.now(),titleEl=$('#card b')
-function decode(t){if(id!==serial)return;let p=(t-start-1230)/420;titleEl.textContent=Array.from(title,(c,k)=>p>k/title.length?c:'AFX9+_03'[Math.random()*8|0]).join('');if(p<1)requestAnimationFrame(decode)}
+function decode(t){if(id!==serial)return;if(t<start+delay){requestAnimationFrame(decode);return}let p=(t-start-delay)/420;titleEl.textContent=Array.from(title,(c,k)=>p>k/title.length?c:'AFX9+_03'[Math.random()*8|0]).join('');if(p<1)requestAnimationFrame(decode)}
 requestAnimationFrame(decode)
 $('aside nav').animate([{transform:'translateY(24px)',opacity:.3},{transform:'none',opacity:1}],360)
 }
@@ -134,10 +138,10 @@ if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){n?openPage(n):go(1)}
 if(e.repeat)return
 if(['ArrowDown','ArrowRight','PageDown'].includes(e.key))move(1)
 if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key))move(-1)}
-let last=0,startY
+let last=0,startY,startX
 let travel=0
 function stepCanvas(d,now){
- if((stepTime&&now-stepTime<1240)||(!n&&d<0))return
+ if((stepTime&&now-stepTime<410)||(!n&&d<0))return
  stepTime=now;move(d)
 }
 main.onwheel=e=>{
@@ -150,11 +154,15 @@ main.onwheel=e=>{
  if(Math.abs(travel)>=32)stepCanvas(Math.sign(delta),now)
 }
 main.ontouchcancel=()=>{startY=null}
-main.ontouchstart=e=>startY=e.touches.length===1?e.touches[0].clientY:null
-main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();stepCanvas(Math.sign(d),performance.now())}startY=null}
+main.ontouchstart=e=>{
+ startY=e.touches.length===1?e.touches[0].clientY:null
+ startX=e.touches[0]?.clientX
+}
+main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32&&Math.abs(d)>Math.abs(startX-e.changedTouches[0].clientX)){if(e.cancelable)e.preventDefault();stepCanvas(Math.sign(d),performance.now())}startY=null}
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),particles=Array.from({length:380},()=>[Math.random(),Math.random(),Math.random()*3+1])
 function resize(){
- canvas.width=innerWidth;canvas.height=innerHeight
+ if(canvas.width!==innerWidth)canvas.width=innerWidth
+ if(canvas.height!==innerHeight)canvas.height=innerHeight
  if(!detail.hidden)return
  if(n&&narrow.matches){layout();return}
  scene.style.transition='none'
@@ -163,12 +171,13 @@ function resize(){
  scene.style.transition=''
 }
 new ResizeObserver(()=>{if(n&&detail.hidden)layout()}).observe(card)
-onresize=resize
+let resizeFrame
+onresize=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resize)}
 // Browser chrome can resize the visual viewport repeatedly during one swipe.
 // Only the layout viewport (window resize) determines the camera frame.
 document.fonts.ready.then(resize)
 let burst=0,painted=0
-function draw(t){if(!main.hidden&&!privacyScreen.open&&!document.querySelector('body>canvas')&&t-painted>42){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
+function draw(t){if(!main.hidden&&!privacyScreen.open&&t-painted>=(narrow.matches?49:32)&&!document.querySelector('body>canvas')){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
 const w=innerWidth,h=innerHeight,amount=Math.min(particles.length,Math.max(90,Math.round(w*h/3000)))
 const pulse=Math.max(0,1-(t-burst)/1300)
 for(let i=0;i<amount;i++){
@@ -183,8 +192,8 @@ for(let i=0;i<amount;i++){
 scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRect();scene.style.visibility='visible';scene.style.transition=''
 // Routes are restored by the reader.
 ;(()=>{
- const loader=$('#loader'),start=performance.now(),duration=2250
- let done=false,ready=false
+ const loader=$('#loader'),start=performance.now(),duration=1550
+ let done=false,ready=false,lastMeter=-1
  if(!motion||location.hash){loader.remove();return}
  const rest=[...main.children].filter(el=>el!==loader)
  rest.forEach(el=>el.inert=true)
@@ -214,6 +223,8 @@ scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRe
  function frame(now){
   if(done)return
   const elapsed=now-start,v=Math.min(ready||elapsed>3500?100:96,Math.floor(100*(1-(1-Math.min(1,elapsed/duration))**1.6)))
+  if(v===lastMeter){requestAnimationFrame(frame);return}
+  lastMeter=v
   $('progress').value=v
   if(typeof meter==='function')meter(v)
   $('#phase').textContent=v<45?'Sketching':v<100?'Rendering':'Ready'

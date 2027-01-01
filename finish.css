@@ -112,7 +112,7 @@
 #joints .face::before{background-image:
  radial-gradient(ellipse 1.85% 1.85% at 36.06% 63.56%,#fff 0 10%,#88888b 16%,#343437 25%,#252529 32%,#b8b8ba 36%,#e5e5e7 44%,#ebebed 84%,transparent 100%),
  url(portrait.webp);background-size:100% 100%;clip-path:polygon(0 74%,28% 74%,26% 64%,24% 54%,28% 44%,43% 37%,58% 30%,68% 27%,72% 37%,100% 47%,100% 100%,0 100%)}
-#joints .face::after{background-image:url(athul-face.png);mask:url(fringe.svg) center/100% 100% no-repeat}
+#joints .face::after{background-image:url(athul-face.webp);mask:url(fringe.svg) center/100% 100% no-repeat}
 .kitMark{background:#fff}
 .kitMark img{display:block;max-width:100%}
 .kitMark .figjamLogo img{max-width:none}

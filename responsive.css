@@ -271,3 +271,47 @@ main.active::after{opacity:.12}
  main.active .inkBackdrop{animation:paperWash 7s ease-in-out infinite alternate}
  @keyframes paperWash{from{opacity:.76}to{opacity:1}}
 }
+
+/* Match the phone layout to the camera's narrow and short breakpoints. */
+@media (max-width:980px) and (min-height:491px),(max-aspect-ratio:11/10){
+ #welcome section{top:auto;bottom:max(66px,11svh);transform:none}
+ #welcome .shortcuts{margin:6px auto 0;max-width:480px}
+ #welcome .shortcuts button{min-height:42px}
+ #card{bottom:calc(58px + env(safe-area-inset-bottom));max-width:92vw}
+ #scan footer{bottom:max(6px,env(safe-area-inset-bottom))}
+ #detail #bar nav{margin:0}
+ #detail #bar button{overflow-wrap:anywhere;letter-spacing:0}
+ #detail article h1{font-size:clamp(30px,8.2vw,78px);line-height:1.06}
+ #detail .kitCard,#detail .kitCard h3,#detail .pair>*{min-width:0;overflow-wrap:anywhere}
+ #detail .fields :is(input,textarea,select){font-size:16px}
+}
+@media(max-width:370px){
+ #welcome .shortcuts button{font-size:10px;padding-inline:0}
+ #detail #bar button{font-size:9px}
+ #detail .uxSteps button{font-size:10px}
+ #detail .pixelEnd{letter-spacing:0;font-size:9px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #welcome section{top:26%;bottom:auto;left:3%;width:30%;transform:none;text-align:left}
+ #welcome h1{font-size:clamp(16px,5vh,23px);line-height:1.06}
+ #welcome .shortcuts{display:grid;grid-template-columns:auto auto;gap:2px 6px;justify-content:start}
+ #welcome .shortcuts button{font-size:clamp(9px,1.6vw,12px);min-height:30px;padding:2px 0}
+ #welcome .status{font-size:11px}
+ #welcome #ask{right:3%;left:auto;top:27%;max-width:28%}
+ #scan #card{max-width:42%;padding:7px}
+ #scan #card b{font-size:17px}
+ #scan #card .field{padding-block:2px}
+ #scan #card .field span{min-width:0}
+ #scan #card .note,#scan #card .chip{display:none}
+ #detail #bar nav{margin:0}
+}
+@media(min-width:981px) and (max-width:1200px){
+ #detail #bar{padding-inline:2%;gap:8px}
+ #detail #bar nav button{padding-inline:5px}
+ #detail #bar:after{display:none}
+}
+#privacyScreen small{max-width:100%}
+#privacyScreen button{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(prefers-reduced-motion:no-preference){
+ main.quickLayer.active #scene{transition-duration:.46s}
+}
