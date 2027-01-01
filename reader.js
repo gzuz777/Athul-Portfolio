@@ -121,6 +121,7 @@ function readCase(i){
  turn(()=>displayCase(i))
 }
 function nextCase(i){history.replaceState({...history.state,case:i},'','#project/'+projects[i][2]);turn(()=>displayCase(i))}
+const projectSizes={"figs/tidal_180.webp.webp": [1280, 720], "figs/tidal_l1.webp.webp": [960, 540], "figs/tidal_l4.webp.webp": [960, 540], "figs/tidal_1190.webp.webp": [1280, 720], "figs/media_study-007.jpg.webp": [1500, 950], "figs/media_study-009.jpg.webp": [1700, 1063], "figs/media_study-011.jpg.webp": [1700, 1063], "figs/media_study-013.jpg.webp": [1700, 1063], "figs/media_study-015.jpg.webp": [1700, 834], "figs/media_study-017.jpg.webp": [1700, 1063], "figs/media_study-019.jpg.webp": [1700, 1063], "figs/media_study-021.jpg.webp": [1700, 833], "figs/media_study-023.jpg.webp": [1700, 1063], "figs/media_study-025.jpg.webp": [1700, 950], "figs/media_study-027.jpg.webp": [1700, 815], "figs/media_study-029.jpg.webp": [1500, 950], "figs/media_study-005.jpg.webp": [1500, 950], "figs/media_study-031.jpg.webp": [1500, 950], "figs/media_study-033.jpg.webp": [1500, 950], "figs/media_study-035.jpg.webp": [1500, 950], "figs/media_study-037.jpg.webp": [1500, 950], "figs/media_study-039.jpg.webp": [1500, 950], "figs/media_study-041.jpg.webp": [1500, 950], "figs/media_study-043.jpg.webp": [1500, 950], "figs/media_study-046.jpg.webp": [1700, 1416], "figs/media_study-048.jpg.webp": [1700, 1131], "figs/media_study-050.jpg.webp": [1700, 1124], "figs/media_study-052.jpg.webp": [1700, 1091], "figs/media_study-054.jpg.webp": [1700, 1647], "figs/media_study-056.jpg.webp": [1700, 796], "figs/media_study-058.jpg.webp": [1700, 1186], "figs/pe-menu.png.webp": [420, 896], "figs/media_study-060.jpg.webp": [360, 764], "figs/pe-confirmation.png.webp": [420, 896], "figs/pe-summary.png.webp": [420, 896], "figs/pe-tracking.png.webp": [420, 896], "figs/media_study-061.jpg.webp": [400, 907], "figs/media_study-062.jpg.webp": [400, 907], "figs/media_study-063.jpg.webp": [400, 907], "figs/media_study-065.jpg.webp": [1700, 940], "figs/media_study-066.jpg.webp": [1700, 1036], "figs/media_study-067.jpg.webp": [1700, 797], "figs/media_study-068.jpg.webp": [1700, 816], "figs/media_study-069.jpg.webp": [1700, 872], "figs/media_study-070.jpg.webp": [1700, 959], "figs/media_study-071.jpg.webp": [1700, 862], "figs/media_study-072.jpg.webp": [1700, 619], "figs/media_study-074.jpg.webp": [1700, 956], "figs/media_study-075.jpg.webp": [1700, 956], "figs/media_study-076.jpg.webp": [1700, 956], "figs/media_study-077.jpg.webp": [1700, 956], "figs/kotak_3.png.webp": [1700, 1182], "figs/kotak_4.png.webp": [1700, 1168], "figs/kotak_5.png.webp": [1700, 1407], "figs/kotak_6.png.webp": [1700, 1407], "figs/kotak_7.png.webp": [1700, 1101], "figs/kotak_8.png.webp": [1700, 1083], "figs/kotak_9.png.webp": [1700, 1136], "figs/kotak_10.png.webp": [1700, 1158], "figs/kotak_11.png.webp": [1700, 976], "figs/kotak_14.png.webp": [1700, 759], "figs/daily-ui_about.png.webp": [1700, 956], "figs/daily-ui_shop.png.webp": [1700, 956], "figs/daily-ui_collection.png.webp": [1700, 1002], "figs/daily-ui_product-front.png.webp": [1700, 1002], "figs/daily-ui_product-back.png.webp": [1700, 1002], "figs/daily-ui_yoga.png.webp": [1700, 1167], "figs/daily-ui_signup.png.webp": [1700, 1166], "figs/daily-ui_bank.png.webp": [1700, 1166], "figs/daily-ui_music.png.webp": [1700, 1165], "figs/daily-ui_lyrics.png.webp": [1700, 1165], "figs/daily-ui_hearing.png.webp": [1700, 1166], "figs/daily-ui_controls.png.webp": [1700, 1165], "figs/omen_features.png.webp": [1700, 1006], "figs/omen_comparison.png.webp": [1700, 980]}
 function displayCase(i){
  let s=studies[i],p=projects[i],next=(i+1)%projects.length
  detail.classList.add('reading')
@@ -128,9 +129,20 @@ function displayCase(i){
  detail.querySelectorAll('video').forEach(v=>v.pause())
  let cover=i===0?'<video src="figs/tour.mp4" poster="kochi.webp" muted loop playsinline controls></video>':i===2?'<div class="phones">'+['menu','home','tracking'].map(x=>'<img alt="PharmEasy '+x+'" src="figs/pe-'+x+'.png.webp">').join('')+'</div>':'<img alt="'+p[0]+' cover" src="'+(s.cover||p[1])+'">'
  article.innerHTML='<button class="backlist" onclick="history.back()">← '+(history.state.i===5?'Experiments':'All projects')+'</button><div><span class="chip">PRJ</span>　Project 0'+(i+1)+' / 07 '+platformTag(i)+'</div><h1>'+p[0]+'</h1><strong>'+s.lead+'</strong><div class="metadata">'+s.meta.map(([k,v])=>'<div><small>'+k+'</small>'+v+'</div>').join('')+'</div><p class="credit">'+s.note+'</p><div id="study"><div class="cover">'+cover+'</div>'+s.body+'</div><div class="end"><button onclick="history.back()">← Return to list</button><button class="action" onclick="nextCase('+next+')">Next / '+projects[next][0]+' →</button></div>'
+ for(const section of article.querySelectorAll('.s-kotak-section,.s-daily-section,.s-bld-grid')){
+  for(const first of section.querySelectorAll(':scope > .s-frame')){
+   if(first.parentElement!==section||!first.nextElementSibling?.matches('.s-frame'))continue
+   const group=document.createElement('div')
+   group.className='projectGallery'
+   first.before(group)
+   while(group.nextElementSibling?.matches('.s-frame'))group.append(group.nextElementSibling)
+  }
+ }
  detail.scrollTop=0
- 
+
  for(let img of article.querySelectorAll('img')){
+ const size=projectSizes[img.getAttribute('src')]
+ if(size){img.width=size[0];img.height=size[1]}
  if(!img.closest('.cover')&&!img.hasAttribute('loading'))img.loading='lazy'
  img.decoding='async';img.tabIndex=0;img.setAttribute('role','button');img.dataset.hint='Zoom +'
  img.onclick=()=>{zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;zoom.showModal();zoom.scrollTop=0}
@@ -153,15 +165,48 @@ function displayCase(i){
 }
 zoom.onclick=e=>{if(e.target===zoom)zoom.close();else if(e.target.tagName==='IMG')zoom.classList.toggle('full')}
 zoom.onclose=()=>zoom.classList.remove('full')
-document.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||privacyScreen.open||compact.matches)return
- const target=e.target.closest('[data-hint]')
- const label=target?.dataset.hint||''
- if(hint.textContent!==label)hint.textContent=label
- if(!label)return
- hint.style.transform='translate('+Math.min(innerWidth-136,e.clientX+21)+'px,'+Math.min(innerHeight-42,e.clientY+20)+'px)'
-})
-for(const event of ['click','scroll','pointerleave'])document.addEventListener(event,()=>hint.textContent='',true)
+// One compositor update per frame, only while the pointer is moving.
+{
+ const trail=document.createElement('div')
+ trail.id='pointerTrace'
+ trail.hidden=true
+ trail.setAttribute('aria-hidden','true')
+ document.body.append(trail)
+ const points=Array.from({length:6},()=>trail.appendChild(document.createElement('i')))
+ let x,y,frame=0,active=false,label='',hot=false
+ function stop(){
+  cancelAnimationFrame(frame);frame=0;active=false
+  trail.hidden=true;hint.textContent=''
+ }
+ function paint(){
+  frame=0
+  if(privacyScreen.open)return stop()
+  if(hint.textContent!==label)hint.textContent=label
+  if(label)hint.style.transform='translate3d('+Math.max(4,Math.min(innerWidth-136,x+21))+'px,'+(y>innerHeight-52?y-42:y+20)+'px,0)'
+  if(!motion)return
+  trail.hidden=false
+  trail.classList.toggle('hot',hot)
+  let tx=x,ty=y
+  for(const p of points){
+   p.x+=(tx-p.x)*.47;p.y+=(ty-p.y)*.47
+   tx=p.x;ty=p.y
+   p.style.transform='translate3d('+tx+'px,'+ty+'px,0)'
+  }
+  if(Math.abs(tx-x)+Math.abs(ty-y)>.25)frame=requestAnimationFrame(paint)
+ }
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||privacyScreen.open)return
+  x=e.clientX;y=e.clientY
+  label=e.target.closest('[data-hint]')?.dataset.hint||''
+  hot=!!e.target.closest('button,a,[role=button],[data-hint]')
+  if(!active){for(const p of points){p.x=x;p.y=y}active=true}
+  if(!frame)frame=requestAnimationFrame(paint)
+ },{passive:true})
+ document.documentElement.addEventListener('pointerleave',stop)
+ window.addEventListener('blur',stop)
+ document.addEventListener('click',stop,true)
+ document.addEventListener('scroll',()=>{label='';hint.textContent=''},true)
+}
 function restore(){if(history.state?.i){back=history.state.back;render(history.state.i);if(history.state.case!=null)displayCase(history.state.case)}
 else if(layers.some(l=>'#'+l[0]===location.hash)){let i=1+layers.findIndex(l=>'#'+l[0]===location.hash);history.replaceState(null,'',location.pathname+location.search);go(i);openPage(i)}
 else if(location.hash.startsWith('#project/')){let i=projects.findIndex(p=>p[2]===location.hash.slice(9));if(i>=0){history.replaceState(null,'',location.pathname);go(1);openPage(1);readCase(i)}}}
