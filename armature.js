@@ -3,6 +3,28 @@
 ;(async()=>{
  const src=$('#rig')
  try{await src.decode()}catch{return}
+ // On small screens the bearings and tools share one pre-rendered surface.
+ // Keep independent tap targets and the fine ink details in design coordinates.
+ if(src.currentSrc.endsWith('/mobile-arms.webp')){
+  const stage=document.createElement('div')
+  stage.id='armature'
+  stage.className='compactRig'
+  const plate=new Image()
+  plate.alt=''
+  plate.src=src.currentSrc
+  stage.append(plate)
+  for(const [i,[,title,u,v,size]] of layers.entries()){
+   const hit=document.createElement('button')
+   hit.className='toolTarget'
+   hit.setAttribute('aria-label','Scan '+title)
+   Object.assign(hit.style,{width:size*88+'%',height:size*62+'%',left:(u-size*.44)*100+'%',top:(v-size*.31)*100+'%'})
+   hit.onclick=()=>n===i+1?openPage(n):go(i+1)
+   stage.append(hit)
+  }
+  figure.insertBefore(stage,src.closest('picture').nextSibling)
+  main.classList.add('rigged')
+  return
+ }
  const W=636,H=815,r=src.naturalWidth/W
  const steady=matchMedia('(pointer:coarse), (max-width:980px), (max-aspect-ratio:11/10)')
  const stage=document.createElement('div')
@@ -151,7 +173,7 @@
   }
   return {id,arm,wrist,hit,amount:0,index}
  })
- figure.insertBefore(stage,src.nextSibling)
+ figure.insertBefore(stage,src.closest('picture').nextSibling)
  main.classList.add('rigged')
  let scanDelay,readyWidth,readyHeight,px=0,py=0,dx=0,dy=0,stamp=0,previous=-1,from=0
  main.addEventListener('pointermove',e=>{

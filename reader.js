@@ -169,7 +169,7 @@ if(motion){
  new MutationObserver(()=>{
  if(main.hidden)return
  $('#figure').style.translate='0px 0px'
- if(!n)return
+ if(!n||compact.matches)return
  $('#focus').animate([{scale:'1.08'},{scale:'1'}],{delay:main.classList.contains("quickLayer")?160:980,duration:330,easing:'ease-out'})
  }).observe($('#count'),{childList:true})
 }
@@ -195,7 +195,7 @@ if(motion){
  }
  requestAnimationFrame(frame)
  }
- new MutationObserver(()=>{if(n===1)reveal()}).observe(main,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(()=>{if(n===1&&!compact.matches)reveal()}).observe(main,{attributes:true,attributeFilter:['class']})
 }
 if(motion){
  const endTitle=document.querySelector('.pixelEnd strong')

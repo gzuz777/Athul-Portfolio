@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),main=$('main'),scene=$('#scene'),card=$('#card'),focusBox=$('#focus'),detail=$('#detail'),modal=$('dialog'),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
 let n=0,back=0,stepTime=0,serial=0
+const compact=matchMedia('(pointer:coarse),(max-width:980px),(max-aspect-ratio:11/10)')
 const narrow=matchMedia('(max-width:980px),(max-aspect-ratio:11/10)'),low=matchMedia('(max-height:490px) and (orientation:landscape)')
 // Frame the selected tool and its pivot together.
 function layout(){
@@ -9,7 +10,7 @@ function layout(){
  if(!phone)$("#shadow").style.top=""
  if(phone&&!n){
   const upper=$('header').getBoundingClientRect().bottom+6
-  const lower=$('#welcome section').getBoundingClientRect().top-10
+  const lower=$('#welcome section').offsetTop-10
   const space=Math.max(0,lower-upper)
   scale=Math.min(scale,space/1.5)
   x=(w-scale)/2
@@ -58,11 +59,10 @@ function layout(){
   if(phone||low.matches){
    y=close?top+Math.max(scale*.045,(height-scale*1.31)*.48):Math.max(top+scale*.02,bottom-scale*1.47)
   }
-  if(phone){
-   scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
-   scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
-  }
-  const cx=x+u*scale,cy=y+v*1.5*scale,side=Math.max(44,scale*size)
+  if(phone)$('#cameraClip').style.setProperty('--panelEdge',Math.floor(bottom+6)+'px')
+  const side=Math.max(44,scale*size)
+  const cx=Math.max(side/2+4,Math.min(w-side/2-4,x+u*scale))
+  const cy=y+v*1.5*scale
   Object.assign(focusBox.style,{width:side+'px',height:side+'px',left:cx-side/2+'px',top:cy-side/2+'px'})
   const box=card.getBoundingClientRect(),dir=cx>box.right?1:-1
   const a=phone?cx:dir===1?box.right:box.left,b=phone?box.top:box.top+18
@@ -85,7 +85,9 @@ card.innerHTML='<small>Layer // 0'+i+' / 07<span id=scanStatus aria-hidden=true>
 focusBox.dataset.code='Locked / '+code
 $('#count').innerHTML='<em>0'+i+'</em> / 07'
 $('aside nav').innerHTML=[-2,-1,0,1,2].map(k=>{let j=(i+6+k)%7;return '<button class="'+(!k?'selected':'')+'" onclick="'+(k?'go('+(j+1)+')':'openPage(n)')+'">0'+(j+1)+'　'+layers[j][1]+'</button>'}).join('')
-if(motion){
+if(compact.matches){
+ $('#scanStatus').textContent='Locked / 100%'
+}else if(motion){
 card.getAnimations().forEach(a=>a.cancel())
 const line=$("#wire");line.getAnimations().forEach(a=>a.cancel());line.animate([{strokeDashoffset:520},{strokeDashoffset:0}],{delay,duration:quick?300:480,fill:"backwards"})
 card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay,duration:quick?300:450,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})

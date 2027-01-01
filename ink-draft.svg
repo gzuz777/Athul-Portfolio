@@ -40,24 +40,6 @@
   <path d="M-29 72C-87 97 -5 152 -68 185" stroke-width="7"/><path d="M-29 72C-87 97 -5 152 -68 185" stroke="#c5cbd8" stroke-width="4" stroke-dasharray="2 3"/>
  </g>
 </defs>
-<g transform="translate(640 159) rotate(26)">
- <use href="#piston"/>
- <path d="M0 -56V-106" stroke="#323d50" stroke-width="3"/>
- <path d="M4 -57L2 -97" stroke="#8693a8"/>
-</g>
-<g transform="translate(335 184) rotate(-23)" stroke="#283447">
- <rect x="-12" y="26" width="24" height="134" fill="url(#titanium)" stroke-width="3"/>
- <use href="#collar" transform="translate(0 87) scale(.7)"/>
- <circle r="46" fill="url(#titanium)" stroke-width="3"/>
- <circle r="38" fill="#f5f7fa" stroke-width="2"/>
- <circle r="31" stroke-width="7" stroke-dasharray="1.8 4.7"/>
- <path d="M-24 22H24" stroke-width="2"/>
- <path d="M-23-14A27 27 0 0 1 20-18" stroke="#386dd4" stroke-width="4"/>
- <path d="M-4 8L0-26 4 8Z" fill="#344769">
-  <animateTransform attributeName="transform" type="rotate" values="-27;35;26;42;-27" dur="7s" repeatCount="indefinite"/>
- </path>
- <circle r="5" fill="#527be2"/>
-</g>
 <g transform="translate(345 716) rotate(115) scale(.64)"><use href="#piston"/></g>
 <g transform="translate(649 712) rotate(-115) scale(.64)"><use href="#piston"/></g>
 <path d="M93 406Q36 360 61 322T43 253Q17 198 70 214C31 234 110 247 85 304S74 366 93 406Z" fill="#396bd1" fill-opacity=".6" stroke="#314770" stroke-width="1.5"/>
@@ -65,5 +47,5 @@
 <use href="#ribbon" stroke="#c9e7ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="32 165" opacity=".9">
  <animate attributeName="stroke-dashoffset" from="0" to="-197" dur="3.6s" repeatCount="indefinite"/>
 </use>
-<style>@media(prefers-reduced-motion:reduce){path:has(animateTransform),use:has(animate){display:none}}</style>
+<style>@media(prefers-reduced-motion:reduce){use:has(animate){display:none}}</style>
 </svg>

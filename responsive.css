@@ -315,3 +315,33 @@ main.active::after{opacity:.12}
 @media(prefers-reduced-motion:no-preference){
  main.quickLayer.active #scene{transition:transform .94s cubic-bezier(.4,0,.23,1)}
 }
+
+/* The clipping boundary stays in viewport coordinates while the scene zooms. */
+#cameraClip{position:absolute;inset:0;pointer-events:none}
+#armature.compactRig>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:980px),(max-aspect-ratio:11/10){
+ main.active:not(.landscape) #cameraClip{bottom:auto;height:var(--panelEdge,100%);overflow:hidden}
+ main.active:not(.landscape) #scene{mask-image:none;-webkit-mask-image:none}
+ main.active:not(.landscape) #scan #card{left:0;right:0;margin-inline:auto;transform:none}
+}
+@media(pointer:coarse),(max-width:980px),(max-aspect-ratio:11/10){
+ #scan #card{clip-path:none;animation:none;transition:none;opacity:1;z-index:2;background:var(--paper)}
+ #scan #card em{position:static}
+ #scan #card b{line-height:1.28}
+ #scan #card .field{line-height:1.35}
+ #scan #card .note{margin:7px 0}
+ main #figure,main.active #figure{animation:none;filter:none}
+ main.active .inkBackdrop{animation:none;opacity:.9}
+ #armature.compactRig{transition:opacity .22s,visibility 0s .22s}
+ main.active #armature.compactRig{transition:opacity .25s ease .08s,visibility 0s}
+ #armature.compactRig .toolTarget{background:none;border:0}
+ #scan #wire{animation:none;stroke-dashoffset:0}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:980px){
+ main #scene,main.active #scene{transition:transform .72s cubic-bezier(.35,0,.22,1)}
+ main.quickLayer.active #scene{transition-duration:.45s}
+ main:not(.active) #welcome section{animation:welcomeReturn .72s ease both}
+ @keyframes welcomeReturn{0%,65%{opacity:0}100%{opacity:1}}
+ main.active #focus,main.active #connector{animation:lockAfterZoom .72s both}
+ @keyframes lockAfterZoom{0%,72%{opacity:0}100%{opacity:1}}
+}

@@ -139,7 +139,7 @@ figure.append(trails)
  }
  if(motion)requestAnimationFrame(pose)
  if(motion)new MutationObserver(()=>{
-  if(!n)return
+  if(!n||compact.matches)return
   focusBox.innerHTML='<i></i>'
   let token=serial,code=layers[n-1][0],begin=performance.now()
   focusBox.dataset.code='Scanning '+code
