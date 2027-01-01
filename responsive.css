@@ -223,3 +223,29 @@ main.active::after{opacity:.12}
  main.active #armature .mist{animation:inkDrift 6s ease-in-out infinite alternate}
  @keyframes inkDrift{from{opacity:.82;transform:translateY(.35%)}to{opacity:1;transform:translateY(-.65%)}}
 }
+
+/* Vintage railway print. Keep navigation, title and credits as real text. */
+#detail .pixelEnd{display:flex;align-items:center;gap:0 14px;padding:0 3.8% env(safe-area-inset-bottom,0px);justify-content:space-between;background:var(--paper);color:var(--ink);font:clamp(10px,.91vw,15px)/1.5 M;letter-spacing:.08em}
+.railScene{position:relative;isolation:isolate;overflow:hidden;flex:0 0 108.225%;margin-inline:-4.1125%;aspect-ratio:1774/598;border-bottom:1px solid var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:41px 41px}
+.railPanorama{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1774/598;mix-blend-mode:multiply}
+.railPrint{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:2;background:url(railway.webp) center/100% 100% no-repeat;bottom:-10.535%;clip-path:polygon(0 42.5%,46% 42.5%,46% 31%,100% 31%,100% 92.9%,0 92.9%)}
+.dark .railPanorama{filter:invert(1) hue-rotate(180deg) brightness(1.35);mix-blend-mode:screen}
+#detail .railScene strong{position:absolute;top:9%;left:3.8%;width:auto;font:700 5.2vw/1 M;letter-spacing:-.035em;white-space:nowrap}
+.railScene .bits{z-index:0;bottom:45%;opacity:.85}
+.railScene .bits i{width:clamp(2px,.34vw,6px);height:clamp(2px,.34vw,6px);box-shadow:none}
+#detail .pixelEnd button{width:auto;min-height:clamp(48px,4vw,72px);text-align:right}
+#detail .pixelEnd button kbd{font-size:.9em}
+@media(prefers-reduced-motion:no-preference){
+ .steam{position:absolute;left:35.2%;top:59%;width:3.8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#1844a5,transparent 69%);animation:railSteam 5s ease-out infinite}
+ @keyframes railSteam{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:.42;transform:translate(-31%,-125%) scale(.85)}100%{opacity:0;transform:translate(280%,-224%) scale(2.1)}}
+}
+@media(max-width:700px){
+ #detail .railScene{aspect-ratio:1.63}
+ .railPanorama{width:156%;left:-8%}
+ #detail .railScene strong{font-size:9vw;top:8%;left:5%}
+ #detail .pixelEnd{font-size:10px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #detail .pixelEnd span{padding-top:12px}
+ #detail .pixelEnd span:nth-of-type(2){order:2;padding:0;flex:1}
+ #detail .pixelEnd span:first-of-type{flex-basis:calc(100% - 80px)}
+ #detail .pixelEnd button{order:3}
+}

@@ -69,7 +69,7 @@ function bindBrief(){
  }
 }
 const bits=document.querySelector('.bits')
-for(let i=0;i<145;i++){
+for(let i=0;i<32;i++){
  const pixel=document.createElement('i')
  pixel.style.cssText='left:'+Math.random()*100+'%;bottom:'+Math.pow(Math.random(),3)*95+'%;animation-delay:-'+Math.random()*6+'s;opacity:'+(Math.random()*.28+.035)
  bits.append(pixel)
