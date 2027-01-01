@@ -1,0 +1,197 @@
+const $=s=>document.querySelector(s),main=$('main'),scene=$('#scene'),card=$('#card'),focusBox=$('#focus'),detail=$('#detail'),modal=$('dialog'),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+let n=0,back=0,stepTime=0,serial=0
+const narrow=matchMedia('(max-width:980px),(max-aspect-ratio:11/10)'),low=matchMedia('(max-height:490px) and (orientation:landscape)')
+// Frame the selected tool and its pivot together.
+function layout(){
+ const w=innerWidth,h=innerHeight,phone=narrow.matches&&!low.matches
+ let scale=Math.min(h*(phone?.352:.53),w*(phone?.78:.41)),x=(w-scale)/2,y=h*(phone?.105:.078)
+ main.classList.toggle("landscape",low.matches)
+ if(!phone)$("#shadow").style.top=""
+ if(phone&&!n){
+  const upper=$('header').getBoundingClientRect().bottom+6
+  const lower=$('#welcome section').getBoundingClientRect().top-10
+  const space=Math.max(0,lower-upper)
+  scale=Math.min(scale,space/1.5)
+  x=(w-scale)/2
+  y=upper+(space-scale*1.5)/2
+  $("#shadow").style.top=Math.min(lower-6,y+scale*1.49)+"px"
+ }
+ if(n){
+  const [,,u,v,size]=layers[n-1],right=u>.7
+  const headerBottom=$('header').getBoundingClientRect().bottom
+  const footerTop=$('footer').getBoundingClientRect().top
+  const top=headerBottom+6
+  let bottom=footerTop-9,left=10,rightEdge=w-10
+  if(phone){
+   card.style.left=card.style.right=card.style.top=''
+   bottom=card.getBoundingClientRect().top-10
+  }else if(low.matches){
+   card.style.left='3%';card.style.right='auto';card.style.top='auto'
+   left=card.getBoundingClientRect().right+12
+  }else{
+   card.style.left=right?'auto':'4%'
+   card.style.right=right?'4%':'auto'
+   const nav=$('aside').getBoundingClientRect()
+   const half=card.offsetHeight/2
+   const limit=(right?nav.top-18:bottom)-half
+   card.style.top=Math.max(top+half,Math.min(limit,h*(.28+.46*v)))+'px'
+   const bounds=card.getBoundingClientRect()
+   if(right)rightEdge=bounds.left-26
+   else{left=bounds.right+26;rightEdge=nav.left-12}
+  }
+  const width=Math.max(1,rightEdge-left),height=Math.max(1,bottom-top)
+  const close=n<=3,margin=phone?1.08:1.115
+  const zoom=[0,1.08,1.10,1.24,.91,.92,.745,.745][n]
+  scale=Math.min(width/(n===3?1.01:margin),height*zoom)
+  if(phone)scale=Math.min(height*(close?.99:v>.6?.72:.84),width*(n===3?1.08:.943))
+  // Keep the upper pair below the header, then track down to the lower pairs.
+  const travel=width-scale
+  x=left+travel/2+Math.max(0,travel*.32)*(.5-u)*2
+  if(phone)x+=n===3?.04*scale:(.5-u)*scale*.045
+  y=close?top+scale*(n===3?.01:.09):Math.max(top*.65,top+height*.64-v*1.5*scale)
+  if(phone){
+   y=close?top+Math.max(scale*.082,(height-scale*1.31)*.48):Math.max(top+scale*.04,bottom-scale*1.47)
+   scene.style.setProperty('--cutTop',(top-y)*1000/scale+'px')
+   scene.style.setProperty('--cutEnd',(bottom-y)*1000/scale+'px')
+  }
+  const cx=x+u*scale,cy=y+v*1.5*scale,side=Math.max(44,scale*size)
+  Object.assign(focusBox.style,{width:side+'px',height:side+'px',left:cx-side/2+'px',top:cy-side/2+'px'})
+  const box=card.getBoundingClientRect(),dir=cx>box.right?1:-1
+  const a=phone?cx:dir===1?box.right:box.left,b=phone?box.top:box.top+18
+  $('#wire').setAttribute('d',phone?'M'+a+' '+b+'V'+(cy+side/2):'M'+a+' '+b+'H'+(cx-dir*(side/2+22))+'L'+(cx-dir*side/2)+' '+Math.min(cy+side*.4,Math.max(cy-side*.4,b+20)))
+  const dot=$('#connector rect');dot.setAttribute('x',a-3);dot.setAttribute('y',b-3)
+ }
+ scene.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale/1000+')'
+}
+function go(i){
+burst=performance.now();n=i;serial++;let id=serial
+main.classList.toggle('active',!!i);$('#welcome').hidden=!!i;$('#scan').hidden=!i
+if(i){
+let [code,title,,,size,note,...fields]=layers[i-1]
+card.removeAttribute('style')
+card.innerHTML='<small>Layer // 0'+i+' / 07<span id=scanStatus aria-hidden=true></span></small><span class=chip>'+code+'　/　#2F6FE0</span><b>'+title+'</b>'+[0,2,4].map(j=>'<span class=field>'+fields[j]+'<span>'+fields[j+1]+'</span></span>').join('')+'<span class=note>'+note+'</span><em><kbd>Enter</kbd>　Open '+title+'</em>'
+focusBox.dataset.code='Locked / '+code
+$('#count').innerHTML='<em>0'+i+'</em> / 07'
+$('aside nav').innerHTML=[-2,-1,0,1,2].map(k=>{let j=(i+6+k)%7;return '<button class="'+(!k?'selected':'')+'" onclick="'+(k?'go('+(j+1)+')':'openPage(n)')+'">0'+(j+1)+'　'+layers[j][1]+'</button>'}).join('')
+if(motion){
+card.getAnimations().forEach(a=>a.cancel())
+card.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}],{delay:630,duration:480,easing:"cubic-bezier(.25,.72,.18,1)",fill:"backwards"})
+for(let el of [card,focusBox,$('#connector')]){el.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.opacity!=null)).forEach(a=>a.cancel());el.animate([{opacity:0},{opacity:0,offset:.62},{opacity:1}],{duration:1050})}
+let start=performance.now(),titleEl=$('#card b')
+function decode(t){if(id!==serial)return;let p=(t-start-630)/420;titleEl.textContent=Array.from(title,(c,k)=>p>k/title.length?c:'AFX9+_03'[Math.random()*8|0]).join('');if(p<1)requestAnimationFrame(decode)}
+requestAnimationFrame(decode)
+$('aside nav').animate([{transform:'translateY(24px)',opacity:.3},{transform:'none',opacity:1}],360)
+}
+}
+layout()
+}
+function move(d){go(n===7&&d>0?1:Math.max(0,n+d))}
+function render(i){
+delete detail.dataset.project
+main.hidden=true;detail.hidden=false;detail.dataset.layer=layers[i-1][0];$('#bar').dataset.code=detail.dataset.layer;detail.classList.remove('reading');let [code,title,,,,note,...f]=layers[i-1]
+$('#bar nav').innerHTML=layers.map(([c,t],j)=>'<button class="'+(j===i-1?'selected':'')+'" onclick="openPage('+(j+1)+')"><b>'+c+'</b> '+t+'</button>').join('')
+$('article').innerHTML='<span class=chip>'+code+'</span>　Layer 0'+i+' / 07<h1>'+title+'</h1><div id=stats><strong>'+note+'</strong>'+[0,2,4].map(j=>'<div><small>'+f[j]+'</small>'+f[j+1]+'</div>').join('')+'</div>'+pageBody(i)
+$('#bar .selected').setAttribute('aria-current','page');if(i===6) bindBrief();if(i===3) revealPhotos();detail.scrollTop=0;$('#bar .selected').scrollIntoView({block:'nearest',inline:'center'})
+
+}
+function openPage(i){if(!i)return;if(history.state?.case!=null){history.back();window.addEventListener('popstate',()=>openPage(i),{once:true});return}if(detail.hidden){back=n;history.pushState({i,back},'','#'+layers[i-1][0])}else history.replaceState({i,back},'','#'+layers[i-1][0]);turn(()=>render(i))}
+function closePage(){if(history.state?.case!=null)history.go(-2);else if(history.state?.i)history.back();else returnToCanvas()}
+function returnToCanvas(){detail.querySelectorAll("video").forEach(v=>v.pause());detail.hidden=true;main.hidden=false;go(back);if(motion)main.animate([{opacity:0,transform:"scale(1.04)"},{opacity:1,transform:"none"}],440);if(back)card.focus({preventScroll:true})}
+onpopstate=e=>turn(()=>{if(e.state?.i){back=e.state.back;render(e.state.i);if(e.state.case!=null)displayCase(e.state.case);else detail.scrollTop=e.state.scroll||0}else returnToCanvas()},true)
+function ask(){
+ const list=$('#qa')
+ list.replaceChildren()
+ const options=[
+  ['What have you designed?', 'Mobile apps, web dashboards and a 3D city tour.', 'View projects', 1],
+  ['Are you available?', 'Yes, for full-time product design roles in India.', 'View resume', 4],
+  ['How do I reach you?', mail, 'Contact me', 6]
+ ]
+ for(const [question,answer,label,page] of options){
+  const button=document.createElement('button')
+  button.type='button'
+  for(const [tag,value] of [['strong',question],['span',answer],['b',label+' →']]){
+   const node=document.createElement(tag)
+   node.textContent=value
+   button.append(node)
+  }
+  button.onclick=()=>{modal.close();openPage(page)}
+  list.append(button)
+ }
+ modal.showModal()
+ modal.scrollTop=0
+}
+async function copyMail(b){try{await navigator.clipboard.writeText(mail);b.textContent='✓ Email copied'}catch{b.textContent='Select the email above'}}
+card.onclick=focusBox.onclick=()=>openPage(n)
+function theme(dark){document.body.classList.toggle('dark',dark);$('#theme').innerHTML='INDIA　/　IST<br><em>◆</em> '+(dark?'Dark':'Light')+' mode'}
+$('#theme').onclick=()=>{theme(!document.body.classList.contains('dark'));try{localStorage.night=document.body.classList.contains('dark')}catch{}}
+try{theme(localStorage.night==='true')}catch{}
+onkeydown=e=>{if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
+if(e.key==='Escape'){detail.hidden?go(0):closePage();return}
+if(!detail.hidden)return
+if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){n?openPage(n):go(1)}
+if(e.repeat)return
+if(['ArrowDown','ArrowRight','PageDown'].includes(e.key))move(1)
+if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key))move(-1)}
+let last=0,startY
+main.onwheel=e=>{if(e.ctrlKey||modal.open||Math.abs(e.deltaY)<3)return;let now=performance.now();if(now-stepTime>540&&now-last>90){stepTime=now;move(Math.sign(e.deltaY))}last=now}
+main.ontouchstart=e=>startY=e.touches.length===1?e.touches[0].clientY:null
+main.ontouchend=e=>{if(startY==null)return;let d=startY-e.changedTouches[0].clientY;if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();move(Math.sign(d))}startY=null}
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),particles=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()*3+1])
+function resize(){
+ canvas.width=innerWidth;canvas.height=innerHeight
+ if(!detail.hidden)return
+ scene.style.transition='none'
+ layout()
+ scene.getBoundingClientRect()
+ scene.style.transition=''
+}
+new ResizeObserver(()=>{if(n&&detail.hidden)layout()}).observe(card)
+onresize=resize
+window.visualViewport?.addEventListener('resize',resize,{passive:true})
+document.fonts.ready.then(resize)
+let burst=0,painted=0
+function draw(t){if(!main.hidden&&!privacyScreen.open&&!document.querySelector('body>canvas')&&t-painted>42){painted=t;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#3973d0'
+for(let [a,b,c] of particles){ctx.globalAlpha=.14+.17*Math.abs(Math.sin(t/1800+c));let x=a*innerWidth+Math.sin(t/2400+b*7)*9,y=b*innerHeight+Math.cos(t/3200+a*7)*14;let f=(t-burst)/930;if(f<1&&n){ctx.globalAlpha=.8*(1-f);let k=1-(1-f)**3;x=innerWidth*(.5+(a-.5)*k);y=innerHeight*(.42+(b-.42)*k)}ctx.fillRect(x,y,c,c);if(c<1.6)ctx.fillRect(x-3,y,8,1)}
+}if(motion)requestAnimationFrame(draw)}
+scene.style.transition='none';resize();draw(500);go(0);scene.getBoundingClientRect();scene.style.visibility='visible';scene.style.transition=''
+// Routes are restored by the reader.
+;(()=>{
+ const loader=$('#loader'),start=performance.now(),duration=2250
+ let done=false,ready=false
+ if(!motion||location.hash){loader.remove();return}
+ const rest=[...main.children].filter(el=>el!==loader)
+ rest.forEach(el=>el.inert=true)
+ function finish(skip){
+  if(done)return
+  done=true
+  rest.forEach(el=>el.inert=false)
+  window.removeEventListener('keydown',key,true)
+  main.removeEventListener('wheel',skipIntro,true)
+  main.removeEventListener('touchstart',skipIntro,true)
+  loader.style.pointerEvents='none'
+  loader.style.opacity=0
+  setTimeout(()=>loader.remove(),360)
+  resize()
+  if(!skip&&!n){
+   $('#figure').animate([{opacity:0,transform:'translateY(48px)'},{opacity:1,transform:'none'}],{duration:760,easing:'ease-out'})
+   $('#welcome section').animate([{opacity:0,translate:'0 15px'},{opacity:1,translate:'0 0'}],{duration:500,delay:200,fill:'backwards'})
+  }
+ }
+ function skipIntro(){finish(true)}
+ function key(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();skipIntro()}else if(e.key.startsWith('Arrow'))skipIntro()}
+ $('#skip').onclick=skipIntro
+ window.addEventListener('keydown',key,true)
+ main.addEventListener('wheel',skipIntro,true)
+ main.addEventListener('touchstart',skipIntro,true)
+ Promise.allSettled([$('#hero').decode(),document.getElementById('portraitSource')?.decode().catch(()=>{}),$('#rig').decode(),document.fonts.ready]).then(()=>ready=true)
+ function frame(now){
+  if(done)return
+  const elapsed=now-start,v=Math.min(ready||elapsed>3500?100:96,Math.floor(100*(1-(1-Math.min(1,elapsed/duration))**1.6)))
+  $('progress').value=v
+  if(typeof meter==='function')meter(v)
+  $('#phase').textContent=v<45?'Sketching':v<100?'Rendering':'Ready'
+  if(v===100)setTimeout(()=>finish(false),170)
+  else requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+})()

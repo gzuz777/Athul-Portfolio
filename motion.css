@@ -1,0 +1,229 @@
+.signature{position:absolute;top:4%;left:4%;font: bold 14px S}
+.console{width:min(360px,82vw);font:11px/1.65 M,monospace}
+.meter{position:relative;padding:12px 18px 16px;margin:13px 0 16px;background:linear-gradient(#447ff216,#447ff205);border:1px dashed var(--rule)}
+.meter:before,.meter:after{content:'';position:absolute;inset:-6px;background:linear-gradient(currentColor 0 0) top left,linear-gradient(currentColor 0 0) top right,linear-gradient(currentColor 0 0) bottom left,linear-gradient(currentColor 0 0) bottom right;background-size:17px 1px;background-repeat:no-repeat}
+.meter:after{background-size:1px 17px}
+#percent{font:bold 64px/1.28 M,monospace;letter-spacing:-1px}
+#percent:after{content:'%';vertical-align:top;font-size:18px;color:var(--blue);line-height:3}
+.segments{margin:9px 0 15px;height:7px;background:linear-gradient(90deg,var(--blue) var(--done),var(--rule) 0);mask:repeating-linear-gradient(90deg,#000 0 12px,transparent 12px 15px)}
+.log{color:var(--grey);height:90px}.log div{display:flex;align-items:center;gap:8px}.log i{flex:1;border-top:1px dotted var(--rule)}.log div:before{content:'>';color:var(--blue)}
+#pilot{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;clip-path:polygon(39% 0,63% 0,66% 20%,96% 22%,96% 36%,68% 42%,70% 100%,25% 100%,27% 44%,3% 36%,3% 21%,34% 19%)}
+.active #pilot{display:none}
+#joints{position:absolute;inset:0;transition:opacity .38s}
+.active #joints{opacity:0}
+#joints div{position:absolute;top:0;left:6%;width:88%;height:99.55%;background:url(athul.webp?v=15) center/100% 100% no-repeat;will-change:transform}
+#joints .face{clip-path:polygon(30% 0,62% 0,62% 17%,51% 19%,42% 19%,29% 17%);transform-origin:47% 18%}
+#joints .west{clip-path:polygon(0 23%,25% 23%,25% 31%,33% 34%,32% 40%,0 40%);transform-origin:27% 35%}
+#joints .east{clip-path:polygon(65% 33%,73% 30%,91% 24%,92% 27%,98.5% 26.6%,98.5% 29%,81% 35%,74% 40%,65% 40%);transform-origin:70% 35%}
+#joints .boot{clip-path:polygon(16% 66%,37% 66%,46% 96%,39% 100%,15% 100%);transform-origin:31% 67%}
+#hero.articulated{clip-path:polygon(40% 16%,53% 16%,55% 17%,74% 22%,74% 32%,69% 36%,66% 38%,62% 34%,70% 100%,43% 100%,46% 96%,37% 68%,16% 68%,16% 44%,35% 33%,31% 37%,27% 36%,24% 31%,24% 22%,39% 17%)}
+#energy{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .35s}
+.charged #energy{opacity:1}.active #energy{opacity:0}
+#energy path{stroke-dasharray:78 110;animation:stream 1.4s linear infinite}
+#energy path+path{animation-delay:-.72s}
+@keyframes stream{to{stroke-dashoffset:-188}}
+#focus i{display:block;width:100%;height:100%;background:linear-gradient(transparent,#286aff20);border-bottom:2px solid var(--blue);transform-origin:top;animation:sweep .9s .4s both}
+@keyframes sweep{0%{transform:scaleY(0)}80%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.75s;animation-timing-function:linear;animation-fill-mode:both;mask-size:100% 100%;image-rendering:pixelated}
+::view-transition-old(root){animation-name:erase}
+::view-transition-new(root){animation-name:build}
+@keyframes erase{0%{opacity:1}60%,100%{opacity:0}}
+@keyframes build{0%,32%{opacity:0}100%{opacity:1}}
+html:has(body.dark){background:#0c1321}
+html:has(body.dark)::view-transition{background:#0c1321}
+#joints .boot{clip-path:polygon(16% 66%,37% 66%,47% 96%,39% 100%,15% 100%)}
+#rig{transform-origin:49% 30%}
+@media(prefers-reduced-motion:no-preference){
+.active #figure{animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-7px) rotate(.32deg)}}
+.active #rig{animation:ink .96s ease-out both,unfold 1.16s cubic-bezier(.25,.8,.2,1) both}
+@keyframes unfold{0%{transform:scale(.78,.94)}68%{transform:scale(1.02,1)}100%{transform:none}}
+}
+#armature,#armature div,#armature canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#armature{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.rigged #rig{display:none}
+.active #armature{visibility:visible;opacity:1;transition-delay:0s}
+.active #figure{animation:none}
+.active .toolTarget{position:absolute;pointer-events:auto;border-radius:36%}
+.toolTarget:focus-visible{outline:3px dashed var(--blue)}
+#focus{filter:none;outline:1px dashed var(--rule);outline-offset:-1px}
+#focus i:after{content:attr(data-progress)}
+#focus span{position:absolute;right:0;bottom:-19px;font-size:10px;line-height:18px;background:var(--paper);padding-inline:3px}
+#hint{background:var(--blue);color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){
+.active #armature{animation:assembleTools 1.25s cubic-bezier(.19,1,.22,1) both}
+@keyframes assembleTools{from{clip-path:inset(0 44%);opacity:0}30%{opacity:1}to{clip-path:inset(-15%);opacity:1}}
+}
+@media(prefers-reduced-motion:no-preference){
+.active .mist{animation:mistFlow 3.6s ease-in-out infinite alternate}
+@keyframes mistFlow{from{opacity:.52;transform:translateY(1%)}to{opacity:.94;transform:translateY(-1.5%) scaleX(1.035)}}
+}
+@media(prefers-reduced-motion:no-preference){
+.active .mechanism{animation:reach .9s var(--lag) cubic-bezier(.18,.67,.23,1) both;mask-size:210px 210px}
+@supports(view-transition-name:root){
+.active .mechanism{animation:reach .82s var(--lag) cubic-bezier(.18,.67,.23,1) both,dissolve .68s var(--lag) steps(1) both}
+}
+@keyframes reach{0%{scale:.62;opacity:0}48%{opacity:1}80%{scale:1.03}100%{scale:1;opacity:1}}
+}
+#armature .mist{filter:blur(2px)}
+#focus span{white-space:nowrap}
+body:not(.dark){--blue:#2f6fe0;--ink:#0e1015}
+main,#detail{background-size:48px 48px}
+.active header,.active footer,.active aside{background:transparent;box-shadow:none}
+#hero{height:99.55%}
+#joints .east{clip-path:polygon(62% 32%,73% 29%,94% 24%,99% 26%,99% 31%,76% 40%,64% 40%);transform-origin:67% 35%}
+#hero.articulated{clip-path:polygon(38% 16%,52% 16%,53% 17%,71% 22%,70% 32%,67% 37%,64% 38%,59% 34%,70% 100%,43% 100%,46% 96%,37% 68%,16% 68%,16% 44%,34% 33%,31% 37%,27% 36%,24% 31%,24% 22%,38% 17%)}
+#detail[data-layer=APP] #stats{margin-bottom:24px}
+.inventory{margin:0 0 42px}.inventory em{font-size:17px;margin-right:10px}
+.categories{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.categories button,.poster small{padding:6px 10px;border:1px solid var(--rule);font-size:10px}
+.categories button[aria-pressed=true],.poster small{color:var(--paper);background:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tool{border:1px solid var(--rule);background:var(--paper)}
+.poster{aspect-ratio:1.85;position:relative;display:grid;place-items:center}
+.poster:after,.poster:before{content:'';position:absolute;width:15px;height:15px;border:solid #3271dc;border-width:2px 0 0 2px;top:0;left:0}
+.poster:after{inset:auto 0 0 auto;rotate:180deg}
+.poster small{position:absolute;right:12px;top:12px;padding:2px 6px}
+.poster img{width:24%;max-width:100px;aspect-ratio:1;object-fit:contain;transition:transform .3s}
+.poster img[src$="figma.png"]{width:15%;object-fit:cover;object-position:left;aspect-ratio:2/3;max-width:67px}
+.tool:hover img{transform:translateY(-4px) scale(1.06)}
+.caption{padding:18px}.caption h3{font-size:23px;margin:6px 0}.caption p{font:16px/1.5 S;margin:0}
+@media(min-width:981px){#bar:after{content:'AH_SYS / ' attr(data-code);color:var(--grey)}#bar{gap:8px}#bar nav{gap:4px}#stats div{width:14%}}
+@media(max-width:920px){.shelf{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shelf{grid-template-columns:1fr}.categories button{padding:7px;font-size:9px;letter-spacing:0}.inventory{margin-bottom:20px}}
+@media(min-width:981px) and (min-aspect-ratio:11/10) and (max-height:620px){.active aside nav button:not(.selected){display:none}.active aside{bottom:8%}#card{padding:10px}}
+@media(max-width:980px),(max-aspect-ratio:11/10){.active footer{background:var(--paper)}}
+article h1{letter-spacing:-.05em;word-spacing:.075em}
+#bar nav button:not(.selected) b{color:var(--ink)}
+@media(max-width:760px){
+#detail[data-layer=APP] #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 6px}
+#detail[data-layer=APP] #stats strong{grid-column:1/-1}
+#detail[data-layer=APP] #stats div{letter-spacing:.25px;text-wrap:balance}
+}
+/* Match the joints to the new portrait's shoulder, wrist and knee positions. */
+#hero,#joints div{left:8.5%;width:83%;height:100%}
+#hero{clip-path:polygon(0 0,75% 0,75% 27%,92% 24%,93% 26%,99% 26.4%,99% 29%,76% 38%,72% 45%,72% 100%,0 100%)}
+#hero.articulated{clip-path:polygon(35% 16%,50% 16%,51% 18%,69% 22%,73% 33%,69% 37%,65% 37%,60% 35%,70% 100%,43% 100%,43% 92%,45% 83%,39% 68%,16% 68%,16% 42%,31% 34%,26% 35%,20% 34%,19% 22%,35% 18%)}
+#joints .face{transform-origin:43% 18%;clip-path:polygon(28% 0,60% 0,60% 17%,50% 18%,36% 18%,28% 16%)}
+#joints .west{transform-origin:22% 35%;clip-path:polygon(0 23%,19% 23%,20% 31%,30% 34%,30% 40%,0 40%)}
+#joints .east{transform-origin:68% 35%;clip-path:polygon(64% 34%,76% 31%,92% 24%,93% 26%,99% 26.4%,99% 29%,76% 38%,66% 40%)}
+#joints .boot{transform-origin:31% 67%;clip-path:polygon(15% 66%,40% 66%,43% 100%,15% 100%)}
+
+/* One continuous pencil figure throughout the scan. */
+#scene{transition:transform .74s cubic-bezier(.38,.04,.14,1);will-change:auto}
+main #figure,.dark main #figure,#armature .mist{filter:none}
+#rig,.active #rig{display:none!important}
+.active #hero,.active #joints{opacity:1}
+#armature{z-index:0}
+#hero,#joints{pointer-events:none;z-index:1}
+#pilot{z-index:3}
+#hero,#joints div{width:84.42%;left:7.79%;height:100%;top:0;image-rendering:auto}
+#hero{clip-path:none}
+#hero.articulated{clip-path:polygon(31% 16.3%,54% 16.3%,72% 21%,72% 31%,67% 34%,65% 39%,62% 36%,77% 100%,43% 100%,43% 91%,40% 68%,14% 68%,14% 40%,30% 39%,30% 34%,23% 31%,21% 21%)}
+#joints .face{transform-origin:44% 17%;clip-path:polygon(23% 0,60% 0,60% 17.5%,51% 18.5%,36% 18.5%,23% 17.5%)}
+#joints .west{transform-origin:25% 34%;clip-path:polygon(0 21%,21% 21%,23% 30%,31% 33%,31% 40%,0 40%)}
+#joints .east{transform-origin:68% 35%;clip-path:polygon(64% 34%,72% 30%,73% 22%,100% 22%,100% 40%,64% 40%)}
+#joints .boot{transform-origin:29% 67%;clip-path:polygon(14% 66%,40% 66%,43% 91%,43% 100%,9% 100%)}
+.active .mechanism{animation:reach .72s var(--lag) cubic-bezier(.18,.67,.23,1) both}
+.active #armature{animation:none}
+#trails{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;z-index:2}
+main:not(.active) .charged #trails{opacity:1;visibility:visible;transition:opacity .16s ease-out}
+#figure:not(.charged) .stream path{animation-play-state:paused}
+.active #trails{visibility:hidden;opacity:0}
+.stream{position:absolute;left:5.5%;width:21%;top:-1%;height:27%}
+.stream+.stream{left:auto;right:5.5%}
+.stream svg{position:absolute;width:100%;height:100%;overflow:visible}
+.stream+.stream svg{transform:scaleX(-1)}
+.stream path+path{stroke-dasharray:44 144;animation:stream 1.7s linear infinite}
+.charged .stream path+path{animation-duration:.8s}
+.stream span{position:absolute;display:grid;place-items:center;left:50%;top:calc(5% + var(--i)*24%);width:40%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #3979ef;transform:translate(-50%,-50%);animation:orbitLogo 3s ease-in-out calc(var(--i)*-.6s) infinite alternate}
+.stream span:nth-of-type(2),.stream+.stream span:nth-of-type(3){left:32%}
+.stream span:nth-of-type(3),.stream+.stream span:nth-of-type(2){left:68%}
+.stream img{width:65%;height:65%;object-fit:contain;position:absolute;border-radius:15%}
+.stream img[src$="figma.png"]{width:44%;object-fit:cover;object-position:left}
+.stream span:has(img[src$=".svg"]){background:#8136ee}
+@keyframes orbitLogo{from{translate:-6px -7px}to{translate:7px 8px}}
+#ask{left:auto;right:3%;top:15%}
+@media(max-width:1280px),(max-aspect-ratio:1.55){#ask strong,#ask small{display:none}#ask{top:10%;right:2%;padding:5px}}
+@media(max-width:980px),(max-aspect-ratio:11/10){#ask{top:7.5%;right:3%;padding:2px}}
+@media(prefers-reduced-motion:reduce){.stream span,.stream path+path,.active .mechanism{animation:none}#scene{transition:none}}
+@media(max-width:980px),(max-aspect-ratio:11/10){#ask{top:43%;right:4%}}
+@media(max-height:490px) and (orientation:landscape){#ask{top:23%}}
+
+/* Blue ink and logos share the same interaction state. */
+#pilot{clip-path:polygon(35% 3%,56% 3%,56% 17%,64% 21%,70% 32%,88% 23%,94% 29%,67% 41%,60% 37%,66% 100%,25% 100%,31% 37%,27% 40%,6% 30%,13% 23%,27% 32%,29% 21%,39% 17%)}
+.stream{top:0;height:27%}
+.stream path:first-child{stroke-dasharray:86 30 42 30;animation:stream 2.2s linear infinite}
+.stream path+path{stroke-dasharray:52 136;animation:stream 1.35s linear infinite}
+.dark .stream path{stroke:#79b4ff}
+.stream span{opacity:0;scale:.64;transform-origin:0 0;animation-play-state:paused;transition:opacity .14s,scale .22s}
+.charged .stream span{opacity:1;scale:1;animation-play-state:running;transition-delay:calc((3 - var(--i))*55ms)}
+.active .stream path,.active .stream span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.stream path:first-child,.stream path+path{animation:none}.stream span{transition:none}}
+
+/* The outer joint unfolds while the wrist keeps its local motion. */
+@media(prefers-reduced-motion:no-preference){
+ #armature{transition:opacity .38s .12s,visibility 0s .52s}
+ .active #armature{transition:opacity .18s}
+ #armature .mechanism{rotate:var(--fold);scale:.56;opacity:0;transition:rotate .47s,scale .47s,opacity .28s .12s}
+ .active #armature .mechanism{animation:none;rotate:0deg;scale:1;opacity:1;transition:rotate .87s cubic-bezier(.2,.83,.25,1.12) var(--lag),scale .8s ease-out var(--lag),opacity .3s var(--lag)}
+ .active #armature .mist{animation:mistFlow 2.4s ease-in-out infinite alternate}
+ .active .shine{animation:sweep11 3s ease-in-out infinite}
+ .active .tick{transform-origin:526px 88px;animation:tick11 12s steps(60) infinite}
+ .active .bubble{animation:rise11 1.75s ease-in infinite}
+ .active .liquid{animation:wave11 2.1s linear infinite}
+ .active .write,.active .draft{stroke-dasharray:160;animation:draw11 3s ease-in-out infinite}
+ .active .ring,.active .pivot{animation:ring11 1.25s infinite}
+ .active .mechanism:is(.over,.selectedTool) .shine{animation-duration:1.65s}
+ .active .mechanism.over .wrist{scale:1.075}
+ .wrist{transition:scale .28s}
+}
+@keyframes sweep11{0%,20%{transform:translateX(0)}70%,100%{transform:translateX(150px)}}
+@keyframes tick11{to{transform:rotate(360deg)}}
+@keyframes rise11{0%{opacity:0}25%,60%{opacity:1}100%{transform:translate(4px,-48px);opacity:0}}
+@keyframes wave11{to{transform:translateX(80px)}}
+@keyframes draw11{0%{stroke-dashoffset:160;opacity:0}15%,75%{opacity:1}65%,100%{stroke-dashoffset:0}100%{opacity:0}}
+@keyframes ring11{0%,75%,100%{opacity:0}35%{opacity:1}}
+/* Align the high resolution portrait with the 320px head region of the figure. */
+#joints .face{
+ background-image:url(portrait.webp);
+ background-size:34.0064% 19.1617%;
+ background-position:40.2576% top;mask-image:linear-gradient(black 16.5%,transparent 17.9%);
+}
+
+/* Keep the rotating layers outside the bounds of their own drawing boxes. */
+#scene,#figure,#armature,#armature .mechanism,#armature .wrist{overflow:visible}
+.active #armature .mechanism.over .wrist{scale:1.04}
+#focus:before{white-space:nowrap}
+@media(max-width:980px),(max-aspect-ratio:11/10){
+ #focus:before,#focus span{font-size:8px;line-height:13px}
+ #focus:before{top:-15px}
+ #focus span{bottom:-14px}
+ #card .field span{min-width:0;text-align:right}
+}
+@media(max-height:730px) and (orientation:portrait){
+ #card .note{display:none}
+ #card b{font-size:20px;margin:2px 0}
+ #card{padding:8px 12px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .active header{top:4px}
+ .active #card{bottom:calc(50% - 6px);transform:translateY(50%);width:min(42%,320px)}
+ #card small{margin-bottom:1px}
+ #card .field{padding:2px 0}
+}
+#focus:before,#focus span{display:none}
+#card small{display:flex;justify-content:space-between;align-items:center;gap:3px}
+#scanStatus{color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Join the sleeve layers at the stationary vertical axis of each arm. */
+#hero.articulated{clip-path:polygon(0 15.1%,100% 15.1%,100% 21%,68% 21%,68% 40%,100% 40%,100% 100%,43% 100%,43% 91%,40% 68%,0 68%,0 40%,24% 40%,24% 21%,0 21%)}
+#joints .west{transform-origin:24% 32%;clip-path:inset(21% 75.8% 60% 0)}
+#joints .east{transform-origin:68% 32%;clip-path:inset(21% 0 60% 67.8%)}
+#joints .face{mask-image:linear-gradient(black 15.2%,transparent 16.2%);transform-origin:44% 15.3%}
+@media(prefers-reduced-motion:no-preference){
+ #scene{transition:transform 1.08s cubic-bezier(.48,.02,.15,1)}
+ .active #scene{transition-duration:1.18s}
+}
+@media(max-width:980px),(max-aspect-ratio:11/10){
+ .active:not(.landscape) #scene{mask-image:linear-gradient(to bottom,transparent var(--cutTop),black calc(var(--cutTop) + 34px),black calc(var(--cutEnd) - 46px),transparent var(--cutEnd))}
+}
