@@ -88,6 +88,49 @@ main.active .ahSketches,main[hidden] .ahSketches{display:none}
 #detail.reading[data-project]:not([data-project="0"]) #study .s-frame img{border-radius:6px}
 }
 </style>
+<style>
+/* Keep research notes with their evidence and balance desktop artwork. */
+@media(min-width:981px){
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig){
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ column-gap:clamp(22px,2.4vw,36px);row-gap:14px;
+ grid-template-rows:auto auto auto 1fr;
+}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig)>.s-sh{grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig)>.s-srcs{grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step>.s-mk2:has(>.s-mkfig){display:contents}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step>.s-mk2>.s-mkfig{grid-column:2;grid-row:2/5;align-self:center}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig)>:is(.s-intro,.s-insight),#detail.reading[data-project]:not([data-project="0"]) #study .s-mk2:has(>.s-mkfig)>.s-finds{grid-column:1}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig)>.s-insight{padding:10px 16px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig) .s-finds{gap:9px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step:has(>.s-mk2>.s-mkfig) .s-lab{margin-bottom:3px}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-omen-section,.s-daily-section):has(>.s-frame):not(:has(>h3)){
+ grid-template-columns:minmax(0,36fr) minmax(0,64fr);
+ grid-template-rows:minmax(auto,1fr) minmax(auto,1fr);column-gap:clamp(24px,3vw,46px)
+}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-omen-section,.s-daily-section):has(>.s-frame):not(:has(>h3))>h2{grid-column:1;align-self:end;font-size:clamp(28px,2.6vw,42px)}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-omen-section,.s-daily-section):has(>.s-frame):not(:has(>h3))>p{grid-column:1;align-self:start}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-omen-section,.s-daily-section):has(>.s-frame):not(:has(>h3))>.s-frame{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:100%}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section:has(>p:empty)>h2:first-child{grid-row:1/3;align-self:center}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-omen-section):has(>.s-frame):not(:has(>h3))>.s-frame:has(img[src*="kotak_13"],img[src$="theme.gif"]){width:min(100%,39svh)}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-omen-section:has(>.s-frame):not(:has(>h3))>.s-frame:has(img[src*="omen_screens"]){width:min(100%,63svh)}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section .projectGallery:has(> :nth-child(2):last-child){grid-template-columns:1.27fr 1fr}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-bld-two{grid-template-columns:2fr 3fr}
+}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-probs,.s-hmw,.s-aff,.s-lgrid)>* p:last-child{margin-bottom:0}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-hcard,.s-pcard,.s-af) p{margin-top:6px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-phase>div>:last-child{margin-bottom:0}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-block,.s-step) .s-sh h3 small{margin-bottom:4px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-block .s-frame img{display:block;height:auto}
+@media(max-width:980px){
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kotak-section,.s-daily-section,.s-omen-section){row-gap:12px}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-step,.s-block) .s-intro{margin:0}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step .s-mk2{gap:12px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step .s-insight{padding:10px 14px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step .s-finds{gap:9px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step .s-lab{margin-bottom:4px}
+}
+</style>
 <body>
 <main>
 <canvas aria-hidden=true></canvas><div id=marks></div><div id="plateMark" aria-hidden="true">＋　DESIGN<br>　　MODE<br>　　<em>01</em><br>╎<br>╎</div><svg id="globe" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor"><path d="M0 50H100M50 0V100M9 29H91M9 71H91"/><circle cx="50" cy="50" r="35"/><ellipse cx="50" cy="50" rx="16" ry="35"/><ellipse cx="50" cy="50" rx="27" ry="35"/></svg>
