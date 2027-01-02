@@ -1,9 +1,57 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Athul H — AI Product Designer</title>
 <link rel=stylesheet href="graphite-face.css?v=57"><link rel=preload href="athul.webp?v=15" as=image><link rel=stylesheet href="style.css?v=21"><link rel=stylesheet href="reader.css?v=27"><link rel=stylesheet href="intro.css">
-<link rel=stylesheet href="motion.css?v=30"><link rel=stylesheet href="pages.css?v=35"><link rel="stylesheet" href="finish.css?v=48"><link rel="stylesheet" href="responsive.css?v=56"><body>
+<link rel=stylesheet href="motion.css?v=30"><link rel=stylesheet href="pages.css?v=35"><link rel="stylesheet" href="finish.css?v=48"><link rel="stylesheet" href="responsive.css?v=56"><style>
+/* Home canvas only. Keep the sketches outside the zooming camera. */
+.ahSketches{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:strict;color:var(--grey);opacity:.48}
+main.active .ahSketches,main[hidden] .ahSketches{display:none}
+.ahSketches svg{position:absolute;display:block;fill:none;stroke:currentColor;stroke-width:1.4;letter-spacing:0;text-transform:none}
+.ahSketches text{stroke:none;fill:currentColor;font-family:S,sans-serif;font-weight:bold}
+.ahSketches .accent{color:var(--blue)}
+.ahSketches .typeStudy{left:22%;top:16%;width:min(7vw,11svh)}
+.ahSketches .flowStudy{left:18%;bottom:15%;width:min(12vw,19svh)}
+.ahSketches .phoneStudy{right:20%;top:34%;width:min(8vw,14svh)}
+@keyframes ahFloat{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+@keyframes ahWash{0%,100%{opacity:.2}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.ahSketches svg,.ahSketches .tile{animation:ahFloat 3s ease-in-out infinite alternate}
+.ahSketches .phoneStudy{animation-delay:-3s}
+.ahSketches .flowStudy{animation:none}
+.ahSketches .wash{animation:ahWash 6s ease-in-out infinite}
+.ahSketches .second{animation-delay:-1s}
+.ahSketches .third{animation-delay:-2s}
+}
+@media(max-width:980px),(max-aspect-ratio:11/10){
+.ahSketches .typeStudy{left:1%;top:21%;width:9%}
+.ahSketches .flowStudy{left:1%;top:42%;bottom:auto;width:10%}
+.ahSketches .phoneStudy{right:1%;top:30%;width:9%}
+}
+@media(max-height:490px) and (orientation:landscape){
+.ahSketches .typeStudy{top:11%;left:26%;width:5%}
+.ahSketches .flowStudy{left:32%;top:auto;bottom:4%;width:9%}
+.ahSketches .phoneStudy{right:13%;top:50%;width:6%}
+}
+</style>
+<body>
 <main>
 <canvas aria-hidden=true></canvas><div id=marks></div><div id="plateMark" aria-hidden="true">＋　DESIGN<br>　　MODE<br>　　<em>01</em><br>╎<br>╎</div><svg id="globe" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor"><path d="M0 50H100M50 0V100M9 29H91M9 71H91"/><circle cx="50" cy="50" r="35"/><ellipse cx="50" cy="50" rx="16" ry="35"/><ellipse cx="50" cy="50" rx="27" ry="35"/></svg>
 <header><button id=brand onclick="go(0)"><svg width="34" height="36" viewBox="131 79 138 142" aria-hidden="true" fill="currentColor"><path d="M196 84C198 80 203 80 206 84L266 186C269 191 266 196 260 195C234 193 211 180 198 159C185 137 184 106 196 84Z"/><path d="M177 113L134 186C131 191 135 196 140 195C161 193 179 180 187 161C179 146 176 131 177 113Z"/><path d="M195 167C198 182 205 189 220 193C205 196 198 204 195 219C192 204 185 196 169 193C184 189 192 182 195 167Z"/></svg><span><b>Athul H</b>AI Product Designer</span></button><button id=theme aria-label="Switch theme">INDIA &nbsp; / &nbsp; IST<br><em>◆</em> LIGHT MODE</button></header>
+<div class="ahSketches" aria-hidden="true">
+<svg class="typeStudy" viewBox="0 0 100 110">
+<rect x="5" y="5" width="90" height="65"/><text x="19" y="55" font-size="51">Aa</text>
+<path class="accent" fill="currentColor" d="M3 3h4v4H3zM93 3h4v4h-4zM3 68h4v4H3zM93 68h4v4h-4z"/>
+<g stroke-width="11"><path class="accent wash" d="M6 101l12-22"/><path class="wash second" stroke="#6296ed" d="M32 101l12-22"/><path class="wash third" stroke="#96b5eb" d="M58 101l12-22"/><path class="wash" style="animation-delay:-3s" d="M84 101l11-22"/></g></svg>
+<svg class="flowStudy" viewBox="0 0 168 94">
+<g transform="translate(3 15)"><g class="tile "><rect width="43" height="64" rx="2"/><path d="M6 39h23"/><g class="accent" fill="currentColor" stroke="none"><rect x="6" y="7" width="31" height="17" opacity=".3"/><rect class="wash " x="6" y="48" width="30" height="8"/></g></g></g>
+<g transform="translate(62 15)"><g class="tile second"><rect width="43" height="64" rx="2"/><path d="M6 39h23"/><g class="accent" fill="currentColor" stroke="none"><rect x="6" y="7" width="31" height="22" opacity=".3"/><rect class="wash second" x="6" y="48" width="30" height="8"/></g></g></g>
+<g transform="translate(121 15)"><g class="tile third"><rect width="43" height="64" rx="2"/><path d="M6 39h23"/><g class="accent" fill="currentColor" stroke="none"><rect x="6" y="7" width="31" height="27" opacity=".3"/><rect class="wash third" x="6" y="48" width="30" height="8"/></g></g></g>
+</svg>
+<svg class="phoneStudy" viewBox="0 0 116 187">
+<rect x="4" y="4" width="108" height="179"/><rect x="16" y="19" width="84" height="66"/>
+<path d="M16 85l26-41 19 26 16-16 23 31M16 115h49"/><circle class="accent wash" cx="78" cy="35" r="6"/>
+<text x="16" y="105" font-size="12">Marine Drive</text>
+<g class="accent"><rect x="16" y="132" width="84" height="34"/><g class="wash"><rect x="16" y="132" width="84" height="34" opacity=".3" fill="currentColor"/></g>
+<text x="58" y="153" text-anchor="middle" font-size="12" style="font-family:M,monospace">SAVE</text></g></svg>
+</div>
 <div id="cameraClip"><div id=scene><img class="inkBackdrop" src="ink-draft.svg?v=50" alt=""><div id=figure><img id=hero alt="Illustration of Athul H hovering above the canvas" src=athul.webp?v=15><picture><source media="(pointer:coarse),(max-width:980px),(max-aspect-ratio:11/10)" srcset="mobile-arms.webp"><img id=rig alt="" src=rig.webp?v=6></picture></div></div></div>
 <div id=welcome>
 <div id=shadow></div>
