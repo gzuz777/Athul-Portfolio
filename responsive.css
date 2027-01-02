@@ -452,3 +452,9 @@ main.active::after{opacity:.12}
  #detail[data-project="0"] #study #cs-solution .s-controls{grid-template-columns:1fr 1fr}
  #detail[data-project="0"] #study #cs-scene{grid-column:2;grid-row:1/5;align-self:center}
 }
+#detail[data-project="0"] #study .s-bed label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#detail[data-project="0"] #study .s-bed label strong{margin:0}
+#detail[data-project="0"] #study #cs-compare .s-tf-grid{align-items:start}
+@media(min-width:680px) and (max-width:980px){
+ #detail[data-project="0"] #study :is(#cs-screens,#cs-discover) .s-tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
