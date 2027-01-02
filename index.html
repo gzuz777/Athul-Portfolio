@@ -10,19 +10,26 @@ main.active .ahSketches,main[hidden] .ahSketches{display:none}
 .ahSketches .typeStudy{left:22%;top:16%;width:min(7vw,11svh)}
 .ahSketches .flowStudy{left:18%;bottom:15%;width:min(12vw,19svh)}
 .ahSketches .phoneStudy{right:20%;top:34%;width:min(8vw,14svh)}
-@keyframes ahFloat{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
-@keyframes ahWash{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes ahFloat{from{transform:translateY(calc(-1 * var(--rise)))}to{transform:translateY(var(--rise))}}
+@keyframes ahStroke{0%,100%{stroke-dashoffset:24}45%,60%{stroke-dashoffset:0}}
+@keyframes ahTile{from{transform:translateY(12px)}to{transform:translateY(-12px)}}
+@keyframes ahFill{0%,100%{transform:scaleX(.04)}50%,65%{transform:scaleX(1)}}
+@keyframes ahSun{from{transform:translate(-19px,6px)}to{transform:translate(9px,-6px)}}
 @media(prefers-reduced-motion:no-preference){
-.ahSketches svg,.ahSketches .tile{animation:ahFloat 3s ease-in-out infinite alternate}
-.ahSketches .phoneStudy{animation-delay:-3s}
-.ahSketches .flowStudy{animation:none}
-.ahSketches .wash{animation:ahWash 6s ease-in-out infinite}
-.ahSketches .second{animation-delay:-1s}
-.ahSketches .third{animation-delay:-2s}
+.ahSketches{--rise:clamp(10px,1.8svh,18px)}
+.ahSketches .typeStudy,.ahSketches .phoneStudy{animation:ahFloat 1.85s ease-in-out infinite alternate}
+.ahSketches .phoneStudy{animation-delay:-1.85s}
+.ahSketches .typeStudy .wash{stroke-dasharray:28 28;animation:ahStroke 3.2s ease-in-out infinite}
+.ahSketches .tile{animation:ahTile 1.4s ease-in-out infinite alternate}
+.ahSketches .tile .wash,.ahSketches .phoneStudy g.wash{transform-box:fill-box;transform-origin:left center;animation:ahFill 2.8s ease-in-out infinite}
+.ahSketches .phoneStudy circle{animation:ahSun 1.85s ease-in-out infinite alternate}
+.ahSketches .typeStudy .second,.ahSketches .tile.second,.ahSketches .tile .second{animation-delay:-2.4s}
+.ahSketches .typeStudy .third,.ahSketches .tile.third,.ahSketches .tile .third{animation-delay:-1.8s}
 }
 @media(max-width:980px),(max-aspect-ratio:11/10){
 .ahSketches .typeStudy{left:1%;top:21%;width:9%}
 .ahSketches .flowStudy{left:1%;top:42%;bottom:auto;width:10%}
+@media(prefers-reduced-motion:no-preference){.ahSketches .flowStudy{animation:ahFloat 2s ease-in-out infinite alternate}}
 .ahSketches .phoneStudy{right:1%;top:30%;width:9%}
 }
 @media(max-height:490px) and (orientation:landscape){
@@ -39,7 +46,7 @@ main.active .ahSketches,main[hidden] .ahSketches{display:none}
 <svg class="typeStudy" viewBox="0 0 100 110">
 <rect x="5" y="5" width="90" height="65"/><text x="19" y="55" font-size="51">Aa</text>
 <path class="accent" fill="currentColor" d="M3 3h4v4H3zM93 3h4v4h-4zM3 68h4v4H3zM93 68h4v4h-4z"/>
-<g stroke-width="11"><path class="accent wash" d="M6 101l12-22"/><path class="wash second" stroke="#6296ed" d="M32 101l12-22"/><path class="wash third" stroke="#96b5eb" d="M58 101l12-22"/><path class="wash" style="animation-delay:-3s" d="M84 101l11-22"/></g></svg>
+<g stroke-width="11"><path class="accent wash" d="M6 101l12-22"/><path class="wash second" stroke="#6296ed" d="M32 101l12-22"/><path class="wash third" stroke="#96b5eb" d="M58 101l12-22"/><path class="wash" style="animation-delay:-1.2s" d="M84 101l11-22"/></g></svg>
 <svg class="flowStudy" viewBox="0 0 168 94">
 <g transform="translate(3 15)"><g class="tile "><rect width="43" height="64" rx="2"/><path d="M6 39h23"/><g class="accent" fill="currentColor" stroke="none"><rect x="6" y="7" width="31" height="17" opacity=".3"/><rect class="wash " x="6" y="48" width="30" height="8"/></g></g></g>
 <g transform="translate(62 15)"><g class="tile second"><rect width="43" height="64" rx="2"/><path d="M6 39h23"/><g class="accent" fill="currentColor" stroke="none"><rect x="6" y="7" width="31" height="22" opacity=".3"/><rect class="wash second" x="6" y="48" width="30" height="8"/></g></g></g>
