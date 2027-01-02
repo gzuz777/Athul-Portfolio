@@ -38,6 +38,56 @@ main.active .ahSketches,main[hidden] .ahSketches{display:none}
 .ahSketches .phoneStudy{right:13%;top:50%;width:6%}
 }
 </style>
+<style>
+/* Project reader, excluding the independent Tidalform layout */
+#detail.reading[data-project]:not([data-project="0"]){--case-gap:clamp(12px,1.15vw,18px);--case-pad:clamp(18px,1.8vw,28px)}
+#detail.reading[data-project]:not([data-project="0"]) article>.credit{margin:4px 0 var(--case-gap)}
+#detail.reading[data-project]:not([data-project="0"]) #study .cover{margin:0 0 var(--case-pad)}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-block{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--case-gap);padding-block:var(--case-pad);align-items:start}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-step{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--case-gap);padding:var(--case-gap) 0 0}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-step,.s-block,.s-sh,.s-phase>div,.s-im-head,.s-learn)>*{margin-block:0}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-phase>div,.s-im-head,.s-learn)>*+*{margin-top:10px}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(h2,h3){max-width:100%;margin:0}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-kick,.s-lab,h3 small){margin:0 0 5px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-block>.s-kick{margin:0 0 -6px}
+#detail.reading[data-project]:not([data-project="0"]) #study p:empty{display:none}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-mk2{align-items:start;gap:var(--case-gap)}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-mk2 .s-finds{align-self:start;gap:12px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-mk2>:only-child{grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-frame,.s-mkfig,.s-cmp-col,.s-phn,.s-vwrap,.s-afterv,.s-vbox,.s-rer,.projectGallery)>:is(img,video,.s-frame){margin:0 auto}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-cmp-col figcaption{margin:0 0 10px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-phn figcaption{margin:9px 0 0}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-tp:not([hidden]){margin:0;gap:var(--case-gap)}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-aff,.s-probs,.s-hmw,.s-evid,.s-lgrid,.s-mets,.s-bld-grid,.s-bld-flow,.projectGallery,.s-bld-two,.s-res,.s-cmp){gap:var(--case-gap)}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-pcard,.s-hcard,.s-af,.s-lgrid>*,.s-met)>:last-child{margin-bottom:0}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-bld-grid>*{display:grid;gap:10px;align-content:start}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-bld-grid>*>*{margin-block:0}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-omen-section .s-frame:has(img[src$="theme.gif"]),#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section .s-frame:has(img[src*="kotak_13"]){width:min(100%,54svh);justify-self:center}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-omen-section .s-frame:has(img[src*="omen_screens"]){width:min(100%,86svh);justify-self:center}
+@media(min-width:761px){
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-probs,.s-aff,.s-evid,.s-bld-flow,.s-lgrid,.s-bld-grid,.s-tp:not([hidden]),.s-mets,.projectGallery){grid-template-columns:repeat(2,minmax(0,1fr))}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-probs,.s-aff,.s-evid,.s-bld-flow)>:last-child:nth-child(odd){grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-tp>:only-child{grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-hmw,.s-evid,.s-tp:not([hidden])):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-evid:has(>:nth-child(3):last-child)>:last-child{grid-column:auto}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section:has(>h3){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto auto;grid-auto-flow:column}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section:has(>h3)>:is(p,h2){grid-column:1/-1}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section:has(>h3)>h3{align-self:end}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-kotak-section:has(>h3)>.s-frame{align-self:start}
+}
+@media(min-width:1080px){
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-probs,.s-aff,.s-bld-flow,.s-evid):has(>:nth-child(5):last-child){display:flex;flex-wrap:wrap}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-probs,.s-aff,.s-bld-flow,.s-evid):has(>:nth-child(5):last-child)>*{flex:1 1 29%}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-aff,.s-lgrid,.s-probs,.s-tp:not([hidden]),.s-mets):has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-aff:has(>:nth-child(7):last-child){display:flex;flex-wrap:wrap}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-aff:has(>:nth-child(7):last-child)>*{flex:1 1 22%}
+}
+@media(max-width:760px){
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-mk2,.s-bld-two,.s-cmp,.s-res,.s-hmw,.s-probs,.s-aff,.s-bld-flow,.s-lgrid,.s-bld-grid,.projectGallery){grid-template-columns:minmax(0,1fr)}
+#detail.reading[data-project]:not([data-project="0"]) #study :is(.s-af,.s-bld-flow li){padding:12px}
+#detail.reading[data-project]:not([data-project="0"]) #study .s-frame img{border-radius:6px}
+}
+</style>
 <body>
 <main>
 <canvas aria-hidden=true></canvas><div id=marks></div><div id="plateMark" aria-hidden="true">＋　DESIGN<br>　　MODE<br>　　<em>01</em><br>╎<br>╎</div><svg id="globe" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor"><path d="M0 50H100M50 0V100M9 29H91M9 71H91"/><circle cx="50" cy="50" r="35"/><ellipse cx="50" cy="50" rx="16" ry="35"/><ellipse cx="50" cy="50" rx="27" ry="35"/></svg>
